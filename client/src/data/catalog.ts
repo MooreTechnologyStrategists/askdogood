@@ -42,7 +42,7 @@ export const flagshipDigitalProducts: CatalogItem[] = [
     description:
       "A practical one-week reset for people who want a clear place to begin without crash diets or perfection pressure. Use the daily prompts and simple routine to reduce overwhelm, notice what your body needs, and build momentum you can continue.",
     cta: "Take your next good step today.",
-    image: "/images/branding/askdogood-logo.png",
+    image: "/images/personal/food/rosee-home-meal.webp",
     category: "Wellness reset",
     checkoutUrl: "https://buy.stripe.com/14AfZi4Ie6f6g2Igbs0sU05",
     checkoutState: "live",
