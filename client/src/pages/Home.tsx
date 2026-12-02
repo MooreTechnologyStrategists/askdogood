@@ -192,7 +192,7 @@ export default function Home() {
         <p className="adg-lead">Come for a little inspiration, stay for something useful. Explore at your own pace, share a discovery with a friend, and come back for a fresh daily mix.</p>
         <div className="adg-grid adg-grid-three">
           {[
-            ["Culture Corner", "Music, memories and a little friendly trivia. Discover something you can share across generations.", "/play-grow?track=music", "Play a music quiz", "/images/personal/rosee-with-mc-lyte.jpg", "Music and cultural connections"],
+            ["Culture Corner", "Music, memories and a little friendly trivia. Discover something you can share across generations.", "/play-grow?track=music", "Play a music quiz", "/images/community/chuck-brown-day-2017.webp", "A singer raises his microphone at Chuck Brown Day in Washington, DC"],
             ["The DoGood Kitchen", "Make something good with what you already have. Explore pantry ideas and practical meal planning.", "/recipes/planner", "Explore the kitchen", "/images/personal/food/rosee-home-meal.webp", "A home-cooked meal"],
             ["Outside with DoGood", "Make room for movement and fresh air, at a pace that works for you.", "/keep-moving", "Find movement ideas", "/images/personal/rosee-garden-2026.webp", "Outdoor garden and fresh air"],
             ["Seasons of Growth", "Make a little space for reflection, encouragement and everyday peace.", "/pockets-of-peace", "Take a moment", "/images/personal/a-moment-with-dogood.webp", "A moment of reflection"],
@@ -201,7 +201,7 @@ export default function Home() {
           ].map(([title, description, href, label, image, alt]) => (
             <article className="adg-card" key={title} style={{padding:0, overflow:"hidden", display:"flex", flexDirection:"column"}}>
               <img src={image} alt={alt} loading="lazy" decoding="async" style={{width:"100%", aspectRatio:"16 / 10", objectFit:"cover", display:"block"}} />
-              <div style={{padding:"1.25rem", display:"flex", flexDirection:"column", flex:1}}><h3>{title}</h3><p style={{flex:1}}>{description}</p><div style={{marginTop:"auto"}}><Action href={href} secondary>{label}</Action></div></div>
+              <div style={{padding:"1.25rem", display:"flex", flexDirection:"column", flex:1}}><h3>{title}</h3><p style={{flex:1}}>{description}</p>{title === "Culture Corner" && <p className="adg-small">Chuck Brown Day, DC, 2017. <a className="underline" href="https://commons.wikimedia.org/wiki/File:Chuck_Brown_Day_2017_(36916609492).jpg">Photo by S. Pakhrin</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Cropped.</p>}<div style={{marginTop:"auto"}}><Action href={href} secondary>{label}</Action></div></div>
             </article>
           ))}
         </div>
