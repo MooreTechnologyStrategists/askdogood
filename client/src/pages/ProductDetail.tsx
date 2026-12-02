@@ -43,13 +43,17 @@ export default function ProductDetail() {
   };
   const membership = product.kind === "membership";
   const service = product.kind === "service";
+  const free = product.priceLabel.trim().toLowerCase() === "free";
+  const directResource = product.id === "budget-grocery-checklist" ? "/downloads/budget-grocery-meal-prep.html" : undefined;
   const live =
     product.checkoutState === "live" &&
     /^https:\/\/(buy\.stripe\.com|book\.stripe\.com|askdogood\.gumroad\.com)\//.test(
       product.checkoutUrl || ""
     );
   const label = coreOfferLabels[product.id];
-  const steps = service
+  const steps = free
+    ? ["Open the free resource.", "Read or save the materials for later.", "Use the resource at your own pace."]
+    : service
     ? [
         "Pay securely for your personalized plan.",
         "Follow the next-step instructions to share your goals and routine.",
@@ -111,7 +115,7 @@ export default function ProductDetail() {
           </div>
           <aside className="adg-card adg-purchase">
             <p className="adg-eyebrow">
-              {membership ? "Recurring membership" : "One-time purchase"}
+              {free ? "Free resource" : membership ? "Recurring membership" : "One-time purchase"}
             </p>
             <p className="adg-price">
               {product.priceLabel}
@@ -131,7 +135,9 @@ export default function ProductDetail() {
                 subscription and cancellation terms before paying.
               </p>
             )}
-            {live ? (
+            {directResource ? (
+              <Action href={directResource}>Open free checklist</Action>
+            ) : live ? (
               <a
                 className="adg-button"
                 href={product.checkoutUrl}
@@ -145,7 +151,7 @@ export default function ProductDetail() {
                   })
                 }
               >
-                {membership
+                {free ? "Get free resource" : membership
                   ? "Join for $19/month"
                   : service
                     ? "Purchase my plan"
@@ -162,13 +168,12 @@ export default function ProductDetail() {
               </>
             )}
             <p className="adg-small">
-              Payment is completed on the checkout provider’s secure page. Need
-              help? Email askdogood@gmail.com.
+              {free ? "No payment is required for this resource. Need help?" : "Payment is completed on the checkout provider’s secure page. Need help?"} Email askdogood@gmail.com.
             </p>
           </aside>
         </div>
       </Section>
-      <Section tone title="What happens after you purchase?">
+      <Section tone title={free ? "How to access your free resource" : "What happens after you purchase?"}>
         <div className="adg-grid adg-grid-three">
           {steps.map((text, i) => (
             <div className="adg-card" key={text}>
