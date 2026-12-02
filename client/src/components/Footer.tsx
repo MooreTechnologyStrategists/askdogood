@@ -15,6 +15,12 @@ export default function Footer() {
           />
           <div className="adg-actions">
             <a
+              href="https://rosees-newsletter-9d5fac.beehiiv.com/p/welcome-to-askdogood"
+              className="adg-button adg-button-secondary"
+            >
+              Read a sample issue
+            </a>
+            <a
               href="/next-step-checklist.html"
               className="adg-button adg-button-secondary"
             >

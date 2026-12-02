@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free AskDoGood activity for making a small, workable backup plan when your day changes.">
+<title>Make a Plan B | AskDoGood</title>
+<style>
+:root{color-scheme:light;--ink:#21352c;--forest:#214734;--paper:#fbf5ea;--light:#fffdf8;--rust:#8b402b;--line:#d9cbb9;font:100%/1.55 system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}a{color:var(--forest);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--rust);outline-offset:4px}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.12}
+.wrap{width:min(100% - 2rem,64rem);margin-inline:auto}.top{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;align-items:center;justify-content:space-between;padding:1.05rem 0}.brand{font-weight:800;letter-spacing:.025em}.top a{display:inline-flex;align-items:center;min-height:44px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;overflow:hidden;border-radius:1.25rem;background:var(--forest);color:var(--light)}.hero>div{padding:clamp(1.5rem,5vw,3.5rem)}.hero img{height:100%;width:100%;min-height:13rem;object-fit:cover}.hero h1{font-size:clamp(2.75rem,9vw,5.6rem);margin:.55rem 0 .8rem}.eyebrow{font-size:.8rem;letter-spacing:.12em;font-weight:800;text-transform:uppercase}.hero .eyebrow{color:#f1d5be}.hero p:not(.eyebrow){max-width:34ch}
+.panel{max-width:48rem;margin:1.5rem auto;padding:clamp(1.05rem,4vw,2rem);border:1px solid var(--line);border-radius:1.15rem;background:var(--light)}.panel h2{font-size:clamp(1.65rem,5vw,2.2rem);margin:.25rem 0 .65rem}.panel .eyebrow{color:var(--rust)}
+fieldset{border:0;margin:1.15rem 0 0;padding:0;min-inline-size:0}legend{font-weight:750;margin-bottom:.5rem}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.times{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice{display:flex;align-items:center;gap:.55rem;min-height:48px;padding:.55rem .75rem;border:1px solid var(--line);border-radius:.65rem;cursor:pointer}.choice:has(:checked){border-color:var(--forest);background:#e8eee0;box-shadow:inset 0 0 0 1px var(--forest)}input{accent-color:var(--forest);inline-size:1.1rem;block-size:1.1rem;flex:0 0 auto;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.15rem}.action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1rem;border:1px solid var(--forest);border-radius:.65rem;background:var(--forest);color:white;font:inherit;font-weight:700;text-decoration:none;text-align:center;cursor:pointer}.action:hover{background:#163322}.secondary{background:transparent;color:var(--forest)}.secondary:hover{background:#e8eee0}
+.muted{margin-top:.7rem;color:#4f5a50;font-size:.94rem}.plan{padding:1rem;border-radius:.75rem;background:#e8eee0;margin-top:1rem}.plan p+p{margin-top:.55rem}.offer{border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1rem}.offer a{display:inline-flex;align-items:center;min-height:44px;font-weight:750}.footer{padding:0 0 1.5rem;text-align:center}.status:empty{display:none}[hidden]{display:none!important}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero img{height:10rem;min-height:0;object-position:center 48%}.choices:not(.times){grid-template-columns:1fr}}@media(max-width:345px){.times{grid-template-columns:1fr}}@media print{body,.hero,.panel{background:#fff;color:#111}.hero{display:block}.hero img,.top,.footer,form,.actions,.offer{display:none}.wrap{width:100%}.panel,.hero{border:0;margin:0;padding:0}.hero>div{padding:0}.hero .eyebrow{color:#111}}
+.top .brand{display:inline-flex;align-items:center;gap:.55rem}.top .brand img{width:42px;height:42px;object-fit:contain}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="/"><img src="/images/branding/askdogood-logo.png" alt="" width="42" height="42">AskDoGood</a><a href="/play-grow">Back to Play &amp; Grow</a></header>
+<main>
+<section class="hero" aria-labelledby="page-title">
+<div><p class="eyebrow">Play &amp; Grow · Free activity</p><h1 id="page-title">Make a Plan B.</h1><p>Pick what threw you off and how much time you have. Leave with one small thing you can actually do today.</p></div>
+<img src="/images/personal/food/rosee-home-meal.webp" alt="A home-cooked meal from AskDoGood" width="800" height="500">
+</section>
+<noscript><section class="panel"><h2>Try this without JavaScript</h2><p>Name what changed, pick a two-minute action you can do with what you have, and decide what will remind you tomorrow.</p><p><a href="/play-grow">Return to Play &amp; Grow</a></p></section></noscript>
+<section class="panel" id="builder" hidden aria-labelledby="builder-title">
+<p class="eyebrow">Two choices · No right answers</p><h2 id="builder-title">What kind of day is it?</h2>
+<form id="plan-form">
+<fieldset><legend>1. What threw you off?</legend><div class="choices">
+<label class="choice"><input type="radio" name="barrier" value="time" required> I ran out of time</label>
+<label class="choice"><input type="radio" name="barrier" value="budget"> Money is tight</label>
+<label class="choice"><input type="radio" name="barrier" value="energy"> My energy is low</label>
+<label class="choice"><input type="radio" name="barrier" value="schedule"> Plans changed on me</label>
+</div></fieldset>
+<fieldset><legend>2. How much time can you give it?</legend><div class="choices times">
+<label class="choice"><input type="radio" name="minutes" value="2" required> 2 minutes</label>
+<label class="choice"><input type="radio" name="minutes" value="5"> 5 minutes</label>
+<label class="choice"><input type="radio" name="minutes" value="10"> 10 minutes</label>
+</div></fieldset>
+<div class="actions"><button class="action" type="submit">Make my Plan B</button></div>
+</form>
+<p class="muted">No account. This activity does not send or save your choices.</p>
+</section>
+<section class="panel" id="result" hidden aria-labelledby="result-title">
+<p class="eyebrow" id="result-kicker"></p><h2 id="result-title" tabindex="-1">Your Plan B</h2>
+<div class="plan"><p><strong>Today:</strong> <span id="today"></span></p><p><strong>Tomorrow’s cue:</strong> <span id="tomorrow"></span></p></div>
+<div class="actions"><button class="action secondary" id="copy-plan" type="button">Copy my plan</button><button class="action secondary" id="another-plan" type="button">Make another plan</button></div>
+<p class="status muted" id="copy-status" role="status"></p>
+<div class="offer"><p>Want a little structure for the rest of your week? The 7-Day Reset puts food, movement, rest and reflection prompts in one place.</p><a href="/product/7-day-reset">See what’s inside the 7-Day Reset</a></div>
+</section>
+</main>
+<footer class="footer muted"><p>Small steps. Real life. AskDoGood.</p></footer>
+</div>
+<script>
+const options={
+  time:{label:"I ran out of time",2:"Choose one task you can leave until tomorrow. Put that time back in your day.",5:"Set a five-minute timer. Do only the first step of something you meant to finish, then stop.",10:"Pick the one thing that would make tonight easier. Spend the next ten minutes on its smallest useful version.",cue:"Before your first appointment or task, leave one open pocket on your schedule."},
+  budget:{label:"Money is tight",2:"Look in the pantry or freezer and name one ingredient you already have.",5:"Find two foods you already own that could make an easy meal. Write the pairing down for later.",10:"Plan one meal around what you already have. Add only the missing essentials to your next shopping list.",cue:"Check the pantry or freezer before you make your next shopping list."},
+  energy:{label:"My energy is low",2:"Set down what you’re doing and take two quiet minutes somewhere comfortable.",5:"Pick one easy thing that would make the evening kinder. Give yourself permission to skip the rest.",10:"Make a small stopping point: put away what you were using, set out one thing for tomorrow and take the remaining time for yourself.",cue:"Set one thing you’ll need tomorrow where you can see it."},
+  schedule:{label:"Plans changed on me",2:"Name one thing you can still control, even if it’s just what you do for the next two minutes.",5:"Move one task to a realistic time and give yourself five minutes before you start the next thing.",10:"Choose one thing to do now and one thing to let go. Leave yourself a note about what can wait.",cue:"Before your day gets busy, pick one task you can move if something unexpected comes up."}
+};
+const get=id=>document.getElementById(id);
+const form=get("plan-form"), result=get("result"), status=get("copy-status");
+get("builder").hidden=false;
+let planText="";
+form.addEventListener("submit", event=>{
+  event.preventDefault();
+  const data=new FormData(form), barrier=data.get("barrier"), minutes=data.get("minutes");
+  if(!Object.hasOwn(options,barrier)||!["2","5","10"].includes(minutes))return;
+  const item=options[barrier];
+  get("result-kicker").textContent=item.label+" · "+minutes+" minutes";
+  get("today").textContent=item[minutes];
+  get("tomorrow").textContent=item.cue;
+  planText="My AskDoGood Plan B\nToday: "+item[minutes]+"\nTomorrow’s cue: "+item.cue;
+  status.textContent="";
+  result.hidden=false;
+  get("result-title").focus();
+});
+form.addEventListener("change",()=>{result.hidden=true;planText="";status.textContent=""});
+get("another-plan").addEventListener("click",()=>{
+  form.reset();result.hidden=true;planText="";status.textContent="";
+  form.querySelector("input").focus();
+});
+get("copy-plan").addEventListener("click",async()=>{
+  if(!planText)return;
+  try{await navigator.clipboard.writeText(planText);status.textContent="Plan copied."}
+  catch{status.textContent="Copy isn’t available here. You can select and copy the plan text above."}
+});
+</script>
+</body>
+</html>
