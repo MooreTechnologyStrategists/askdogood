@@ -192,15 +192,16 @@ export default function Home() {
         <p className="adg-lead">Come for a little inspiration, stay for something useful. Explore at your own pace, share a discovery with a friend, and come back for a fresh daily mix.</p>
         <div className="adg-grid adg-grid-three">
           {[
-            ["Culture Corner", "Music, memories and a little friendly trivia. Discover something you can share across generations.", "/play-grow?track=music", "Play a music quiz"],
-            ["The DoGood Kitchen", "Make something good with what you already have. Explore pantry ideas and practical meal planning.", "/recipes/planner", "Explore the kitchen"],
-            ["Outside with DoGood", "Make room for movement and fresh air, at a pace that works for you.", "/keep-moving", "Find movement ideas"],
-            ["Seasons of Growth", "Make a little space for reflection, encouragement and everyday peace.", "/pockets-of-peace", "Take a moment"],
-            ["The Neighborhood Exchange", "Discover community resources and ways to connect with your neighbors.", "/community", "Explore community"],
-            ["Daily Play & Grow", "Try a rotating quiz, word puzzle or surprise reflection. No account needed.", "/play-grow", "Try today's activities"],
-          ].map(([title, description, href, label]) => (
-            <article className="adg-card" key={title}>
-              <h3>{title}</h3><p>{description}</p><Action href={href} secondary>{label}</Action>
+            ["Culture Corner", "Music, memories and a little friendly trivia. Discover something you can share across generations.", "/play-grow?track=music", "Play a music quiz", "/images/personal/rosee-with-mc-lyte.jpg", "Music and cultural connections"],
+            ["The DoGood Kitchen", "Make something good with what you already have. Explore pantry ideas and practical meal planning.", "/recipes/planner", "Explore the kitchen", "/images/personal/food/rosee-home-meal.webp", "A home-cooked meal"],
+            ["Outside with DoGood", "Make room for movement and fresh air, at a pace that works for you.", "/keep-moving", "Find movement ideas", "/images/personal/rosee-garden-2026.webp", "Outdoor garden and fresh air"],
+            ["Seasons of Growth", "Make a little space for reflection, encouragement and everyday peace.", "/pockets-of-peace", "Take a moment", "/images/personal/a-moment-with-dogood.webp", "A moment of reflection"],
+            ["The Neighborhood Exchange", "Discover community resources and ways to connect with your neighbors.", "/community", "Explore community", "/images/community/st-luke-connections.webp", "Community connections"],
+            ["Daily Play & Grow", "Try a rotating quiz, word puzzle or surprise reflection. No account needed.", "/play-grow", "Try today's activities", "/images/community/family-together.webp", "Family time together"],
+          ].map(([title, description, href, label, image, alt]) => (
+            <article className="adg-card" key={title} style={{padding:0, overflow:"hidden", display:"flex", flexDirection:"column"}}>
+              <img src={image} alt={alt} loading="lazy" decoding="async" style={{width:"100%", aspectRatio:"16 / 10", objectFit:"cover", display:"block"}} />
+              <div style={{padding:"1.25rem", display:"flex", flexDirection:"column", flex:1}}><h3>{title}</h3><p style={{flex:1}}>{description}</p><div style={{marginTop:"auto"}}><Action href={href} secondary>{label}</Action></div></div>
             </article>
           ))}
         </div>
