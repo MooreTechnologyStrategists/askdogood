@@ -184,6 +184,9 @@ export default function Home() {
           <Action href="#pathways" secondary>
             Explore Free Resources & Guides
           </Action>
+          <Action href="/product/7-day-reset" secondary>
+            Explore the 7-Day Reset · $17
+          </Action>
         </div>
         <p className="adg-small">14th Street NW, Columbia Heights, 2008. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Columbia_Heights_14th_Street.JPG">AgnosticPreachersKid</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
       </PageIntro>
