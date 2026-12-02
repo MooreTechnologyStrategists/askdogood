@@ -180,15 +180,32 @@ export default function Home() {
         alt="Looking north along 14th Street NW in Columbia Heights, Washington, DC"
       >
         <div className="adg-actions">
-          <Action href="#find-your-next-step">
-            Find My Wellness Starting Point
-          </Action>
+          <Action href="#discover">Discover Something Good</Action>
           <Action href="#pathways" secondary>
             Explore Free Resources & Guides
           </Action>
         </div>
         <p className="adg-small">14th Street NW, Columbia Heights, 2008. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Columbia_Heights_14th_Street.JPG">AgnosticPreachersKid</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
       </PageIntro>
+
+      <Section id="discover" eyebrow="Live better. Grow together." title="Find something good today">
+        <p className="adg-lead">Come for a little inspiration, stay for something useful. Explore at your own pace, share a discovery with a friend, and come back for a fresh daily mix.</p>
+        <div className="adg-grid adg-grid-three">
+          {[
+            ["Culture Corner", "Music, memories and a little friendly trivia. Discover something you can share across generations.", "/play-grow?track=music", "Play a music quiz"],
+            ["The DoGood Kitchen", "Make something good with what you already have. Explore pantry ideas and practical meal planning.", "/recipes/planner", "Explore the kitchen"],
+            ["Outside with DoGood", "Make room for movement and fresh air, at a pace that works for you.", "/keep-moving", "Find movement ideas"],
+            ["Seasons of Growth", "Make a little space for reflection, encouragement and everyday peace.", "/pockets-of-peace", "Take a moment"],
+            ["The Neighborhood Exchange", "Discover community resources and ways to connect with your neighbors.", "/community", "Explore community"],
+            ["Daily Play & Grow", "Try a rotating quiz, word puzzle or surprise reflection. No account needed.", "/play-grow", "Try today's activities"],
+          ].map(([title, description, href, label]) => (
+            <article className="adg-card" key={title}>
+              <h3>{title}</h3><p>{description}</p><Action href={href} secondary>{label}</Action>
+            </article>
+          ))}
+        </div>
+        <div className="adg-actions"><Action href="/contact?topic=Community%20discovery">Share a local discovery or suggest a topic</Action></div>
+      </Section>
 
       <Section id="survivor-day" eyebrow="Saturday, November 21, 2026" title="International Survivors of Suicide Loss Day">
         <div className="adg-card">
