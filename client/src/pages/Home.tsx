@@ -2,7 +2,6 @@ import "./Home.css";
 import { BriefcaseBusiness, ClipboardList, MoonStar, Sprout, Stethoscope } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Action, PageIntro, Section } from "@/components/Experience";
-import { DERSFoundation } from "@/components/EverydayWellness";
 import { mission, vision } from "@/content/experience";
 import { catalogById } from "@/data/catalog";
 import { trackEvent } from "@/lib/analytics";
@@ -217,6 +216,67 @@ function WellnessQuiz({ initialPathway }: { initialPathway?: Pathway }) {
   );
 }
 
+
+const foundationSteps = [
+  {key:"F", name:"Foundation", title:"Build the home you want to pass down.", copy:"Healing is noticing what we inherited and choosing what we carry forward. Start with one promise, one routine, or one safe conversation that helps your household grow.", choices:["Name one pattern I want to change and one person who can support me.","Pick one household routine the children can count on, and decide who will handle it.","Keep one promise this week and make time to check how it went."], href:"#family-foundation", link:"Explore Heal, Restructure, Rebuild"},
+  {key:"R", name:"Rest", title:"Give yourself a stopping point.", copy:"Rest can mean sleep, a pause, or getting one thing off your plate so you can breathe.", choices:["Make ten quiet minutes before bed.","Move one non-urgent task to another day.","Ask for help with one thing on my list."], href:"/pockets-of-peace", link:"Find a Pocket of Peace"},
+  {key:"E", name:"Exercise", title:"Move in a way that fits today.", copy:"Make room for movement you enjoy and can do comfortably, indoors or out.", choices:["Take a short walk or roll at my pace.","Put on one song and move as I am able.","Pick a time to move with someone I enjoy."], href:"/keep-moving", link:"Find movement ideas"},
+  {key:"D", name:"Diet", title:"Make one meal work for you.", copy:"Start with what you have and make food that fits your budget and your actual week.", choices:["Pick two pantry ingredients that can become a meal.","Plan one option for a busy night.","Invite someone at home to choose a meal with me."], href:"/recipes/planner", link:"Explore the DoGood Kitchen"},
+  {key:"S", name:"Spirituality", title:"Make room for what grounds you.", copy:"Faith, prayer, quiet reflection, or time in nature can help you reconnect with what matters to you.", choices:["Take a moment to pray or reflect.","Write down one thing I am grateful for.","Make time for a practice I want to share with my family."], href:"/pockets-of-peace", link:"Explore reflection and rest"},
+] as const;
+
+function FoundationExperience() {
+  const [active, setActive] = useState(0);
+  const [checked, setChecked] = useState<string[]>([]);
+  const pillar = foundationSteps[active]!;
+  const serif = {fontFamily:"Georgia, 'Times New Roman', serif", fontWeight:600, lineHeight:1.15} as const;
+  const cardStyle = {background:"#fffcf7",color:"#2e241f",border:"1px solid #d9cbbf",borderRadius:"1.05rem",padding:"clamp(1rem, 2.8vw, 1.6rem)"} as const;
+  return (
+    <>
+      <Section id="ders" eyebrow="The AskDoGood framework · FREDS" title="Where do you want to begin?">
+        <div style={{...cardStyle,background:"#e3ede4",borderColor:"#b6c7b8",marginBottom:"1rem"}}>
+          <p className="adg-eyebrow" style={{color:"#963b31"}}>F is for Foundation</p>
+          <h3 style={{...serif,fontSize:"clamp(1.7rem, 4vw, 2.5rem)",color:"#244b3a"}}>Build what you want to pass down.</h3>
+          <p>Rest, Exercise, Diet and Spirituality fill and strengthen our foundation. We believe in rebuilding safe, healthy two-parent households through healing, shared responsibilities, trust and consistent support for children. Single parents, co-parents and caregivers belong here too. Start with the support you have and the next step that makes sense for your family.</p>
+        </div>
+        <p className="adg-lead">Explore five connected pillars and choose anything you want to try this week. One step is enough.</p>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 17rem),1fr))",gap:"1rem",alignItems:"start"}}>
+          <div style={{...cardStyle,display:"grid",gap:".5rem"}} aria-label="Choose a FREDS pillar">
+            {foundationSteps.map((p,index) => <button key={p.key} type="button" aria-pressed={active===index} onClick={()=>setActive(index)} style={{display:"grid",gridTemplateColumns:"2rem 1fr",alignItems:"center",gap:".55rem",textAlign:"left",minHeight:"56px",padding:".65rem",borderRadius:".65rem",border:active===index?"2px solid #244b3a":"1px solid #d9cbbf",background:active===index?"#e3ede4":"#fffcf7",color:"#2e241f",cursor:"pointer"}}>
+              <span style={{...serif,fontSize:"1.6rem",color:"#963b31"}}>{p.key}</span><span><strong>{p.name}</strong><small style={{display:"block",color:"#584942"}}>{checked.filter(id=>id.startsWith(p.key)).length} of 3 chosen</small></span>
+            </button>)}
+          </div>
+          <div style={{...cardStyle,background:active===3||active===4?"#fff7f4":"#f5f9f3",borderColor:"#aebfac"}}>
+            <p className="adg-eyebrow" style={{color:"#963b31"}}>{pillar.key} · {pillar.name}</p>
+            <h3 style={{...serif,fontSize:"clamp(1.65rem,3vw,2.2rem)",color:"#244b3a"}}>{pillar.title}</h3>
+            <p>{pillar.copy}</p>
+            <fieldset style={{border:0,padding:0,margin:"1rem 0",minWidth:0}}>
+              <legend style={{fontWeight:750,marginBottom:".5rem"}}>Choose your next small steps</legend>
+              {pillar.choices.map((choice,i)=>{const id=pillar.key+i;return <label key={id} style={{display:"flex",alignItems:"flex-start",gap:".65rem",padding:".65rem",marginBottom:".45rem",border:"1px solid #d9cbbf",borderRadius:".6rem",minHeight:"48px",background:checked.includes(id)?"#e3ede4":"#fffcf7",cursor:"pointer"}}><input type="checkbox" checked={checked.includes(id)} onChange={e=>setChecked(old=>e.target.checked?[...old,id]:old.filter(x=>x!==id))} style={{accentColor:"#244b3a",width:"1.1rem",height:"1.1rem",flexShrink:0,marginTop:".2rem"}}/>{choice}</label>})}
+            </fieldset>
+            <Action href={pillar.href}>{pillar.link}</Action>
+            <p aria-live="polite" style={{fontSize:".9rem",marginTop:"1rem"}}>{checked.length} of 15 steps chosen across FREDS</p>
+            <progress aria-label="Total FREDS steps chosen" max={15} value={checked.length} style={{width:"100%",accentColor:"#244b3a"}}/>
+            <div className="adg-actions"><button type="button" className="adg-button adg-button-secondary" onClick={()=>setChecked([])}>Clear my choices</button><Action href="/services#wellness-planner" secondary>Build my weekly plan</Action></div>
+            <p className="adg-small">No account needed. Choices are not sent or saved and clear when you leave.</p>
+          </div>
+        </div>
+      </Section>
+      <Section id="family-foundation" eyebrow="Put Foundation into practice" title="Heal. Restructure. Rebuild.">
+        <div className="adg-grid adg-grid-three">
+          {[
+            ["Heal what keeps repeating.","Name a pattern you do not want to pass down. Decide what is yours to own and what kind of support would help you do something different."],
+            ["Restructure the everyday.","When it is safe, make a clear plan for who handles one routine. Ask what the children need to be able to count on and keep the agreement simple."],
+            ["Rebuild through follow-through.","Keep one promise your family can see: a weekly meal, a check-in with the children, or showing up when you said you would. Review what worked next week."]
+          ].map(([title,copy])=><article key={title} style={cardStyle}><h3 style={{...serif,color:"#244b3a"}}>{title}</h3><p>{copy}</p></article>)}
+        </div>
+        <p style={{padding:"1rem",background:"#f6e3df",color:"#2e241f",borderLeft:"4px solid #963b31",marginTop:"1rem"}}><strong>Safety first.</strong> Rebuilding does not mean returning to an unsafe relationship. Start with a trusted support person instead. FREDS is practical education, not medical advice or relationship treatment.</p>
+        <div className="adg-actions"><Action href="/community">Find community resources</Action><Action href="/support/career" secondary>Build career and family stability</Action></div>
+      </Section>
+    </>
+  );
+}
+
 export default function Home() {
   const [entry, setEntry] = useState<{ pathway?: Pathway; version: number }>({ version: 0 });
   function startPath(title: string) {
@@ -227,13 +287,13 @@ export default function Home() {
     <div className="adg-page">
       <PageIntro
         eyebrow="AskDoGood · Prince George’s County & Washington, DC"
-        title="Real life. Real wellness. Real community."
-        text="Good living doesn’t have to cost a fortune. Come as you are, find practical wellness resources, and grow from where you are—right here in our community."
+        title="Good habits. Stronger homes."
+        text="Build what you want to pass down. Rest, Exercise, Diet and Spirituality strengthen our Foundation: healing, rebuilding trust, and creating homes where the next generation can grow."
         image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Columbia_Heights_14th_Street.JPG/1280px-Columbia_Heights_14th_Street.JPG"
         alt="Looking north along 14th Street NW in Columbia Heights, Washington, DC"
       >
         <div className="adg-actions">
-          <Action href="#find-your-next-step">Find Your Next Step</Action>
+          <Action href="#ders">Choose a first step</Action>
           <Action href="#discover" secondary>Discover Something Good</Action>
           <Action href="#pathways" secondary>
             Explore Free Resources & Guides
@@ -241,6 +301,8 @@ export default function Home() {
         </div>
         <p className="adg-small">14th Street NW, Columbia Heights, 2008. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Columbia_Heights_14th_Street.JPG">AgnosticPreachersKid</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
       </PageIntro>
+
+      <FoundationExperience />
 
       <Section id="welcome-pathways" eyebrow="Clarity over overwhelm" title="Where would you like to begin today?">
         <p className="adg-lead">Four welcoming doors into AskDoGood, connected by FREDS. Health, nourishment, family stability and career growth support one another. Start wherever you are.</p>
@@ -258,7 +320,6 @@ export default function Home() {
         <div className="adg-actions"><Action href="#find-your-next-step">Help me find my next step</Action></div>
       </Section>
 
-      <DERSFoundation />
 
       <Section id="find-your-next-step" tone title="Find Your Next Step">
         <WellnessQuiz key={entry.version} initialPathway={entry.pathway} />
