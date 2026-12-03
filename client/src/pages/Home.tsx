@@ -165,6 +165,51 @@ function WellnessQuiz({ initialPathway }: { initialPathway?: Pathway }) {
   </div>;
 }
 
+const arrivalRoutes = [
+  {id:"help",title:"I need help right now",description:"Rent, food, bills, job loss or a family need that cannot wait.",questions:[
+    {label:"I need help with rent, housing or utilities",text:"Start with local assistance, not a paid program. Contact 211 to ask about housing, utility and emergency assistance in your area. If you have a notice or deadline, have it ready when you call.",links:[["Find local assistance through 211","https://www.211.org/"],["Call 211","tel:211"],["Explore benefit programs","https://www.usa.gov/benefit-finder"]]},
+    {label:"I need food for myself or my family",text:"Find a food pantry or grocery assistance near you. Check the provider’s current hours and eligibility before traveling.",links:[["Find food assistance","https://www.211.org/"],["Explore local food resources","/#food-help"]]},
+    {label:"I lost my job or need work",text:"Start with income and employment support. Connect with local workforce services, then choose practical career and training resources when you are ready.",links:[["Find an American Job Center","https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx"],["Explore benefits","https://www.usa.gov/benefit-finder"],["Plan my career next step","/support/career"]]},
+    {label:"I am a caregiver and need support",text:"Caring for someone else while keeping your own household afloat can be demanding. Ask local assistance providers about food, housing, transportation and caregiver resources. You can also explore manageable routines at your own pace.",links:[["Find local assistance through 211","https://www.211.org/"],["Explore family resources","/community"],["Care and everyday routines","/services"]]},
+    {label:"Something else is urgent",text:"Find the appropriate provider for your immediate need. AskDoGood is not an emergency, housing, benefits or medical service. If you are in immediate danger in the United States, call 911.",links:[["Find community assistance","/resources#right-now"],["Call or text 988 for crisis support","https://988lifeline.org/"]]},
+  ]},
+  {id:"talk",title:"I just need to talk",description:"A moment to breathe, reflect, ask a question or feel less alone.",questions:[
+    {label:"I want a private moment to reflect",text:"Take a quiet moment without pressure to share anything. Explore reflection and encouragement at your own pace.",links:[["Pockets of Peace","/pockets-of-peace"]]},
+    {label:"I want to reach a real person",text:"Prepare a message to AskDoGood to ask about conversation support. This is an inquiry, not live chat or a crisis service. Your email app opens a draft that you choose whether to send.",links:[["Prepare a message","/contact?topic=Conversation%20support"],["Email AskDoGood","mailto:askdogood@gmail.com"]]},
+    {label:"I am working through relationship or family challenges",text:"Explore healthy boundaries and supportive relationships. If safety is a concern, prioritize professional support and a safe device.",links:[["Relationships and support","/support/relationships"],["Relationship safety resources","https://www.thehotline.org/get-help/"]]},
+  ]},
+  {id:"grow",title:"I am ready to improve my life",description:"Health, nourishment, relationships, skills and professional growth.",questions:[
+    {label:"Care and wellness",text:"Build sustainable habits around your health, work and rest.",links:[["Explore care and wellness","/services"],["Build a FREDS plan","/services#wellness-planner"]]},
+    {label:"Food and nutrition",text:"Make healthy, familiar food work for your schedule and budget.",links:[["Plan meals","/recipes/planner"],["Explore garden resources","/garden"]]},
+    {label:"Family and community",text:"Build a stronger foundation through safe relationships, family routines and community connections.",links:[["Explore relationships","/support/relationships"],["Find community resources","/community"]]},
+    {label:"Career progression and development",text:"Identify the skills, routines and support needed for your next professional chapter.",links:[["Career readiness and advancement","/support/career"],["Explore DCT technology education","https://thedopecloudteacher.org"]]},
+  ]},
+  {id:"play",title:"I am here to enjoy myself",description:"Music, games, food, culture and a little inspiration.",questions:[
+    {label:"Play a game or music quiz",text:"A little fun belongs here too. Explore activities and challenge yourself without filling out a wellness survey.",links:[["Play and Grow","/play-grow"],["Music quizzes","/play-grow?track=music"]]},
+    {label:"Discover something good to eat",text:"Explore recipes, pantry ideas and food stories.",links:[["DoGood Kitchen","/recipes/planner"],["Cookbook","/cookbook"]]},
+    {label:"Explore music, stories or the outdoors",text:"Find cultural connections, reflections and movement ideas at your own pace.",links:[["Discover our community stories","/blog"],["Explore music and interests","/interests"],["Outside with DoGood","/keep-moving"]]},
+  ]},
+] as const;
+function ArrivalGuide(){
+  const [route,setRoute]=useState("");
+  const [need,setNeed]=useState("");
+  const panel=useRef<HTMLDivElement>(null);
+  const result=useRef<HTMLDivElement>(null);
+  const active=arrivalRoutes.find(x=>x.id===route);
+  const chosen=active?.questions.find(q=>q.label===need);
+  useEffect(()=>{if(route){panel.current?.focus({preventScroll:true});panel.current?.scrollIntoView({block:"start"});}},[route]);
+  useEffect(()=>{if(need){result.current?.focus({preventScroll:true});result.current?.scrollIntoView({block:"nearest"});}},[need]);
+  return <div className="adg-arrival-guide">
+    <div className="adg-grid adg-grid-two">{arrivalRoutes.map((x,i)=><button type="button" key={x.id} className={"adg-arrival-card"+(route===x.id?" is-selected":"")} aria-pressed={route===x.id} onClick={()=>{setRoute(x.id);setNeed("");}}><span className="adg-eyebrow">0{i+1}</span><h3>{x.title}</h3><p>{x.description}</p><span className="adg-arrival-action">Choose this path →</span></button>)}</div>
+    {active&&<div className="adg-card adg-arrival-panel" ref={panel} tabIndex={-1}>
+      <p className="adg-eyebrow">Your starting point</p><h3>{active.title}</h3><p>Choose what fits your situation. No account or personal details required.</p>
+      <div className="adg-arrival-options">{active.questions.map(q=><button type="button" key={q.label} className={"adg-button adg-button-secondary"+(need===q.label?" is-selected":"")} aria-pressed={need===q.label} onClick={()=>setNeed(q.label)}>{q.label}</button>)}</div>
+      {chosen&&<div className="adg-arrival-result" ref={result} tabIndex={-1} aria-live="polite"><h3>{chosen.label}</h3><p>{chosen.text}</p><div className="adg-actions">{chosen.links.map(([label,href])=><a className="adg-button" key={href} href={href}>{label}</a>)}</div>{route==="help"&&<p className="adg-small">These independent providers determine eligibility and availability. AskDoGood does not pay rent, provide benefits or guarantee placement.</p>}</div>}
+      <div className="adg-actions"><button type="button" className="adg-button adg-button-secondary" onClick={()=>{setRoute("");setNeed("");document.getElementById("welcome-pathways")?.scrollIntoView({block:"start"});}}>Choose a different starting point</button>{route==="grow"&&<a className="adg-text-link" href="#find-your-next-step">Explore the optional guided FREDS survey</a>}</div>
+    </div>}
+  </div>;
+}
+
 export default function Home() {
   const [entry, setEntry] = useState<{ pathway?: Pathway; version: number }>({ version: 0 });
   function startPath(title: string) {
@@ -181,17 +226,20 @@ export default function Home() {
         alt="Looking north along 14th Street NW in Columbia Heights, Washington, DC"
       >
         <div className="adg-actions">
-          <Action href="#find-your-next-step">Find Your Next Step</Action>
+          <Action href="#welcome-pathways">Find what I need</Action>
           <Action href="#ders" secondary>Explore FREDS Foundation</Action>
-          <Action href="#pathways" secondary>
-            Explore Free Resources & Guides
-          </Action>
+          <Action href="/resources#right-now" secondary>Get practical help now</Action>
         </div>
         <p className="adg-small">14th Street NW, Columbia Heights, 2008. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Columbia_Heights_14th_Street.JPG">AgnosticPreachersKid</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
       </PageIntro>
 
-      <Section id="welcome-pathways" eyebrow="Clarity over overwhelm" title="Where would you like to begin today?">
-        <p className="adg-lead">Four welcoming doors into AskDoGood, connected by FREDS. Health, nourishment, family stability and career growth support one another. Start wherever you are.</p>
+      <Section id="welcome-pathways" eyebrow="Clarity over overwhelm" title="What brought you here today?">
+        <p className="adg-lead">Come as you are. Start where you need to. No need to complete a survey to get help, enjoy a game or reach out.</p>
+        <ArrivalGuide />
+      </Section>
+
+      <Section id="our-four-areas" eyebrow="Explore at your own pace" title="Four areas of whole-life development">
+        <p className="adg-lead">Our existing resources are organized into four connected areas. Explore them when you want to learn more, without having to remember where everything lives.</p>
         <div className="adg-grid adg-grid-two">
           {[
             { title: "Care & Wellness", background: "#E3EDE6", ink: "#244232", text: "Build sustainable routines that support your health, work, rest and personal development. Prepare for appointments and manage daily demands without putting yourself last.", href: "/services", action: "Explore care and wellness", question: "Work, Health & Sustainable Routines", questionLabel: "Help me balance work and wellness" },
