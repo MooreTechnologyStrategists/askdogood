@@ -1,7 +1,7 @@
 import "./Home.css";
 import { BriefcaseBusiness, ClipboardList, MoonStar, Sprout, Stethoscope } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Action, PageIntro, Section } from "@/components/Experience";
+import { Action, Section } from "@/components/Experience";
 import { mission, vision } from "@/content/experience";
 import { catalogById } from "@/data/catalog";
 import { trackEvent } from "@/lib/analytics";
@@ -234,11 +234,6 @@ function FoundationExperience() {
   return (
     <>
       <Section id="ders" eyebrow="The AskDoGood framework · FREDS" title="Where do you want to begin?">
-        <div style={{...cardStyle,background:"#e3ede4",borderColor:"#b6c7b8",marginBottom:"1rem"}}>
-          <p className="adg-eyebrow" style={{color:"#963b31"}}>F is for Foundation</p>
-          <h3 style={{...serif,fontSize:"clamp(1.7rem, 4vw, 2.5rem)",color:"#244b3a"}}>Build what you want to pass down.</h3>
-          <p>Rest, Exercise, Diet and Spirituality fill and strengthen our foundation. We believe in rebuilding safe, healthy two-parent households through healing, shared responsibilities, trust and consistent support for children. Single parents, co-parents and caregivers belong here too. Start with the support you have and the next step that makes sense for your family.</p>
-        </div>
         <p className="adg-lead">Explore five connected pillars and choose anything you want to try this week. One step is enough.</p>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 17rem),1fr))",gap:"1rem",alignItems:"start"}}>
           <div style={{...cardStyle,display:"grid",gap:".5rem"}} aria-label="Choose a FREDS pillar">
@@ -279,39 +274,56 @@ function FoundationExperience() {
 
 export default function Home() {
   const [entry, setEntry] = useState<{ pathway?: Pathway; version: number }>({ version: 0 });
+  useEffect(() => {
+    function revealSection() {
+      const hash = window.location.hash.slice(1);
+      if (!hash) return;
+      const target = document.getElementById(hash);
+      if (!target) return;
+      let parent = target.parentElement;
+      while (parent) {
+        if (parent instanceof HTMLDetailsElement) parent.open = true;
+        parent = parent.parentElement;
+      }
+      if (hash === "find-your-next-step") { const detail = target.querySelector("details"); if (detail) detail.open = true; }
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    }
+    revealSection(); window.addEventListener("hashchange", revealSection);
+    return () => window.removeEventListener("hashchange", revealSection);
+  }, []);
   function startPath(title: string) {
     const pathway = pathways.find(p => p.title === title);
     setEntry(previous => ({ pathway, version: previous.version + 1 }));
   }
   return (
     <div className="adg-page">
-      <PageIntro
-        eyebrow="AskDoGood · Prince George’s County & Washington, DC"
-        title="Good habits. Stronger homes."
-        text="Build what you want to pass down. Rest, Exercise, Diet and Spirituality strengthen our Foundation: healing, rebuilding trust, and creating homes where the next generation can grow."
-        image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Columbia_Heights_14th_Street.JPG/1280px-Columbia_Heights_14th_Street.JPG"
-        alt="Looking north along 14th Street NW in Columbia Heights, Washington, DC"
-      >
-        <div className="adg-actions">
-          <Action href="#ders">Choose a first step</Action>
-          <Action href="#discover" secondary>Discover Something Good</Action>
-          <Action href="#pathways" secondary>
-            Explore Free Resources & Guides
-          </Action>
+      <section className="adg-intro" style={{background:"#faf5ef",color:"#2e241f"}}>
+        <div className="container" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%, 21rem),1fr))",gap:"clamp(1rem,4vw,3rem)",alignItems:"center",paddingBlock:"clamp(1.5rem,5vw,3.5rem)"}}>
+          <div>
+            <p className="adg-eyebrow" style={{color:"#963b31"}}>AskDoGood · Prince George’s County &amp; DC</p>
+            <h1 style={{fontFamily:"Georgia, 'Times New Roman', serif",fontWeight:600,fontSize:"clamp(2.65rem,6vw,5rem)",lineHeight:1.05,letterSpacing:"-.035em",color:"#244b3a",maxWidth:"14ch"}}>Good habits.<br/>Stronger homes.</h1>
+            <p className="adg-lead" style={{maxWidth:"48ch",color:"#584942"}}>Practical wellness, affordable living and stronger families. Build what you want to pass down.</p>
+            <div className="adg-actions"><Action href="#ders">Choose a first step</Action></div>
+          </div>
+          <aside style={{background:"#e3ede4",color:"#2e241f",padding:"clamp(1.15rem,3vw,2rem)",border:"1px solid #b6c7b8",borderRadius:"1.1rem"}}>
+            <p className="adg-eyebrow" style={{color:"#963b31"}}>F is for Foundation</p>
+            <h2 style={{fontFamily:"Georgia, 'Times New Roman', serif",fontWeight:600,fontSize:"clamp(1.7rem,4vw,2.5rem)",lineHeight:1.15,color:"#244b3a"}}>Heal. Restructure. Rebuild.</h2>
+            <p>Rest, Exercise, Diet and Spirituality strengthen our foundation. We believe in rebuilding safe, healthy two-parent households through trust, shared responsibilities and showing up for our children. Single parents, co-parents and caregivers belong here, too.</p>
+            <a className="adg-text-link" href="#family-foundation">Explore our foundation</a>
+          </aside>
         </div>
-        <p className="adg-small">14th Street NW, Columbia Heights, 2008. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Columbia_Heights_14th_Street.JPG">AgnosticPreachersKid</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
-      </PageIntro>
+      </section>
 
       <FoundationExperience />
 
-      <Section id="welcome-pathways" eyebrow="Clarity over overwhelm" title="Where would you like to begin today?">
-        <p className="adg-lead">Four welcoming doors into AskDoGood, connected by FREDS. Health, nourishment, family stability and career growth support one another. Start wherever you are.</p>
+      <Section id="welcome-pathways" eyebrow="Clarity over overwhelm" title="Explore AskDoGood">
+        <p className="adg-lead">Find what matters to you today.</p>
         <div className="adg-grid adg-grid-two">
           {[
-            { title: "Care & Wellness", background: "#E3EDE6", ink: "#244232", text: "Build sustainable routines that support your health, work, rest and personal development. Prepare for appointments and manage daily demands without putting yourself last.", href: "/services", action: "Explore care and wellness", question: "Work, Health & Sustainable Routines", questionLabel: "Help me balance work and wellness" },
-            { title: "Food & Nutrition", background: "#F4EAD8", ink: "#261B15", text: "Stretch your grocery budget, prepare meals around work or training, and explore food and garden skills that can support household stability and personal growth.", href: "/recipes/planner", action: "Explore the kitchen", question: "Food, Work & Household Budgets", questionLabel: "Plan meals around my schedule" },
-            { title: "Family & Community", background: "#F7E4E1", ink: "#73271E", text: "Strengthen safe, healthy family relationships, support caregivers and young people, connect with local resources, and build routines that make education and career advancement possible.", href: "/community", action: "Explore community", question: "Family Stability, Skills & Opportunity", questionLabel: "Connect family goals and career growth" },
-            { title: "Career Progression, Success & Development", background: "#F3EBE2", ink: "#3B3028", text: "Find a starting point for employment, career changes, returning to work, advancement, entrepreneurship and lifelong learning. Connect practical life habits with career readiness and DCT technology education.", href: "/support/career", action: "Explore career development", question: "Career Progression, Success & Development", questionLabel: "Help me find my career next step" },
+            { title: "Care & Wellness", background: "#E3EDE6", ink: "#244232", text: "Practical health resources, rest and everyday routines.", href: "/services", action: "Explore care and wellness", question: "Work, Health & Sustainable Routines", questionLabel: "Help me balance work and wellness" },
+            { title: "Food & Nutrition", background: "#F4EAD8", ink: "#261B15", text: "Affordable meals, pantry ideas and gardening.", href: "/recipes/planner", action: "Explore the kitchen", question: "Food, Work & Household Budgets", questionLabel: "Plan meals around my schedule" },
+            { title: "Family & Community", background: "#F7E4E1", ink: "#73271E", text: "Healthy relationships, local resources and family support.", href: "/community", action: "Explore community", question: "Family Stability, Skills & Opportunity", questionLabel: "Connect family goals and career growth" },
+            { title: "Career & Development", background: "#F3EBE2", ink: "#3B3028", text: "Career readiness, new skills and lifelong learning.", href: "/support/career", action: "Explore career development", question: "Career Progression, Success & Development", questionLabel: "Help me find my career next step" },
           ].map(door => <article className="adg-card" key={door.title} style={{background:door.background,color:door.ink}}>
             <h3 style={{color:door.ink}}>{door.title}</h3><p style={{color:door.ink}}>{door.text}</p>
             <div className="adg-actions"><Action href={door.href} secondary>{door.action}</Action><a className="adg-text-link" href="#find-your-next-step" onClick={() => startPath(door.question)}>{door.questionLabel}</a></div>
@@ -321,8 +333,11 @@ export default function Home() {
       </Section>
 
 
-      <Section id="find-your-next-step" tone title="Find Your Next Step">
-        <WellnessQuiz key={entry.version} initialPathway={entry.pathway} />
+      <Section id="find-your-next-step" tone title="Need help choosing?">
+        <details open={entry.version > 0 || undefined} style={{padding:"1rem",border:"1px solid #d9cbbf",borderRadius:".75rem",background:"#fffcf7"}}>
+          <summary style={{cursor:"pointer",fontWeight:700,color:"#244b3a"}}>Find my next step — three quick questions</summary>
+          <div style={{marginTop:"1rem"}}><WellnessQuiz key={entry.version} initialPathway={entry.pathway} /></div>
+        </details>
       </Section>
 
       <Section id="discover" eyebrow="Live better. Grow together." title="Find something good today">
@@ -345,6 +360,7 @@ export default function Home() {
         <div className="adg-actions"><Action href="/contact?topic=Community%20discovery">Share a local discovery or suggest a topic</Action></div>
       </Section>
 
+      <details style={{borderTop:"1px solid #d9cbbf",paddingBlock:"1rem"}}><summary className="container" style={{cursor:"pointer",fontWeight:700,color:"#244b3a",paddingBlock:".75rem"}}>Community care, food assistance and featured resources</summary>
       <Section id="survivor-day" eyebrow="Saturday, November 21, 2026" title="International Survivors of Suicide Loss Day">
         <div className="adg-card">
           <p>If someone you love died by suicide, you may miss the sound of their laugh or wish someone would say their name. Whether your loss was recent or years ago, there’s room for you here.</p>
@@ -407,6 +423,9 @@ export default function Home() {
 
 
 
+      </details>
+
+      <details style={{borderTop:"1px solid #d9cbbf",paddingBlock:"1rem"}}><summary className="container" style={{cursor:"pointer",fontWeight:700,color:"#244b3a",paddingBlock:".75rem"}}>All wellness guides and tools</summary>
       <Section id="pathways" title="Explore wellness guides and tools">
         <div className="adg-grid adg-grid-four">
           {pathways.map(pathway => (
@@ -434,6 +453,9 @@ export default function Home() {
         </div>
       </Section>
 
+      </details>
+
+      <details style={{borderTop:"1px solid #d9cbbf",paddingBlock:"1rem"}}><summary className="container" style={{cursor:"pointer",fontWeight:700,color:"#244b3a",paddingBlock:".75rem"}}>Meet DoGood and explore our community work</summary>
       <Section
         id="meet-dogood"
         tone
@@ -515,6 +537,7 @@ export default function Home() {
                 </Action>
               </div>
             </figure>
+            <figure className="my-5"><img className="adg-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Columbia_Heights_14th_Street.JPG/1280px-Columbia_Heights_14th_Street.JPG" alt="Looking north along 14th Street NW in Columbia Heights, Washington, DC" loading="lazy"/><figcaption className="adg-small">14th Street NW, Columbia Heights, 2008. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Columbia_Heights_14th_Street.JPG">AgnosticPreachersKid</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</figcaption></figure>
             <figure className="my-5">
               <img className="adg-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Watch_Out_%283678790941%29.jpg/960px-Watch_Out_%283678790941%29.jpg" alt="Close-up of a performer in a dark cap at an outdoor go-go set" loading="lazy" />
               <figcaption className="adg-small">Respect Street Go-Go at the Other Folklife Festival in DC, 2009. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Watch_Out_(3678790941).jpg">Steve Snodgrass</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
@@ -522,6 +545,7 @@ export default function Home() {
           </div>
         </div>
       </Section>
+      </details>
     </div>
   );
 }
