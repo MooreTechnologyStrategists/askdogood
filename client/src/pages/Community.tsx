@@ -2,6 +2,20 @@ import { Action, PageIntro, Section } from "@/components/Experience";
 import CommunityEvents from "@/components/CommunityEvents";
 export default function Community() { return <div className="adg-page">
   <PageIntro eyebrow="Faith in motion · Community" title="Grace gives us another chance. Good gives us something to do with it." text="We’re living, learning, and paying it forward. Meet us in the community, explore practical resources, or talk with us about serving the people you care for."  />
+  <Section id="creator-spotlight" tone eyebrow="AskDoGood · Community creator spotlight" title="When one of us grows, we all grow.">
+    <p className="adg-lead">Good grows when we share it. Discover independent creators and support the people turning their ideas into something real.</p>
+    <article className="adg-card">
+      <p className="adg-eyebrow">Featured creator · Books &amp; creativity</p>
+      <h3>Support an independent coloring book creator</h3>
+      <p>A friend of AskDoGood has created her own coloring book and made it available on Amazon. Make a little room for creativity, consider gifting a copy, or pass the link along to someone who might enjoy it. Every genuine show of support matters.</p>
+      <div className="adg-actions">
+        <Action href="https://www.amazon.com/dp/B0HQHSB3L6">Explore the coloring book on Amazon</Action>
+      </div>
+      <p className="adg-small">External listing: check Amazon for the book details, price, and availability. This is a community feature, not an AskDoGood product.</p>
+    </article>
+    <p>Are you an independent author, artist, or entrepreneur with something meaningful to share? Tell us about your work and explore ways to collaborate.</p>
+    <div className="adg-actions"><Action href="/guest-contributors" secondary>Explore creator collaborations</Action></div>
+  </Section>
   <Section id="strengthening-families" tone eyebrow="Free local resource · Prince George’s County" title="Strengthening Families Program">
     <p className="adg-lead">The Prince George’s County Health Department offers this free seven-week program for county residents who are raising youth ages 10–14. It helps parents and caregivers build practical parenting skills and gives young people tools for handling peer pressure and making healthy choices.</p>
     <p>Sessions meet once a week from <strong>6:00 to 8:00 p.m.</strong> and begin with dinner at 6:00 p.m. Parents and caregivers practice communication and setting boundaries, while youth work on managing emotions, building confidence, and setting goals. Each evening ends with a joint session to practice those skills as a family. The program also supports youth substance-use prevention.</p>
