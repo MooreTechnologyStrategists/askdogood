@@ -5,7 +5,6 @@ import { Action, PageIntro, Section } from "@/components/Experience";
 import { DERSFoundation } from "@/components/EverydayWellness";
 import { mission, vision } from "@/content/experience";
 import { catalogById } from "@/data/catalog";
-import { trackEvent } from "@/lib/analytics";
 
 const pathways = [
   {
@@ -88,133 +87,82 @@ const pathways = [
 
 type Pathway = (typeof pathways)[number];
 
+const trackGroups = [
+ {name:"Care & Wellness",desc:"Restore daily rhythm, prepare for care conversations and make space for sustainable work and rest.",titles:["Thyroid & Hormone Health","Patient Advocacy & Appointment Prep","Rest & Everyday Routines","Work, Health & Sustainable Routines"]},
+ {name:"Food & Nutrition",desc:"Nourish your household with familiar flavors, practical meals and a manageable grocery budget.",titles:["Budget Nutrition & Container Gardening","Food, Work & Household Budgets"]},
+ {name:"Family & Community",desc:"Build supportive relationships and find resources that make daily life and family development more manageable.",titles:["Family Foundation & Community Connection","Family Stability, Skills & Opportunity"]},
+ {name:"Career Progression & Development",desc:"Prepare for work, develop skills, advance in your role or explore your next chapter.",titles:["Career Progression, Success & Development"]},
+] as const;
+const extraResources: Record<string, readonly (readonly [string,string])[]> = {
+ "Care & Wellness":[["Prepare for an appointment","/doctor-checklist"],["Make room for reflection","/pockets-of-peace"],["Build a weekly FREDS plan","/services#wellness-planner"]],
+ "Food & Nutrition":[["Plan affordable meals","/recipes/planner"],["Explore our cookbook","/cookbook"],["Find grocery assistance","/#food-help"]],
+ "Family & Community":[["Explore healthy connections","/support/relationships"],["Find community resources","/community"],["Try activities together","/play-grow"]],
+ "Career Progression & Development":[["Career readiness and advancement","/support/career"],["Explore technology training at DCT","https://thedopecloudteacher.org"],["Ask about career support","/contact?topic=Career%20development"]],
+};
+const nextActions: Record<string,string[]> = {
+ "Care & Wellness":["Choose one realistic rest or movement habit.","Write down one question for your next care conversation.","Set aside ten minutes to plan a routine around your work and family."],
+ "Food & Nutrition":["Choose two affordable meals for the week.","Check your pantry before making a grocery list.","Plan one easy meal or snack for your busiest day."],
+ "Family & Community":["Choose one safe, supportive person to check in with.","Set aside time for a family or community activity.","Identify one resource that could help your household move forward."],
+ "Career Progression & Development":["Name your next career goal and one skill to develop.","Update one part of your résumé or portfolio.","Choose a learning resource and schedule one practice session."],
+};
 function WellnessQuiz({ initialPathway }: { initialPathway?: Pathway }) {
-  const [pathway, setPathway] = useState<Pathway | null>(initialPathway ?? null);
-  const [format, setFormat] = useState<"free" | "guide" | "program" | null>(
-    null
-  );
-  const heading = useRef<HTMLHeadingElement>(null);
-  const step = format ? 3 : pathway ? 2 : 1;
-
-  useEffect(() => {
-    if (step > 1) heading.current?.focus();
-  }, [step]);
-
-  function chooseFormat(choice: NonNullable<typeof format>) {
-    setFormat(choice);
-    trackEvent("wellness_quiz_complete");
+  const [referral,setReferral]=useState("");
+  const [area,setArea]=useState("");
+  const [group,setGroup]=useState(initialPathway ? trackGroups.find(g=>(g.titles as readonly string[]).includes(initialPathway.title))?.name || "" : "");
+  const [focus,setFocus]=useState("");
+  const [goal,setGoal]=useState(initialPathway?.title || "");
+  const [careerGoal,setCareerGoal]=useState("");
+  const [submitted,setSubmitted]=useState(false);
+  const [checked,setChecked]=useState<Record<string,boolean>>({});
+  const [showChecklist,setShowChecklist]=useState(false);
+  const resultRef=useRef<HTMLDivElement>(null);
+  const groupForFocus=focus==="D"?"Food & Nutrition":focus==="S"||focus==="F"?"Family & Community":"Care & Wellness";
+  const activeGroup=group||groupForFocus;
+  const current=trackGroups.find(g=>g.name===activeGroup)||trackGroups[0];
+  const options=pathways.filter(p=>(current.titles as readonly string[]).includes(p.title));
+  const pathway=options.find(p=>p.title===goal)||options[0];
+  const items=nextActions[current.name];
+  const count=items.filter(item=>checked[item]).length;
+  const answered=[referral,area,group,focus].filter(Boolean).length;
+  const guide=pathway?.guide?catalogById[pathway.guide]:undefined;
+  const program=pathway?.program?catalogById[pathway.program]:undefined;
+  function reset(){setReferral("");setArea("");setGroup("");setFocus("");setGoal("");setCareerGoal("");setSubmitted(false);setChecked({});setShowChecklist(false);}
+  function save(){
+    const content=["AskDoGood — Your free next-step checklist",current.name,pathway?.description||"",careerGoal?("Career goal: "+careerGoal):"","",...items.map(item=>(checked[item]?"[x] ":"[ ] ")+item),"","Resources:",...extraResources[current.name].map(([label,href])=>label+": "+(href.startsWith("/")?"https://askdogood.com"+href:href))].join("\n");
+    const url=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));
+    const a=document.createElement("a");a.href=url;a.download="AskDoGood-Next-Step-Checklist.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
-
-  const productId = format === "program" ? pathway?.program : pathway?.guide;
-  const product =
-    format !== "free" && productId ? catalogById[productId] : undefined;
-
-  function goBack() {
-    if (format) setFormat(null);
-    else {
-      setPathway(null);
-      heading.current?.focus();
-    }
-  }
-
-  return (
-    <div className="adg-card" data-clarity-mask="true">
-      <p className="adg-eyebrow">Step {step} of 3</p>
-      <h3 ref={heading} tabIndex={-1}>
-        {step === 1
-          ? "What would you like support with?"
-          : step === 2
-            ? "How would you like to get started?"
-            : pathway?.title}
-      </h3>
-      {step === 1 && (
-        <div className="adg-actions">
-          {pathways.map(option => (
-            <button
-              key={option.title}
-              type="button"
-              className="adg-button adg-button-secondary"
-              onClick={() => {
-                setPathway(option);
-                trackEvent("wellness_quiz_start");
-              }}
-            >
-              {option.title}
-            </button>
-          ))}
-        </div>
-      )}
-      {step === 2 && (
-        <div className="adg-actions">
-          <button
-            type="button"
-            className="adg-button adg-button-secondary"
-            onClick={() => chooseFormat("free")}
-          >
-            Start with a free resource
-          </button>
-          {pathway?.guide && (
-          <button
-            type="button"
-            className="adg-button adg-button-secondary"
-            onClick={() => chooseFormat("guide")}
-          >
-            Use a self-paced guide or toolkit
-          </button>
-          )}
-          {pathway?.program && (
-            <button
-              type="button"
-              className="adg-button adg-button-secondary"
-              onClick={() => chooseFormat("program")}
-            >
-              Explore a structured program
-            </button>
-          )}
-        </div>
-      )}
-      {format && pathway && (
-        <>
-          <p>{product?.shortSummary ?? pathway.description}</p>
-          <div className="adg-actions">
-            {product?.internalPath && (
-              <a className="adg-button" href={product.internalPath}>
-                View {product.name} · {product.priceLabel}
-              </a>
-            )}
-            <a
-              className={
-                product?.internalPath
-                  ? "adg-button adg-button-secondary"
-                  : "adg-button"
-              }
-              href={pathway.free[1]}
-            >
-              {pathway.free[0]}
-            </a>
-          </div>
-          {["Career Progression, Success & Development", "Work, Health & Sustainable Routines", "Food, Work & Household Budgets", "Family Stability, Skills & Opportunity"].includes(pathway.title) && <div className="adg-actions"><Action href="/support/career" secondary>Career readiness and life transitions</Action><Action href="https://thedopecloudteacher.org" secondary>Explore DCT technology learning</Action><Action href="/contact?topic=Career%20development" secondary>Ask about career support</Action></div>}
-          <fieldset key={pathway.title + format} style={{marginTop:"1.25rem",padding:"1rem",border:"1px solid #B2CAB9",borderRadius:"0.75rem"}}>
-            <legend style={{fontWeight:600}}>My next-step checklist</legend>
-            {["Open the recommended resource.","Choose one small action that fits my real life.","Pick a day to review what worked."].map(item => <label key={item} style={{display:"flex",gap:".65rem",alignItems:"baseline",margin:".5rem 0"}}><input type="checkbox" />{item}</label>)}
-            <button type="button" className="adg-button adg-button-secondary" onClick={() => window.print()}>Print my next steps</button>
-          </fieldset>
-        </>
-      )}
-      {step > 1 && (
-        <button
-          type="button"
-          className="adg-button adg-button-secondary"
-          onClick={goBack}
-        >
-          Back
-        </button>
-      )}
-      <p className="adg-small">
-        Your answers stay in this quiz. These recommendations are for wellness and career education, not medical advice or a guarantee of employment.
-      </p>
+  function selectGroup(name:string){setGroup(name);setGoal("");setCareerGoal("");setSubmitted(false);setChecked({});setShowChecklist(false);}
+  useEffect(()=>{if(submitted){resultRef.current?.focus({preventScroll:true});resultRef.current?.scrollIntoView({block:"start"});}},[submitted]);
+  return <div className="adg-christopher-survey" data-clarity-mask="true">
+    <div className="adg-card adg-survey-form">
+      <p className="adg-eyebrow">Interactive guided survey · {answered} of 4 answered</p>
+      <h3>Tell us a little about where you're starting.</h3>
+      <p>Choose what fits your life today. No account is required. Your answers remain on this page and are not submitted to us.</p>
+      <form onSubmit={e=>{e.preventDefault();setSubmitted(true);setShowChecklist(true);}}>
+        <label className="adg-label" htmlFor="adg-referral">1. Where did you hear about us? (Optional)</label>
+        <select className="adg-input" id="adg-referral" value={referral} onChange={e=>setReferral(e.target.value)}><option value="">Choose an option</option>{["Friend or family","Local gathering or partner","Social media","Web search","Other"].map(x=><option key={x}>{x}</option>)}</select>
+        <label className="adg-label" htmlFor="adg-area">2. Where are you joining from? (Optional)</label>
+        <select className="adg-input" id="adg-area" value={area} onChange={e=>setArea(e.target.value)}><option value="">Choose your area</option>{["Prince George’s County, MD","Washington, DC","Greater DMV","Outside the DMV"].map(x=><option key={x}>{x}</option>)}</select>
+        <fieldset className="adg-survey-field"><legend>3. What feels most supportive right now?</legend>{trackGroups.map(g=><label key={g.name} className={"adg-survey-choice"+(group===g.name?" is-selected":"")}><input type="radio" name="adg-priority" value={g.name} checked={group===g.name} onChange={()=>selectGroup(g.name)} required/><span><strong>{g.name}</strong><small>{g.desc}</small></span></label>)}</fieldset>
+        {group&&<><label htmlFor="adg-goal" className="adg-label">What would you like to work on first?</label><select id="adg-goal" className="adg-input" value={goal} onChange={e=>{setGoal(e.target.value);setSubmitted(false);}}><option value="">Help me choose</option>{options.map(p=><option key={p.title}>{p.title}</option>)}</select></>}
+        {activeGroup==="Career Progression & Development"&&<><label className="adg-label" htmlFor="adg-career-goal">Your career goal (Optional)</label><select id="adg-career-goal" className="adg-input" value={careerGoal} onChange={e=>setCareerGoal(e.target.value)}><option value="">Choose a goal</option>{["Find my first job","Return to work","Advance in my career","Change careers","Start or grow a business","Develop a new skill"].map(x=><option key={x}>{x}</option>)}</select></>}
+        <fieldset className="adg-survey-field"><legend>4. Which part of FREDS needs attention? (Optional)</legend><div className="adg-survey-pills">{[["F","Foundation"],["R","Rest"],["E","Exercise"],["D","Diet"],["S","Spirituality"]].map(([key,label])=><label key={key} className={"adg-survey-choice"+(focus===key?" is-selected":"")}><input type="radio" name="adg-focus" checked={focus===key} value={key} onChange={()=>{setFocus(key);setSubmitted(false);}}/>{label}</label>)}</div></fieldset>
+        <div className="adg-actions"><button className="adg-button" type="submit">Find my recommended pathway</button><button className="adg-button adg-button-secondary" type="button" onClick={reset}>Reset survey</button></div>
+      </form>
     </div>
-  );
+    <div className="adg-card adg-survey-result" ref={resultRef} tabIndex={-1}>
+      <p className="adg-eyebrow">{submitted?"Your recommended pathway":"Preview your next step"}</p>
+      <h3>{current.name}</h3><p>{pathway?.description||current.desc}</p>
+      {careerGoal&&<p><strong>Your goal:</strong> {careerGoal}</p>}
+      {focus&&<p><strong>FREDS focus:</strong> {({F:"Foundation",R:"Rest",E:"Exercise",D:"Diet",S:"Spirituality"} as Record<string,string>)[focus]}</p>}
+      <p><strong>Your next three gentle moves</strong></p><ol className="adg-list">{items.map(x=><li key={x}>{x}</li>)}</ol>
+      <div className="adg-survey-links">{pathway&&<a className="adg-button" href={pathway.free[1]}>{pathway.free[0]}</a>}{extraResources[current.name].filter(([,href])=>href!==pathway?.free[1]).map(([label,href])=><a className="adg-button adg-button-secondary" key={href} href={href}>{label}</a>)}{[guide,program].filter(Boolean).map(p=>p?.internalPath&&<a key={p.internalPath} className="adg-text-link" href={p.internalPath}>{p.name} · {p.priceLabel}</a>)}</div>
+      <div className="adg-actions"><button type="button" className="adg-button adg-button-secondary" aria-expanded={showChecklist} onClick={()=>setShowChecklist(v=>!v)}>{showChecklist?"Hide":"Open"} the free next-step checklist</button></div>
+      {showChecklist&&<div className="adg-next-checklist"><h3>Your free next-step checklist</h3><p>{count} of {items.length} completed</p><progress max={items.length} value={count}/>{items.map(x=><label className="adg-survey-choice" key={x}><input type="checkbox" checked={!!checked[x]} onChange={e=>setChecked(v=>({...v,[x]:e.target.checked}))}/>{x}</label>)}<button type="button" className="adg-button" onClick={save}>Download my checklist</button></div>}
+      <p className="adg-small">General education and resource guidance, not medical advice or a guarantee of employment.</p>
+    </div>
+  </div>;
 }
 
 export default function Home() {
@@ -224,17 +172,17 @@ export default function Home() {
     setEntry(previous => ({ pathway, version: previous.version + 1 }));
   }
   return (
-    <div className="adg-page">
+    <div className="adg-page adg-christopher-home">
       <PageIntro
         eyebrow="AskDoGood · Prince George’s County & Washington, DC"
         title="Real life. Real wellness. Real community."
-        text="Good living doesn’t have to cost a fortune. Come as you are, find practical wellness resources, and grow from where you are—right here in our community."
+        text="A warm, welcoming home for everyday health, nourishing food, stronger families and honest community care. Life does not have to be perfect before you can begin. Find practical guidance for the life you are actually living, and a clear next step toward the life you want to build."
         image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Columbia_Heights_14th_Street.JPG/1280px-Columbia_Heights_14th_Street.JPG"
         alt="Looking north along 14th Street NW in Columbia Heights, Washington, DC"
       >
         <div className="adg-actions">
           <Action href="#find-your-next-step">Find Your Next Step</Action>
-          <Action href="#discover" secondary>Discover Something Good</Action>
+          <Action href="#ders" secondary>Explore FREDS Foundation</Action>
           <Action href="#pathways" secondary>
             Explore Free Resources & Guides
           </Action>
@@ -258,6 +206,9 @@ export default function Home() {
         <div className="adg-actions"><Action href="#find-your-next-step">Help me find my next step</Action></div>
       </Section>
 
+      <Section eyebrow="About AskDoGood" title="Wellness built for the life you are actually living.">
+        <div className="adg-editorial-split"><div><p className="adg-lead">Too many wellness spaces feel distant, clinical or overloaded with scattered advice. AskDoGood starts with a different question: what would actually help you today?</p><p>We meet people where they are, with accessible information, culturally familiar food, practical routines and encouragement rooted in community. Whether you are caring for family, working long hours, starting a new career or rebuilding after a difficult season, the goal is not perfection. It is a foundation strong enough to support your next chapter.</p><p>Our resources help you connect everyday decisions with the bigger picture: personal wellness, healthy relationships, meaningful work and a stronger community. Choose a starting point, take one achievable step, and return whenever you need something more.</p><Action href="/about" secondary>Read our mission &amp; vision</Action></div><div className="adg-editorial-principles">{[["Clarity over overwhelm","A clear starting lane, useful resources and practical next steps instead of another overwhelming list of advice."],["Grounded in everyday stewardship","FREDS connects rest, movement, nourishing food and spiritual grounding to the foundation of a whole life."],["Rooted in community","Built with families, caregivers and neighbors in Prince George’s County, Washington, DC and beyond in mind."]].map(([title,body])=><article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div></div>
+      </Section>
       <DERSFoundation />
 
       <Section id="find-your-next-step" tone title="Find Your Next Step">
@@ -268,7 +219,7 @@ export default function Home() {
         <p className="adg-lead">Come for a little inspiration, stay for something useful. Explore at your own pace, share a discovery with a friend, and come back for a fresh daily mix.</p>
         <div className="adg-grid adg-grid-three">
           {[
-            ["Culture Corner", "Music, memories and a little friendly trivia. Discover something you can share across generations.", "/play-grow?track=music", "Play a music quiz", "/images/personal/rosee-with-mc-lyte.jpg", "Music and cultural connections"],
+            ["Culture Corner", "Explore the sounds, stories and cultural moments that connect generations. Test your music knowledge, revisit a memory, and discover something worth sharing.", "/play-grow?track=music", "Play a music quiz", "", ""],
             ["The DoGood Kitchen", "Make something good with what you already have. Explore pantry ideas and practical meal planning.", "/recipes/planner", "Explore the kitchen", "/images/personal/food/rosee-home-meal.webp", "A home-cooked meal"],
             ["Outside with DoGood", "Make room for movement and fresh air, at a pace that works for you.", "/keep-moving", "Find movement ideas", "/images/personal/rosee-garden-2026.webp", "Outdoor garden and fresh air"],
             ["Seasons of Growth", "Make a little space for reflection, encouragement and everyday peace.", "/pockets-of-peace", "Take a moment", "/images/personal/a-moment-with-dogood.webp", "A moment of reflection"],
@@ -276,7 +227,7 @@ export default function Home() {
             ["Daily Play & Grow", "Try a rotating quiz, word puzzle or surprise reflection. No account needed.", "/play-grow", "Try today's activities", "/images/community/family-together.webp", "Family time together"],
           ].map(([title, description, href, label, image, alt]) => (
             <article className="adg-card" key={title} style={{padding:0, overflow:"hidden", display:"flex", flexDirection:"column"}}>
-              <img src={image} alt={alt} loading="lazy" decoding="async" style={{width:"100%", aspectRatio:"16 / 10", objectFit:"cover", display:"block"}} />
+              {image ? <img src={image} alt={alt} loading="lazy" decoding="async" style={{width:"100%", aspectRatio:"16 / 10", objectFit:"cover", display:"block"}} /> : <div className="adg-culture-editorial" aria-hidden="true"><span>ASKDOGOOD / CULTURE</span><strong>Music.<br/>Memory.<br/>Meaning.</strong></div>}
               <div style={{padding:"1.25rem", display:"flex", flexDirection:"column", flex:1}}><h3>{title}</h3><p style={{flex:1}}>{description}</p><div style={{marginTop:"auto"}}><Action href={href} secondary>{label}</Action></div></div>
             </article>
           ))}
