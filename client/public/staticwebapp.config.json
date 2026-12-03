@@ -1,7 +1,10 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/*.{css,scss,js,png,gif,ico,jpg,svg,webp,woff,woff2,xml}"]
+    "exclude": [
+      "/assets/*",
+      "/*.{css,scss,js,png,gif,ico,jpg,svg,webp,woff,woff2,xml}"
+    ]
   },
   "mimeTypes": {
     ".json": "application/json",
@@ -15,6 +18,13 @@
     "x-content-type-options": "nosniff"
   },
   "routes": [
+    {
+      "route": "/",
+      "rewrite": "/christopher-landing.html",
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate"
+      }
+    },
     {
       "route": "/index.html",
       "headers": {
