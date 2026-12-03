@@ -237,15 +237,14 @@ export default function Home() {
         eyebrow="AskDoGood · Prince George’s County & Washington, DC"
         title="Real life. Real wellness. Real community."
         text="A warm, welcoming home for everyday health, nourishing food, stronger families and honest community care. Life does not have to be perfect before you can begin. Find practical guidance for the life you are actually living, and a clear next step toward the life you want to build."
-        image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Columbia_Heights_14th_Street.JPG/1280px-Columbia_Heights_14th_Street.JPG"
-        alt="Looking north along 14th Street NW in Columbia Heights, Washington, DC"
+        image="/images/community/family-together.webp"
+        alt="Family spending time together"
       >
         <div className="adg-actions">
           <Action href="#welcome-pathways">Find what I need</Action>
           <Action href="#ders" secondary>Explore FREDS Foundation</Action>
           <Action href="/resources#right-now" secondary>Get practical help now</Action>
         </div>
-        <p className="adg-small">14th Street NW, Columbia Heights, 2008. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Columbia_Heights_14th_Street.JPG">AgnosticPreachersKid</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
       </PageIntro>
 
       <Section id="welcome-pathways" eyebrow="Clarity over overwhelm" title="What brought you here today?">
@@ -287,13 +286,13 @@ export default function Home() {
           {[
             ["Culture Corner", "Explore the sounds, stories and cultural moments that connect generations. Test your music knowledge, revisit a memory, and discover something worth sharing.", "/play-grow?track=music", "Play a music quiz", "", ""],
             ["The DoGood Kitchen", "Make something good with what you already have. Explore pantry ideas and practical meal planning.", "/recipes/planner", "Explore the kitchen", "/images/personal/food/rosee-home-meal.webp", "A home-cooked meal"],
-            ["Outside with DoGood", "Make room for movement and fresh air, at a pace that works for you.", "/keep-moving", "Find movement ideas", "/images/personal/rosee-garden-2026.webp", "Outdoor garden and fresh air"],
-            ["Seasons of Growth", "Make a little space for reflection, encouragement and everyday peace.", "/pockets-of-peace", "Take a moment", "/images/personal/a-moment-with-dogood.webp", "A moment of reflection"],
-            ["The Neighborhood Exchange", "Discover community resources and ways to connect with your neighbors.", "/community", "Explore community", "/images/community/st-luke-connections.webp", "Community connections"],
-            ["Daily Play & Grow", "Try a rotating quiz, word puzzle or surprise reflection. No account needed.", "/play-grow", "Try today's activities", "/images/community/family-together.webp", "Family time together"],
+            ["Outside with DoGood", "Make room for movement and fresh air, at a pace that works for you.", "/keep-moving", "Find movement ideas", "", ""],
+            ["Seasons of Growth", "Make a little space for reflection, encouragement and everyday peace.", "/pockets-of-peace", "Take a moment", "", ""],
+            ["The Neighborhood Exchange", "Discover community resources and ways to connect with your neighbors.", "/community", "Explore community", "", ""],
+            ["Daily Play & Grow", "Try a rotating quiz, word puzzle or surprise reflection. No account needed.", "/play-grow", "Try today's activities", "", ""],
           ].map(([title, description, href, label, image, alt]) => (
             <article className="adg-card" key={title} style={{padding:0, overflow:"hidden", display:"flex", flexDirection:"column"}}>
-              {image ? <img src={image} alt={alt} loading="lazy" decoding="async" style={{width:"100%", aspectRatio:"16 / 10", objectFit:"cover", display:"block"}} /> : <div className="adg-culture-editorial" aria-hidden="true"><span>ASKDOGOOD / CULTURE</span><strong>Music.<br/>Memory.<br/>Meaning.</strong></div>}
+              {image ? <img src={image} alt={alt} loading="lazy" decoding="async" className="adg-discovery-photo" /> : null}
               <div style={{padding:"1.25rem", display:"flex", flexDirection:"column", flex:1}}><h3>{title}</h3><p style={{flex:1}}>{description}</p><div style={{marginTop:"auto"}}><Action href={href} secondary>{label}</Action></div></div>
             </article>
           ))}
@@ -332,10 +331,6 @@ export default function Home() {
           </article>
         </div>
         <p>Need a closer pickup? <a className="adg-text-link" href="https://www.capitalareafoodbank.org/find-food-assistance/">Search the Capital Area Food Bank map.</a> To find more help or give directly to the regional campaign, visit <a className="adg-text-link" href="https://www.nbcwashington.com/community/how-to-donate-to-food-4-families-and-how-to-find-help/4174658/">NBC4 and Telemundo 44’s Food 4 Families</a>.</p>
-        <figure className="my-5">
-            <img className="adg-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Setting_up_Produce_Stand_%289560825549%29.jpg/960px-Setting_up_Produce_Stand_%289560825549%29.jpg" alt="A market vendor arranging tomatoes in green baskets" loading="lazy" />
-            <figcaption className="adg-small">Setting up at the Columbia Heights Community Marketplace, 2013. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Setting_up_Produce_Stand_(9560825549).jpg">Hakim Fobia / USDA</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
-          </figure>
         <p>Hosting a giveaway at your shop, church, or community center? Send the date, pickup address, eligibility details, and public event link so neighbors can find you.</p>
         <div className="adg-actions"><Action href="/contact?topic=Community%20food%20listing" secondary>Submit or update a food listing</Action></div>
       </Section>
@@ -476,10 +471,6 @@ export default function Home() {
                   See Community Highlights
                 </Action>
               </div>
-            </figure>
-            <figure className="my-5">
-              <img className="adg-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Watch_Out_%283678790941%29.jpg/960px-Watch_Out_%283678790941%29.jpg" alt="Close-up of a performer in a dark cap at an outdoor go-go set" loading="lazy" />
-              <figcaption className="adg-small">Respect Street Go-Go at the Other Folklife Festival in DC, 2009. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Watch_Out_(3678790941).jpg">Steve Snodgrass</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</figcaption>
             </figure>
           </div>
         </div>
