@@ -2,6 +2,7 @@ import "./Home.css";
 import { ClipboardList, MoonStar, Sprout, Stethoscope } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Action, PageIntro, Section } from "@/components/Experience";
+import { DERSFoundation } from "@/components/EverydayWellness";
 import { mission, vision } from "@/content/experience";
 import { catalogById } from "@/data/catalog";
 import { trackEvent } from "@/lib/analytics";
@@ -39,8 +40,16 @@ const pathways = [
     illustration: MoonStar,
     description:
       "Make room for rest, comfortable movement, and a practice that grounds you.",
-    free: ["Build a free DERS plan", "/services#wellness-planner"],
+    free: ["Build a free FREDS plan", "/services#wellness-planner"],
     guide: "7-day-reset",
+    program: null,
+  },
+  {
+    title: "Family Foundation & Community Connection",
+    illustration: MoonStar,
+    description: "Explore everyday routines, supportive relationships and community resources at your own pace.",
+    free: ["Explore community resources", "/community"],
+    guide: null,
     program: null,
   },
 ] as const;
@@ -112,6 +121,7 @@ function WellnessQuiz() {
           >
             Start with a free resource
           </button>
+          {pathway?.guide && (
           <button
             type="button"
             className="adg-button adg-button-secondary"
@@ -119,6 +129,7 @@ function WellnessQuiz() {
           >
             Use a self-paced guide or toolkit
           </button>
+          )}
           {pathway?.program && (
             <button
               type="button"
@@ -150,6 +161,11 @@ function WellnessQuiz() {
               {pathway.free[0]}
             </a>
           </div>
+          <fieldset key={pathway.title + format} style={{marginTop:"1.25rem",padding:"1rem",border:"1px solid #B2CAB9",borderRadius:"0.75rem"}}>
+            <legend style={{fontWeight:600}}>My next-step checklist</legend>
+            {["Open the recommended resource.","Choose one small action that fits my real life.","Pick a day to review what worked."].map(item => <label key={item} style={{display:"flex",gap:".65rem",alignItems:"baseline",margin:".5rem 0"}}><input type="checkbox" />{item}</label>)}
+            <button type="button" className="adg-button adg-button-secondary" onClick={() => window.print()}>Print my next steps</button>
+          </fieldset>
         </>
       )}
       {step > 1 && (
@@ -180,13 +196,30 @@ export default function Home() {
         alt="Looking north along 14th Street NW in Columbia Heights, Washington, DC"
       >
         <div className="adg-actions">
-          <Action href="#discover">Discover Something Good</Action>
+          <Action href="#find-your-next-step">Find Your Next Step</Action>
+          <Action href="#discover" secondary>Discover Something Good</Action>
           <Action href="#pathways" secondary>
             Explore Free Resources & Guides
           </Action>
         </div>
         <p className="adg-small">14th Street NW, Columbia Heights, 2008. Photo by <a className="underline" href="https://commons.wikimedia.org/wiki/File:Columbia_Heights_14th_Street.JPG">AgnosticPreachersKid</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>
       </PageIntro>
+
+      <Section id="welcome-pathways" eyebrow="Clarity over overwhelm" title="Where would you like to begin today?">
+        <p className="adg-lead">Three welcoming doors into AskDoGood. Start wherever you are; there is no single right way to begin.</p>
+        <div className="adg-grid adg-grid-three">
+          <article className="adg-card" style={{background:"#E3EDE6",color:"#244232"}}><h3>Care &amp; Wellness</h3><p>Build realistic routines, prepare for care conversations and make room for rest.</p><Action href="/services" secondary>Explore care and wellness</Action></article>
+          <article className="adg-card" style={{background:"#F4EAD8",color:"#261B15"}}><h3>Food &amp; Nutrition</h3><p>Make the most of your grocery budget, pantry and everyday meals.</p><Action href="/recipes/planner" secondary>Explore the kitchen</Action></article>
+          <article className="adg-card" style={{background:"#F7E4E1",color:"#73271E"}}><h3>Community</h3><p>Connect with neighbors, discover local resources and grow a stronger family foundation.</p><Action href="/community" secondary>Explore community</Action></article>
+        </div>
+        <div className="adg-actions"><Action href="#find-your-next-step">Help me find my next step</Action></div>
+      </Section>
+
+      <DERSFoundation />
+
+      <Section id="find-your-next-step" tone title="Find Your Next Step">
+        <WellnessQuiz />
+      </Section>
 
       <Section id="discover" eyebrow="Live better. Grow together." title="Find something good today">
         <p className="adg-lead">Come for a little inspiration, stay for something useful. Explore at your own pace, share a discovery with a friend, and come back for a fresh daily mix.</p>
@@ -268,9 +301,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="find-your-next-step" tone title="Find Your Next Step">
-        <WellnessQuiz />
-      </Section>
+
 
       <Section id="pathways" title="Explore wellness guides and tools">
         <div className="adg-grid adg-grid-four">
@@ -290,8 +321,7 @@ export default function Home() {
           ))}
         </div>
         <p className="adg-lead">
-          Diet, Exercise, Rest, and Spiritual Practice are the four parts of
-          DERS, our framework for building routines you can live with.
+          FREDS is our framework for building a stronger foundation through Rest, Exercise, Diet and Spirituality.
         </p>
         <div className="adg-actions">
           <Action href="/shop" secondary>
