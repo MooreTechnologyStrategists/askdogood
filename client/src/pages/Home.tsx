@@ -212,6 +212,21 @@ function ArrivalGuide(){
 
 export default function Home() {
   const [entry, setEntry] = useState<{ pathway?: Pathway; version: number }>({ version: 0 });
+  useEffect(() => {
+    function revealHash() {
+      if (!window.location.hash) return;
+      let id: string;
+      try { id=decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
+      const target=document.getElementById(id);
+      if (!target) return;
+      let parent=target.closest("details");
+      while(parent){parent.open=true;parent=parent.parentElement?.closest("details")??null;}
+      requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+    }
+    revealHash();
+    window.addEventListener("hashchange",revealHash);
+    return ()=>window.removeEventListener("hashchange",revealHash);
+  }, []);
   function startPath(title: string) {
     const pathway = pathways.find(p => p.title === title);
     setEntry(previous => ({ pathway, version: previous.version + 1 }));
@@ -238,6 +253,7 @@ export default function Home() {
         <ArrivalGuide />
       </Section>
 
+      <details className="adg-home-shelf" id="explore-life"><summary><span><strong>Learn &amp; grow</strong><small>Explore the four areas, FREDS and a guided personal plan.</small></span></summary>
       <Section id="our-four-areas" eyebrow="Explore at your own pace" title="Four areas of whole-life development">
         <p className="adg-lead">Our existing resources are organized into four connected areas. Explore them when you want to learn more, without having to remember where everything lives.</p>
         <div className="adg-grid adg-grid-two">
@@ -263,6 +279,8 @@ export default function Home() {
         <WellnessQuiz key={entry.version} initialPathway={entry.pathway} />
       </Section>
 
+      </details>
+      <details className="adg-home-shelf" id="explore-discovery"><summary><span><strong>Play &amp; discover</strong><small>Music, games, recipes, nature and stories.</small></span></summary>
       <Section id="discover" eyebrow="Live better. Grow together." title="Find something good today">
         <p className="adg-lead">Come for a little inspiration, stay for something useful. Explore at your own pace, share a discovery with a friend, and come back for a fresh daily mix.</p>
         <div className="adg-grid adg-grid-three">
@@ -283,6 +301,8 @@ export default function Home() {
         <div className="adg-actions"><Action href="/contact?topic=Community%20discovery">Share a local discovery or suggest a topic</Action></div>
       </Section>
 
+      </details>
+      <details className="adg-home-shelf" id="explore-support"><summary><span><strong>Community help &amp; resources</strong><small>Food assistance, grief support and local connections.</small></span></summary>
       <Section id="survivor-day" eyebrow="Saturday, November 21, 2026" title="International Survivors of Suicide Loss Day">
         <div className="adg-card">
           <p>If someone you love died by suicide, you may miss the sound of their laugh or wish someone would say their name. Whether your loss was recent or years ago, there’s room for you here.</p>
@@ -320,6 +340,8 @@ export default function Home() {
         <div className="adg-actions"><Action href="/contact?topic=Community%20food%20listing" secondary>Submit or update a food listing</Action></div>
       </Section>
 
+      </details>
+      <details className="adg-home-shelf" id="explore-offerings"><summary><span><strong>Guides, workshops &amp; activities</strong><small>Browse our existing tools, programs and optional products.</small></span></summary>
       <Section id="featured-experiences" title="Good things to explore right now" eyebrow="Made for real life">
         <div className="adg-grid adg-grid-three">
           <article className="adg-card">
@@ -372,6 +394,8 @@ export default function Home() {
         </div>
       </Section>
 
+      </details>
+      <details className="adg-home-shelf" id="explore-story"><summary><span><strong>Our story &amp; community work</strong><small>Meet DoGood, learn our mission and explore group workshops.</small></span></summary>
       <Section
         id="meet-dogood"
         tone
@@ -460,6 +484,7 @@ export default function Home() {
           </div>
         </div>
       </Section>
+      </details>
     </div>
   );
 }
