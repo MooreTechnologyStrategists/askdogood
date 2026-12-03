@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="narrative">
+  <meta name="description" content="Practical wellness, nourishing food, stronger families and community connection in Prince George’s County and Washington, DC."><link rel="canonical" href="https://askdogood.com/">
   <meta name="design-style" content="terracotta">
   <title>AskDoGood (ADG) — Real Life. Real Wellness. Real Community.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
   <style>
     :root {
       color-scheme: light;
@@ -687,7 +687,7 @@
       border: 1px solid var(--outline-variant);
     }
 
-    /* Interactive FREDS Acronym Explainer */
+    /* Interactive DERS Acronym Explainer */
     .ders-shell {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
@@ -1298,8 +1298,7 @@
         scroll-behavior: auto !important;
       }
     }
-  
-    /* Production extensions to Christopher's original visual system. */
+      /* Production extensions to Christopher's original visual system. */
     .brand-trigger .official-logo { width: 74px; height: 54px; object-fit: contain; }
     .adg-four-pathways { grid-template-columns: repeat(4,minmax(0,1fr)); }
     .adg-four-pathways .track-card { min-width: 0; }
@@ -1359,7 +1358,7 @@
               Real life. Real <em>wellness</em>. Real <em class="sage-italic">community</em>.
             </h1>
             <p class="prose-lead">
-              A warm, welcoming home for everyday health, nourishing food, and honest community care—designed so you always know where to start and what your next gentle step can be.
+              A warm, welcoming home for everyday health, nourishing food, stronger families and career growth—designed so you always know where to start and what your next gentle step can be.
             </p>
             <div class="btn-row">
               <button type="button" class="btn btn-primary" onclick="navigateTo('next-step')">
@@ -1517,7 +1516,7 @@
                 <div class="progress-track" aria-hidden="true">
                   <div id="ders-total-bar" class="progress-fill-sage" style="width: 0%;"></div>
                 </div>
-                <span class="field-helper" style="margin:0;">Small, steady choices across all five pillars stay available while you explore this page.</span>
+                <span class="field-helper" style="margin:0;">Small, steady choices across all five pillars stay available while you explore this page. They reset when you reload.</span>
               </div>
             </div>
 
@@ -1579,9 +1578,9 @@
             <article class="arch-card track-card">
               <div>
                 <span class="badge-rose" style="background-color: var(--secondary-container); color: var(--secondary); border-color: var(--outline-variant);">Pillar 03</span>
-                <h3 class="subhead-title" style="margin-top: var(--space-md);">Community</h3>
+                <h3 class="subhead-title" style="margin-top: var(--space-md);">Family &amp; Community</h3>
                 <p class="prose-body">
-                  Warm neighborhood connection across Prince George’s County and Washington, DC—sharing meals, stories, and encouragement.
+                  Heal, rebuild and strengthen safe family relationships and find warm neighborhood connection across Prince George’s County and Washington, DC.
                 </p>
                 <ul class="track-card-meta">
                   <li><span>•</span><span>Local DMV gatherings &amp; seasonal circles</span></li>
@@ -1750,7 +1749,7 @@
                 Ready to put your routed track into gentle motion this week?
               </h2>
               <p class="prose-body" style="margin:0;">
-                Use our interactive checklist tailored to Care &amp; Wellness, Food &amp; Nutrition, Community, and the five FREDS pillars—and download a copy anytime.
+                Use our interactive checklist tailored to Care &amp; Wellness, Food &amp; Nutrition, Community, and Career &amp; Development, grounded in the five FREDS pillars—and download a copy anytime.
               </p>
             </div>
             <button type="button" id="toggle-checklist-btn" class="btn btn-primary" aria-expanded="false" aria-controls="next-step-checklist-drawer" onclick="toggleChecklistDrawer()">
@@ -1926,7 +1925,7 @@
               <textarea id="contact-message" class="textarea-control" placeholder="Share a bit about what you’re looking for…" required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary">Send Message</button>
+            <button type="submit" class="btn btn-primary">Open Email Draft</button>
             <div id="contact-status" class="status-banner" role="status" hidden></div>
           </form>
 
@@ -2091,7 +2090,7 @@
       },
       community: {
         id: `community`,
-        name: `Community`,
+        name: `Family & Community`,
         badgeClass: `badge-rose`,
         cardClass: `track-community`,
         tagline: `Shared encouragement across Prince George’s County & Washington, DC`,
@@ -2438,6 +2437,7 @@
       });
 
       const s = appState.survey;
+      const escapeHtml = v => String(v).replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\'":"&#39;"}[c]));
       const hasCustomContext = !!(s.referral || s.location || s.dersFocus);
       const dersLabel = s.dersFocus && DERS_DATA[s.dersFocus] ? (s.dersFocus + ` — ` + DERS_DATA[s.dersFocus].title) : `Balanced FREDS foundation`;
 
@@ -2463,7 +2463,7 @@
         <p style="font-weight: 600; color: var(--on-surface); margin: 0 0 var(--space-md);">${track.tagline}</p>
         <p class="prose-body">${track.summary}</p>
         <div style="padding: var(--space-md); background: var(--surface-container); border-radius: var(--rounded); margin-bottom: var(--space-md); font-size: 0.9rem; color: var(--on-surface-variant);">
-          <strong>Your context:</strong> ${contextNote}
+          <strong>Your context:</strong> ${escapeHtml(contextNote)}
         </div>
         <p class="field-label" style="margin-bottom: var(--space-xs);">Your next 3 gentle moves:</p>
         <ol class="nextstep-steps-list">${stepsHtml}</ol>
