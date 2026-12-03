@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
 @custom-variant dark (&:is(.dark *));
 
@@ -44,8 +44,8 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Custom font families */
-  --font-sans: "Sora", "Segoe UI", system-ui, sans-serif;
-  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 
 :root {
@@ -1370,3 +1370,85 @@ html {
 .adg-newsletter-section .adg-subscribe h3 { color:#173c32; }
 .adg-newsletter-section .adg-subscribe p { color:#36564b; }
 .adg-newsletter-section .adg-subscribe .adg-button { background:#174c3c; color:#fffaf1; }
+
+/* Christopher Gaines's editorial design system, adapted to the existing app. */
+body { background:#faf5ef; background-image:none; font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+.adg-site-content,.adg-header,.adg-footer { font-family:"Plus Jakarta Sans",system-ui,sans-serif; }
+.adg-site-content :is(h1,h2,h3,h4),.adg-footer h3 {font-family:"Cormorant Garamond",Georgia,serif; font-weight:600; letter-spacing:-.015em;}
+.adg-site-content h1 {font-size:clamp(2.5rem,1.6rem + 3.6vw,4.25rem);line-height:1.05;}
+.adg-site-content h2 {font-size:clamp(1.85rem,1.3rem + 2vw,2.75rem);line-height:1.1;}
+.adg-site-content h3 {font-size:clamp(1.3rem,1.08rem + .55vw,1.65rem);line-height:1.2;}
+.adg-page {color:#261b15;background:#faf5ef;}
+.adg-intro {background:radial-gradient(circle at 85% 18%,#f7e4e1,transparent 52%),radial-gradient(circle at 12% 82%,#e3ede6,transparent 48%),#faf5ef;border-color:#dfd0be;}
+.adg-section .container,.adg-intro .container {max-width:1160px;}
+.adg-tinted {background:#f3ebe2;}
+.adg-card {border-color:#dfd0be;border-radius:.875rem;box-shadow:0 4px 18px rgb(38 27 21 / .05);}
+.adg-eyebrow {font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#a84438;letter-spacing:.14em;font-size:.78rem;}
+.adg-button {background:#a84438;border-color:#a84438;border-radius:9999px;font-size:.95rem;min-height:44px;font-weight:600;}
+.adg-button:hover {background:#8f362c;color:#fff;}
+.adg-button-secondary {background:#fff;color:#3f6650;border-color:#b2cab9;}
+.adg-button-secondary:hover {background:#e3ede6;color:#244232;}
+.adg-text-link {color:#3f6650;}
+.adg-header {background:#faf5ef;border-color:#dfd0be;}
+.adg-desktop-nav a {padding:.45rem .6rem;border-radius:9999px;}
+.adg-desktop-nav a[aria-current=page] {background:#f7e4e1;color:#73271e;text-decoration:none;}
+.adg-header-contact {background:#e3ede6;color:#244232;border-color:#b2cab9;border-radius:9999px;}
+.adg-christopher-home .adg-lead {max-width:62ch;color:#57483f;}
+.adg-christopher-home .adg-section {padding-block:clamp(2.5rem,5vw,4rem);}
+.adg-christopher-home .adg-grid-two {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+.adg-editorial-split,.adg-christopher-survey {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:start;}
+.adg-editorial-principles {display:grid;gap:1rem;}
+.adg-editorial-principles article {background:white;border:1px solid #dfd0be;border-radius:.875rem;padding:1.15rem 1.4rem;}
+.adg-editorial-principles p:last-child {margin-bottom:0;}
+.adg-christopher-survey {color:#261b15;}
+.adg-survey-result {background:#fff;border-color:#b2cab9;scroll-margin-top:7rem;}
+.adg-survey-form .adg-input {border-color:#c4b29e;color:#261b15;border-radius:.5rem;}
+.adg-survey-field {margin:1.5rem 0 1rem;border:0;min-width:0;padding:0;}
+.adg-survey-field legend {font-weight:700;margin-bottom:.6rem;}
+.adg-survey-choice {display:flex;gap:.75rem;align-items:flex-start;padding:.8rem 1rem;background:white;border:1px solid #dfd0be;border-radius:.65rem;margin:.5rem 0;cursor:pointer;min-height:44px;color:#261b15;}
+.adg-survey-choice input {appearance:auto;flex-shrink:0;accent-color:#a84438;width:1.15rem;height:1.15rem;margin-top:.25rem;}
+.adg-survey-choice small {display:block;color:#57483f;font-size:.88rem;line-height:1.5;margin-top:.3rem;}
+.adg-survey-choice.is-selected {background:#e3ede6;border-color:#3f6650;}
+.adg-survey-pills {display:flex;flex-wrap:wrap;gap:.5rem;}
+.adg-survey-pills .adg-survey-choice {margin:0;}
+.adg-survey-links {display:grid;gap:.7rem;align-items:start;}
+.adg-next-checklist {border-top:1px solid #dfd0be;margin-top:1.4rem;padding-top:1.4rem;}
+.adg-next-checklist progress {width:100%;accent-color:#3f6650;}
+.adg-culture-editorial {aspect-ratio:16/10;background:#3f6650;color:#faf5ef;display:flex;flex-direction:column;justify-content:space-between;padding:1.25rem;}
+.adg-culture-editorial span {font-size:.7rem;letter-spacing:.12em;}
+.adg-culture-editorial strong {font:600 clamp(1.8rem,4vw,3.2rem)/.95 "Cormorant Garamond",Georgia,serif;}
+.adg-christopher-home :is(a,button,input,select):focus-visible {outline:3px solid #a84438;outline-offset:3px;}
+@media(max-width:760px){.adg-editorial-split,.adg-christopher-survey,.adg-christopher-home .adg-grid-two {grid-template-columns:1fr;}.adg-christopher-home .adg-button {white-space:normal;}.adg-survey-result {scroll-margin-top:6rem;}}
+
+/* Intent-first entry: keep each visit focused, with progressively disclosed choices. */
+.adg-arrival-card {display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;padding:clamp(1.1rem,3vw,1.6rem);border:1px solid #dfd0be;border-radius:.875rem;background:#fff;color:#261b15;cursor:pointer;box-shadow:0 4px 18px rgb(38 27 21 / .05);}
+.adg-arrival-card:hover,.adg-arrival-card.is-selected {background:#e3ede6;border-color:#3f6650;}
+.adg-arrival-card .adg-arrival-action {font-weight:600;color:#3f6650;margin-top:auto;}
+.adg-arrival-panel {margin-top:1.25rem;scroll-margin-top:7rem;}
+.adg-arrival-options {display:grid;gap:.6rem;}
+.adg-arrival-options .adg-button {justify-content:flex-start;text-align:left;white-space:normal;}
+.adg-arrival-options .is-selected {background:#e3ede6;color:#244232;border-color:#3f6650;}
+.adg-arrival-result {margin-top:1.2rem;padding:1.2rem;border-radius:.875rem;background:#faf5ef;border:1px solid #dfd0be;scroll-margin-top:7rem;}
+.adg-arrival-result .adg-actions {margin-top:.8rem;}
+
+/* Keep the welcome concise and let readers open only the collections they need. */
+.adg-home-shelf {max-width:1160px;margin:1rem auto;padding:0 clamp(1rem,3vw,2rem);scroll-margin-top:6rem;}
+.adg-home-shelf>summary {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.4rem;list-style:none;border:1px solid #dfd0be;border-radius:.875rem;background:#fff;cursor:pointer;}
+.adg-home-shelf>summary::-webkit-details-marker {display:none;}
+.adg-home-shelf>summary::after {content:"+";font-size:1.65rem;color:#a84438;flex-shrink:0;}
+.adg-home-shelf[open]>summary::after {content:"−";}
+.adg-home-shelf>summary strong {display:block;font:600 1.65rem/1.15 "Cormorant Garamond",Georgia,serif;color:#261b15;}
+.adg-home-shelf>summary small {display:block;font-size:.875rem;line-height:1.55;color:#57483f;margin-top:.3rem;}
+.adg-home-shelf[open]>summary {background:#e3ede6;border-color:#b2cab9;}
+.adg-home-shelf>summary:focus-visible {outline:3px solid #a84438;outline-offset:3px;}
+.adg-home-shelf:last-child {margin-bottom:3rem;}
+.adg-home-shelf .adg-section .container {padding-inline:0;}
+.adg-christopher-home #welcome-pathways {padding-top:2rem;padding-bottom:2rem;}
+
+/* Image policy: the story comes first, and authentic photography supports it. */
+.adg-christopher-home .adg-intro .adg-photo {aspect-ratio:5/4;max-height:320px;object-fit:cover;border-radius:1rem;}
+.adg-discovery-photo {width:100%;max-height:165px;object-fit:cover;display:block;}
+.adg-christopher-home #discover .adg-card {min-height:180px;}
+.adg-christopher-home #meet-dogood .adg-photo {max-width:300px;aspect-ratio:4/5;max-height:320px;object-fit:contain;justify-self:center;}
+.adg-christopher-home #community-highlights .adg-photo {max-height:240px;object-fit:cover;}
+@media(max-width:760px){.adg-christopher-home .adg-intro .adg-photo {max-height:210px;aspect-ratio:16/9;}.adg-christopher-home #discover .adg-card {min-height:0;}}

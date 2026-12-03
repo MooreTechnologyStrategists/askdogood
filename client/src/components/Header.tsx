@@ -2,12 +2,11 @@ import { Link, useLocation } from "wouter";
 import { useEffect, useState, type ComponentPropsWithoutRef } from "react";
 import { Menu, X } from "lucide-react";
 const nav = [
-  ["Home", "/"],
-  ["Play & Grow", "/play-grow"],
-  ["Find Your Next Step", "/#find-your-next-step"],
-  ["Wellness Guides", "/#pathways"],
-  ["Our Story", "/about"],
-  ["Community Workshops", "/work-with-askdogood"],
+  ["Start here", "/#welcome-pathways"],
+  ["Get help", "/resources#right-now"],
+  ["Learn & grow", "/#our-four-areas"],
+  ["Play & discover", "/#discover"],
+  ["Our story", "/about"],
   ["Shop", "/shop"],
 ];
 function NavLink({
@@ -53,10 +52,11 @@ export default function Header() {
             </NavLink>
           ))}
         </nav>
-        <Link href="/contact" className="adg-header-contact">
+        <Link href="/contact?topic=Conversation%20support" className="adg-header-contact">
           Let’s talk
         </Link>
         <button
+          type="button"
           className="adg-menu-button"
           onClick={() => setOpen(!open)}
           aria-expanded={open}

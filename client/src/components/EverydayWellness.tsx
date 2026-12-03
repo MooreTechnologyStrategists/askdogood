@@ -5,12 +5,16 @@ import { dersPillars, fredsFoundation } from "@/content/wellnessFramework";
 // Preserve the existing component name and #ders anchor for backward-compatible links.
 export function DERSFoundation() {
   const orderedPillars = ["rest", "exercise", "diet", "spiritual"].map(key => dersPillars.find(p => p.key === key)!);
-  return <Section id="ders" eyebrow="Our shared foundation" title="FREDS: build a stronger foundation.">
-    <p className="adg-lead">Rest, Exercise, Diet and Spirituality fill and strengthen the foundation of our lives. They are interconnected practices, not separate boxes to check.</p>
+  const [selected,setSelected]=useState(0);
+  const [checked,setChecked]=useState<Record<string,boolean>>({});
+  const practices=[["Choose a realistic wind-down time.","Protect a short screen-free pause.","Remove one nonurgent task from your evening."],["Take a comfortable movement break.","Stretch gently or move to a favorite song.","Plan a movement activity that fits your abilities."],["Check your pantry before shopping.","Choose one familiar nourishing meal.","Prepare a snack for a busy day."],["Make time for prayer or reflection if meaningful to you.","Write down one thing you appreciate.","Offer encouragement to someone you trust."]];
+  const p=orderedPillars[selected];
+  return <Section id="ders" eyebrow="Our everyday foundation" title="FREDS: build a stronger foundation.">
+    <p className="adg-lead">Rest, Exercise, Diet and Spirituality fill and strengthen the foundation of our lives. Select each letter to explore practical ways to make that foundation stronger.</p>
     <div style={{background:"#244E3B",color:"#FFF5E6",padding:"clamp(1rem, 4vw, 2rem)",borderRadius:"1.25rem"}}>
-      <h3 style={{color:"#FFF5E6",marginTop:0}}>F — {fredsFoundation.name}</h3>
-      <p>{fredsFoundation.description}</p>
-      <div className="adg-grid adg-grid-two">{orderedPillars.map((p,i) => <article className="adg-card" key={p.key} style={{background:["#E4D5BA","#BCD1B4","#E9B69A","#EBD1CF"][i],color:"#203B2D"}}><h3 style={{color:"#203B2D"}}>{["R","E","D","S"][i]} — {p.key==="spiritual"?"Spirituality":p.name}</h3><p style={{color:"#203B2D"}}>{p.description}</p></article>)}</div>
+      <h3 style={{color:"#FFF5E6",marginTop:0}}>F — {fredsFoundation.name}</h3><p>{fredsFoundation.description}</p>
+      <div className="adg-grid adg-grid-four">{orderedPillars.map((pillar,i)=><button type="button" className="adg-card" key={pillar.key} aria-pressed={selected===i} onClick={()=>setSelected(i)} style={{background:["#E4D5BA","#BCD1B4","#E9B69A","#EBD1CF"][i],color:"#203B2D",textAlign:"left",border:selected===i?"3px solid #fff5e6":"1px solid transparent"}}><strong style={{fontSize:"2rem",display:"block"}}>{["R","E","D","S"][i]}</strong>{pillar.key==="spiritual"?"Spirituality":pillar.name}<small style={{display:"block"}}>{practices[i].filter((_,j)=>checked[i+"-"+j]).length} of 3 checked</small></button>)}</div>
+      <div className="adg-card" style={{color:"#261b15",background:"#faf5ef",marginTop:"1rem"}}><h3>{p.key==="spiritual"?"Spirituality":p.name}</h3><p>{p.description}</p><p><strong>Try one small practice today.</strong></p>{practices[selected].map((habit,j)=><label key={habit} className="adg-survey-choice"><input type="checkbox" checked={!!checked[selected+"-"+j]} onChange={e=>setChecked(v=>({...v,[selected+"-"+j]:e.target.checked}))}/>{habit}</label>)}<p>{Object.values(checked).filter(Boolean).length} of 12 everyday practices checked. Your check-in stays in this page until you leave or refresh.</p><Action href="/services#wellness-planner" secondary>Build my FREDS plan</Action></div>
       <p style={{marginBottom:0,marginTop:"1rem",fontWeight:600}}>Stronger individuals. Stronger families. Generational growth.</p>
     </div>
     <p className="adg-small">FREDS is a practical wellness education framework, not a medical assessment or relationship treatment. Faith, reflection and purpose are personal; participation in religious practice is never required. Safety comes first.</p>
