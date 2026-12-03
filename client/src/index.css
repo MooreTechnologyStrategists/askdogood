@@ -1430,3 +1430,17 @@ body { background:#faf5ef; background-image:none; font-family:"Plus Jakarta Sans
 .adg-arrival-options .is-selected {background:#e3ede6;color:#244232;border-color:#3f6650;}
 .adg-arrival-result {margin-top:1.2rem;padding:1.2rem;border-radius:.875rem;background:#faf5ef;border:1px solid #dfd0be;scroll-margin-top:7rem;}
 .adg-arrival-result .adg-actions {margin-top:.8rem;}
+
+/* Keep the welcome concise and let readers open only the collections they need. */
+.adg-home-shelf {max-width:1160px;margin:1rem auto;padding:0 clamp(1rem,3vw,2rem);scroll-margin-top:6rem;}
+.adg-home-shelf>summary {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.2rem 1.4rem;list-style:none;border:1px solid #dfd0be;border-radius:.875rem;background:#fff;cursor:pointer;}
+.adg-home-shelf>summary::-webkit-details-marker {display:none;}
+.adg-home-shelf>summary::after {content:"+";font-size:1.65rem;color:#a84438;flex-shrink:0;}
+.adg-home-shelf[open]>summary::after {content:"−";}
+.adg-home-shelf>summary strong {display:block;font:600 1.65rem/1.15 "Cormorant Garamond",Georgia,serif;color:#261b15;}
+.adg-home-shelf>summary small {display:block;font-size:.875rem;line-height:1.55;color:#57483f;margin-top:.3rem;}
+.adg-home-shelf[open]>summary {background:#e3ede6;border-color:#b2cab9;}
+.adg-home-shelf>summary:focus-visible {outline:3px solid #a84438;outline-offset:3px;}
+.adg-home-shelf:last-child {margin-bottom:3rem;}
+.adg-home-shelf .adg-section .container {padding-inline:0;}
+.adg-christopher-home #welcome-pathways {padding-top:2rem;padding-bottom:2rem;}
