@@ -1419,3 +1419,14 @@ body { background:#faf5ef; background-image:none; font-family:"Plus Jakarta Sans
 .adg-culture-editorial strong {font:600 clamp(1.8rem,4vw,3.2rem)/.95 "Cormorant Garamond",Georgia,serif;}
 .adg-christopher-home :is(a,button,input,select):focus-visible {outline:3px solid #a84438;outline-offset:3px;}
 @media(max-width:760px){.adg-editorial-split,.adg-christopher-survey,.adg-christopher-home .adg-grid-two {grid-template-columns:1fr;}.adg-christopher-home .adg-button {white-space:normal;}.adg-survey-result {scroll-margin-top:6rem;}}
+
+/* Intent-first entry: keep each visit focused, with progressively disclosed choices. */
+.adg-arrival-card {display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;padding:clamp(1.1rem,3vw,1.6rem);border:1px solid #dfd0be;border-radius:.875rem;background:#fff;color:#261b15;cursor:pointer;box-shadow:0 4px 18px rgb(38 27 21 / .05);}
+.adg-arrival-card:hover,.adg-arrival-card.is-selected {background:#e3ede6;border-color:#3f6650;}
+.adg-arrival-card .adg-arrival-action {font-weight:600;color:#3f6650;margin-top:auto;}
+.adg-arrival-panel {margin-top:1.25rem;scroll-margin-top:7rem;}
+.adg-arrival-options {display:grid;gap:.6rem;}
+.adg-arrival-options .adg-button {justify-content:flex-start;text-align:left;white-space:normal;}
+.adg-arrival-options .is-selected {background:#e3ede6;color:#244232;border-color:#3f6650;}
+.adg-arrival-result {margin-top:1.2rem;padding:1.2rem;border-radius:.875rem;background:#faf5ef;border:1px solid #dfd0be;scroll-margin-top:7rem;}
+.adg-arrival-result .adg-actions {margin-top:.8rem;}
