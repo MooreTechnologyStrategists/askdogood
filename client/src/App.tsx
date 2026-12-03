@@ -92,6 +92,13 @@ import ImageStudio from "./pages/ImageStudio";
 
 // Clinical Recipe System page - using standalone component from pages folder
 
+function LandingRedirect() {
+  useEffect(() => {
+    window.location.replace("/christopher-landing.html" + window.location.search + window.location.hash);
+  }, []);
+  return <p><a href="/christopher-landing.html">Open AskDoGood</a></p>;
+}
+
 function Router() {
   const [location] = useLocation();
 
@@ -117,7 +124,8 @@ function Router() {
       <Switch>
         <Route path="/services" component={WellnessServices} />
         <Route path="/my-toolkit" component={MyToolkit} />
-        <Route path="/" component={Home} />
+        <Route path="/" component={LandingRedirect} />
+        <Route path="/explore" component={Home} />
         <Route path="/login" component={Login} />
         <Route path="/signup" component={Signup} />
 
