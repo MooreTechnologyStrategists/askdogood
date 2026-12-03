@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>AskDoGood (ADG) — Real Life. Real Wellness. Real Community.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — warm sunlit plaster & soft sage/rose washes */
+      --background: #faf5ef;
+      --surface-container-low: #ffffff;
+      --surface-container: #f3ebe2;
+      --surface-container-high: #e8ddd1;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --rose-border: #d8a79f;
+      --sage-border: #b2cab9;
+      --button-outline: #c4b29e;
+
+      /* Accents — Terracotta Rose & Soft Sage */
+      --primary: #a84438;
+      --primary-hover: #8f362c;
+      --on-primary: #ffffff;
+      --primary-container: #f7e4e1;
+      --on-primary-container: #73271e;
+
+      --secondary: #875f22;
+      --secondary-container: #f4ead8;
+
+      --tertiary: #3f6650;
+      --tertiary-hover: #31523f;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #e3ede6;
+      --on-tertiary-container: #244232;
+
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe8e8;
+
+      /* Semantic */
+      --positive: #3f6650;
+      --warning: #9a651a;
+      --focus: #a84438;
+
+      /* Data series */
+      --data-1: #a84438;
+      --data-2: #3f6650;
+      --data-3: #875f22;
+      --data-4: #8c4f57;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-label: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.85rem, 1.3rem + 2vw, 2.75rem);
+      --subhead-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.875rem;
+      --rounded-arch: 28px 28px 8px 8px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+      --soft-shadow-raised: 0 10px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --hero-glow: radial-gradient(circle at 85% 18%, var(--primary-container), transparent 52%),
+                   radial-gradient(circle at 12% 82%, var(--tertiary-container), transparent 48%);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .site-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Top utility strip */
+    .community-ribbon {
+      background-color: var(--surface-container);
+      border-bottom: var(--warm-hairline);
+      padding-block: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .community-ribbon-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .ribbon-location {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .ribbon-note {
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    /* Static site header */
+    .site-header {
+      background-color: var(--background);
+      border-bottom: var(--warm-hairline);
+      padding-block: var(--space-md);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-md);
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      border-radius: var(--rounded);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.55rem;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .brand-tagline {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .nav-btn.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--rose-border);
+    }
+
+    .nav-btn.nav-cta {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--sage-border);
+    }
+
+    .nav-btn.nav-cta.is-active {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .kicker-sage {
+      color: var(--tertiary);
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .subhead-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .display-title em,
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-title em.sage-italic,
+    .display-title em.sage-italic {
+      color: var(--tertiary);
+    }
+
+    .prose-lead {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    .prose-body {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Brass diamond divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-xl);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Badges & pills */
+    .badge-sage {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--sage-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-rose {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--rose-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .btn-sage {
+      background-color: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .btn-sage:hover:not(:disabled) {
+      background-color: var(--tertiary-hover);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-outline);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    /* Page views */
+    .page-view {
+      display: none;
+      flex: 1;
+    }
+
+    .page-view.is-active {
+      display: block;
+      animation: viewFadeIn var(--dur-long) var(--ease-out);
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Sections */
+    .section-band {
+      padding-block: var(--space-2xl);
+    }
+
+    .section-band-tinted {
+      background-color: var(--surface-container);
+      border-top: var(--warm-hairline);
+      border-bottom: var(--warm-hairline);
+      padding-block: var(--space-2xl);
+    }
+
+    .hero-band {
+      padding-block: var(--space-2xl) var(--space-xl);
+      background-image: var(--hero-glow);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    /* Riad arch card */
+    .arch-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-rose {
+      background-color: var(--primary-container);
+      border-color: var(--rose-border);
+    }
+
+    .arch-card.is-sage {
+      background-color: var(--tertiary-container);
+      border-color: var(--sage-border);
+    }
+
+    .panel-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Hero compass card */
+    .compass-list {
+      list-style: none;
+      margin: var(--space-md) 0 var(--space-lg);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .compass-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      text-align: left;
+    }
+
+    .compass-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      margin-top: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .dot-rose { background-color: var(--primary); }
+    .dot-sage { background-color: var(--tertiary); }
+    .dot-brass { background-color: var(--secondary); }
+
+    /* About AskDoGood */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .pillar-summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .pillar-summary-item {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-badge-rose {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--rose-border);
+    }
+
+    .icon-badge-sage {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--sage-border);
+    }
+
+    .icon-badge-brass {
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Interactive FREDS Acronym Explainer */
+    .ders-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .ders-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .ders-letter-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 128px;
+      padding: var(--space-lg);
+      border-radius: var(--rounded-arch);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .ders-letter-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .ders-letter-btn[data-tone="sage"] {
+      background-color: var(--tertiary-container);
+      border-color: var(--sage-border);
+      color: var(--on-tertiary-container);
+    }
+
+    .ders-letter-btn[data-tone="rose"] {
+      background-color: var(--primary-container);
+      border-color: var(--rose-border);
+      color: var(--on-primary-container);
+    }
+
+    .ders-letter-btn.is-selected[data-tone="sage"] {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .ders-letter-btn.is-selected[data-tone="rose"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .ders-big-letter {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2.75rem;
+      line-height: 0.95;
+    }
+
+    .ders-word {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .ders-sub-count {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .ders-detail-panel {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .ders-detail-panel.tone-sage {
+      border-top: 4px solid var(--tertiary);
+    }
+
+    .ders-detail-panel.tone-rose {
+      border-top: 4px solid var(--primary);
+    }
+
+    .ders-detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .ders-habits-list {
+      list-style: none;
+      margin: var(--space-md) 0 var(--space-lg);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .ders-habit-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background-color: var(--background);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .ders-habit-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .ders-habit-btn.is-checked {
+      background-color: var(--tertiary-container);
+      border-color: var(--sage-border);
+      color: var(--on-tertiary-container);
+    }
+
+    .habit-check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--surface-container-low);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .ders-habit-btn.is-checked .habit-check-box {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary);
+    }
+
+    .ders-balance-bar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill-sage {
+      height: 100%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-fill-rose {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* What You'll Find Here cards */
+    .track-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      gap: var(--space-md);
+    }
+
+    .track-card-meta {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .track-card-meta li {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    /* Find Your Next Step page */
+    .nextstep-banner {
+      background-color: var(--surface-container);
+      border-bottom: var(--warm-hairline);
+      padding-block: var(--space-xl);
+      background-image: var(--hero-glow);
+    }
+
+    .nextstep-header-line {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-tertiary-container);
+      margin-bottom: var(--space-md);
+    }
+
+    .survey-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .survey-question-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .survey-step-block {
+      padding-bottom: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .survey-step-block:last-of-type {
+      border-bottom: 0;
+      margin-bottom: var(--space-md);
+      padding-bottom: 0;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .field-helper {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .input-control,
+    .select-control,
+    .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    .textarea-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .input-control:focus,
+    .select-control:focus,
+    .textarea-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+      outline: none;
+    }
+
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background-color: var(--background);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .radio-option:hover {
+      background-color: var(--surface-container);
+    }
+
+    .radio-option.is-chosen {
+      background-color: var(--primary-container);
+      border-color: var(--rose-border);
+    }
+
+    .radio-option.is-chosen-sage {
+      background-color: var(--tertiary-container);
+      border-color: var(--sage-border);
+    }
+
+    .radio-option input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Diagnostic output panel */
+    .diagnostic-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .diagnostic-card.track-care {
+      border-top: 5px solid var(--primary);
+    }
+
+    .diagnostic-card.track-food {
+      border-top: 5px solid var(--tertiary);
+    }
+
+    .diagnostic-card.track-community {
+      border-top: 5px solid var(--secondary);
+    }
+
+    .track-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .track-pill {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+      background-color: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .track-pill.is-active {
+      background-color: var(--on-surface);
+      color: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+
+    .nextstep-steps-list {
+      margin: var(--space-md) 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+    }
+
+    /* Free Next-Step Checklist Band (near footer above newsletter signup) */
+    .checklist-cta-band {
+      background-color: var(--tertiary-container);
+      border-top: 1px solid var(--sage-border);
+      border-bottom: 1px solid var(--sage-border);
+      padding-block: var(--space-xl);
+    }
+
+    .checklist-cta-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .checklist-drawer {
+      margin-top: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--sage-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .checklist-drawer[hidden] {
+      display: none;
+    }
+
+    .checklist-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+    }
+
+    .checklist-item-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 52px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background-color: var(--background);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .checklist-item-btn.is-done {
+      background-color: var(--primary-container);
+      border-color: var(--rose-border);
+    }
+
+    /* Mission & Vision */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-xl);
+    }
+
+    /* Contact page */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Inline status messages */
+    .status-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      margin-top: var(--space-md);
+    }
+
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    .status-success {
+      background-color: var(--tertiary-container);
+      border: 1px solid var(--sage-border);
+      color: var(--on-tertiary-container);
+    }
+
+    .status-error {
+      background-color: var(--error-container);
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+
+    /* Newsletter & Footer */
+    .newsletter-band {
+      background-color: var(--primary-container);
+      border-top: 1px solid var(--rose-border);
+      padding-block: var(--space-2xl);
+    }
+
+    .newsletter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .newsletter-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .newsletter-form-row .field-group {
+      flex: 1 1 220px;
+      margin-bottom: 0;
+    }
+
+    .site-footer {
+      background-color: var(--surface-container);
+      border-top: var(--warm-hairline);
+      padding-block: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .footer-link-btn {
+      background: transparent;
+      border: 0;
+      padding: var(--space-xs) 0;
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .about-grid,
+      .ders-shell,
+      .survey-layout,
+      .contact-grid,
+      .newsletter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: var(--space-md);
+      }
+
+      .ders-tabs {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section-band,
+      .section-band-tinted,
+      .hero-band,
+      .newsletter-band {
+        padding-block: var(--space-xl);
+      }
+
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Production extensions to Christopher's original visual system. */
+    .brand-trigger .official-logo { width: 74px; height: 54px; object-fit: contain; }
+    .adg-four-pathways { grid-template-columns: repeat(4,minmax(0,1fr)); }
+    .adg-four-pathways .track-card { min-width: 0; }
+    .resource-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: var(--rounded-lg); }
+    .resource-card a, a.btn { text-decoration: none; }
+    .resource-card .btn { margin-top: auto; }
+    .resource-card { display:flex; flex-direction:column; gap:var(--space-sm); }
+    .foundation-note { margin-top:var(--space-xl); }
+    .site-nav .nav-btn { text-decoration:none; }
+    @media(max-width: 1100px) { .adg-four-pathways { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+    @media(max-width: 620px) { .adg-four-pathways { grid-template-columns: 1fr; } .brand-trigger .official-logo {width:60px;height:44px;} }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <!-- Regional orientation strip -->
+    <div class="community-ribbon">
+      <div class="container community-ribbon-inner">
+        <span class="ribbon-location">
+          <i data-lucide="map-pin" aria-hidden="true" width="16" height="16"></i>
+          Prince George’s County &amp; Washington, DC
+        </span>
+        <span class="ribbon-note">Warm Everyday Wellness &amp; Community Hub</span>
+      </div>
+    </div>
+
+    <!-- Static top site header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <button type="button" class="brand-trigger" onclick="navigateTo('home')" aria-label="Go to AskDoGood Homepage">
+          <img class="official-logo" src="/images/branding/askdogood-logo.png" alt="AskDoGood official logo">
+          <span class="brand-text-group">
+            <span class="brand-name">AskDoGood</span>
+            <span class="brand-tagline">Real life · Real wellness · Real community</span>
+          </span>
+        </button>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <button type="button" class="nav-btn is-active" data-nav="home" onclick="navigateTo('home')" aria-current="page">Home</button>
+          <button type="button" class="nav-btn nav-cta" data-nav="next-step" onclick="navigateTo('next-step')">Find Your Next Step</button>
+          <button type="button" class="nav-btn" data-nav="mission" onclick="navigateTo('mission')">Mission &amp; Vision</button>
+          <button type="button" class="nav-btn" data-nav="contact" onclick="navigateTo('contact')">Contact</button>
+          <a class="nav-btn" href="/explore">Resources</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         PAGE 1: REDESIGNED HOMEPAGE
+         ===================================================================== -->
+    <main id="view-home" class="page-view is-active" aria-labelledby="home-hero-title">
+      <section class="hero-band">
+        <div class="container hero-grid">
+          <div>
+            <p class="kicker">AskDoGood · Prince George’s County &amp; Washington, DC</p>
+            <h1 id="home-hero-title" class="display-title">
+              Real life. Real <em>wellness</em>. Real <em class="sage-italic">community</em>.
+            </h1>
+            <p class="prose-lead">
+              A warm, welcoming home for everyday health, nourishing food, and honest community care—designed so you always know where to start and what your next gentle step can be.
+            </p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="navigateTo('next-step')">
+                <span>Find Your Next Step</span>
+                <i data-lucide="arrow-right" aria-hidden="true" width="18" height="18"></i>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="scrollToSection('ders-foundation')">
+                <span>Explore FREDS Foundation</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="arch-card is-rose" aria-label="AskDoGood quick orientation">
+            <span class="badge-sage">4 Clear Pathways</span>
+            <h2 class="subhead-title" style="margin-top: var(--space-md);">Where would you like to begin today?</h2>
+            <ul class="compass-list">
+              <li class="compass-item">
+                <span class="compass-dot dot-rose" aria-hidden="true"></span>
+                <div>
+                  <strong>Care &amp; Wellness</strong>
+                  <div class="field-helper" style="margin:0;">Daily rhythms, rest, and steady habits grounded in FREDS.</div>
+                </div>
+              </li>
+              <li class="compass-item">
+                <span class="compass-dot dot-sage" aria-hidden="true"></span>
+                <div>
+                  <strong>Food &amp; Nutrition</strong>
+                  <div class="field-helper" style="margin:0;">Nourishing, culturally familiar recipes and approachable meals.</div>
+                </div>
+              </li>
+              <li class="compass-item">
+                <span class="compass-dot dot-brass" aria-hidden="true"></span>
+                <div>
+                  <strong>Family &amp; Community</strong>
+                  <div class="field-helper" style="margin:0;">Neighborhood connection across Prince George’s County &amp; DC.</div>
+                </div>
+              </li>
+              <li class="compass-item"><span class="compass-dot dot-rose" aria-hidden="true"></span><div><strong>Career &amp; Development</strong><div class="field-helper" style="margin:0;">Career readiness, new skills and opportunity at every stage.</div></div></li>
+            </ul>
+            <button type="button" class="btn btn-sage" style="width:100%;" onclick="navigateTo('next-step')">
+              Take the 4-Question Next-Step Survey
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- About AskDoGood -->
+      <section id="about-adg" class="section-band">
+        <div class="container">
+          <div class="about-grid">
+            <div>
+              <p class="kicker kicker-sage">About AskDoGood</p>
+              <h2 class="section-title">Wellness built for the life you are <em>actually living</em>.</h2>
+              <p class="prose-body">
+                Too many wellness spaces feel distant, clinical, or overloaded with scattered advice. AskDoGood (ADG) starts from a different place: meeting neighbors in Prince George’s County, Washington, DC, and online with plain-language encouragement, nourishing recipes, and steady accountability.
+              </p>
+              <p class="prose-body">
+                Instead of asking you to overhaul everything overnight, ADG centers on small, repeatable practices—helping you care for your body, protect your peace, and stay connected to people who want to see you well.
+              </p>
+              <div class="btn-row" style="margin-top: var(--space-lg);">
+                <button type="button" class="btn btn-secondary" onclick="navigateTo('mission')">Read Our Mission &amp; Vision</button>
+              </div>
+            </div>
+
+            <div class="pillar-summary-list">
+              <div class="pillar-summary-item">
+                <span class="icon-badge icon-badge-rose" aria-hidden="true">
+                  <i data-lucide="heart-handshake" width="20" height="20"></i>
+                </span>
+                <div>
+                  <h3 class="subhead-title" style="margin-bottom: var(--space-xs);">Clarity Over Overwhelm</h3>
+                  <p class="prose-body" style="margin:0;">Every visitor gets a clear starting lane—whether you need a calming habit, a dinner idea, or a local community circle.</p>
+                </div>
+              </div>
+              <div class="pillar-summary-item">
+                <span class="icon-badge icon-badge-sage" aria-hidden="true">
+                  <i data-lucide="sprout" width="20" height="20"></i>
+                </span>
+                <div>
+                  <h3 class="subhead-title" style="margin-bottom: var(--space-xs);">Grounded in Everyday Stewardship</h3>
+                  <p class="prose-body" style="margin:0;">Our FREDS framework connects rest, movement, nourishment and spiritual grounding to the foundation of our homes and communities.</p>
+                </div>
+              </div>
+              <div class="pillar-summary-item">
+                <span class="icon-badge icon-badge-brass" aria-hidden="true">
+                  <i data-lucide="users" width="20" height="20"></i>
+                </span>
+                <div>
+                  <h3 class="subhead-title" style="margin-bottom: var(--space-xs);">Rooted in PG County &amp; DC</h3>
+                  <p class="prose-body" style="margin:0;">Built with local families, caregivers, and community partners in mind—warm, practical, and welcoming from day one.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ornament-rule" aria-hidden="true">◆ Our Everyday Foundation ◆</div>
+        </div>
+      </section>
+
+      <!-- Our Everyday Foundation: Interactive FREDS Acronym Explainer -->
+      <section id="ders-foundation" class="section-band-tinted" aria-labelledby="ders-heading">
+        <div class="container">
+          <div style="max-width: 68ch; margin-bottom: var(--space-xl);">
+            <p class="kicker">Our Everyday Foundation</p>
+            <h2 id="ders-heading" class="section-title">
+              How <em>FREDS</em> strengthens our <em class="sage-italic">everyday foundation</em>.
+            </h2>
+            <p class="prose-body">
+              <strong>Foundation</strong> is what we build together through healing, restructuring and rebuilding healthy families. <strong>Rest, Exercise, Diet and Spirituality</strong> strengthen it. Select a letter and choose a gentle micro-practice for today.
+            </p>
+          </div>
+
+          <div class="ders-shell">
+            <div>
+              <div class="ders-tabs" role="tablist" aria-label="FREDS foundation pillars">
+                <button type="button" role="tab" id="tab-F" class="ders-letter-btn is-selected" data-pillar="F" data-tone="sage" aria-selected="true" aria-controls="ders-detail-panel" onclick="selectDersPillar('F')"><span class="ders-big-letter">F</span><span><span class="ders-word">Foundation</span><br><span class="ders-sub-count" id="ders-count-F">0 of 3 checked</span></span></button>
+
+                <button type="button" role="tab" id="tab-R" class="ders-letter-btn" data-pillar="R" data-tone="sage" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('R')">
+                  <span class="ders-big-letter">R</span>
+                  <span>
+                    <span class="ders-word">Rest</span><br>
+                    <span class="ders-sub-count" id="ders-count-R">0 of 3 checked</span>
+                  </span>
+                </button>
+
+                <button type="button" role="tab" id="tab-E" class="ders-letter-btn" data-pillar="E" data-tone="sage" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('E')">
+                  <span class="ders-big-letter">E</span>
+                  <span>
+                    <span class="ders-word">Exercise</span><br>
+                    <span class="ders-sub-count" id="ders-count-E">0 of 3 checked</span>
+                  </span>
+                </button>
+                <button type="button" role="tab" id="tab-D" class="ders-letter-btn" data-pillar="D" data-tone="rose" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('D')">
+                  <span class="ders-big-letter">D</span>
+                  <span>
+                    <span class="ders-word">Diet</span><br>
+                    <span class="ders-sub-count" id="ders-count-D">0 of 3 checked</span>
+                  </span>
+                </button>
+
+                <button type="button" role="tab" id="tab-S" class="ders-letter-btn" data-pillar="S" data-tone="rose" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('S')">
+                  <span class="ders-big-letter">S</span>
+                  <span>
+                    <span class="ders-word">Spiritual Practice</span><br>
+                    <span class="ders-sub-count" id="ders-count-S">0 of 3 checked</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="ders-balance-bar">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                  <span class="field-label" style="font-size:0.85rem;">Your Today FREDS Check-In</span>
+                  <span id="ders-total-label" style="font-size:0.85rem; font-weight:700; color:var(--tertiary);">0 / 15 everyday habits</span>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <div id="ders-total-bar" class="progress-fill-sage" style="width: 0%;"></div>
+                </div>
+                <span class="field-helper" style="margin:0;">Small, steady choices across all five pillars stay available while you explore this page.</span>
+              </div>
+            </div>
+
+            <div id="ders-detail-panel" class="ders-detail-panel tone-rose" role="tabpanel" aria-labelledby="tab-F">
+              <!-- Populated dynamically by selectDersPillar() -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What You'll Find Here -->
+      <section id="what-youll-find" class="section-band">
+        <div class="container">
+          <div style="max-width: 64ch; margin-bottom: var(--space-xl);">
+            <p class="kicker kicker-sage">What You’ll Find Here</p>
+            <h2 class="section-title">Four welcoming doors into AskDoGood.</h2>
+            <p class="prose-body">
+              Rather than hunting through cluttered menus, choose the door that matches what you need most today—or let our short questionnaire guide you.
+            </p>
+          </div>
+
+          <div class="card-grid-3 adg-four-pathways">
+            <article class="arch-card is-rose track-card">
+              <div>
+                <span class="badge-rose">Pillar 01</span>
+                <h3 class="subhead-title" style="margin-top: var(--space-md);">Care &amp; Wellness</h3>
+                <p class="prose-body">
+                  Practical guidance for energy, rest, stress recovery, and daily FREDS rhythm without guilt or perfectionism.
+                </p>
+                <ul class="track-card-meta">
+                  <li><span>•</span><span>Restorative pause &amp; sleep resets</span></li>
+                  <li><span>•</span><span>Gentle movement that fits real schedules</span></li>
+                  <li><span>•</span><span>Mindful spiritual &amp; emotional grounding</span></li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="openTrackInNextStep('care')">
+                Explore Care &amp; Wellness
+              </button>
+            </article>
+
+            <article class="arch-card is-sage track-card">
+              <div>
+                <span class="badge-sage">Pillar 02</span>
+                <h3 class="subhead-title" style="margin-top: var(--space-md);">Food &amp; Nutrition</h3>
+                <p class="prose-body">
+                  Flavorful, nourishing meals and everyday kitchen swaps celebrating culture, comfort, and steady energy.
+                </p>
+                <ul class="track-card-meta">
+                  <li><span>•</span><span>Weeknight-friendly whole-food recipes</span></li>
+                  <li><span>•</span><span>Smart pantry &amp; produce prep guides</span></li>
+                  <li><span>•</span><span>Hydration and balanced plate habits</span></li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-sage" onclick="openTrackInNextStep('food')">
+                Explore Food &amp; Nutrition
+              </button>
+            </article>
+
+            <article class="arch-card track-card">
+              <div>
+                <span class="badge-rose" style="background-color: var(--secondary-container); color: var(--secondary); border-color: var(--outline-variant);">Pillar 03</span>
+                <h3 class="subhead-title" style="margin-top: var(--space-md);">Community</h3>
+                <p class="prose-body">
+                  Warm neighborhood connection across Prince George’s County and Washington, DC—sharing meals, stories, and encouragement.
+                </p>
+                <ul class="track-card-meta">
+                  <li><span>•</span><span>Local DMV gatherings &amp; seasonal circles</span></li>
+                  <li><span>•</span><span>Accountability with people who care</span></li>
+                  <li><span>•</span><span>Community partnerships &amp; outreach</span></li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="openTrackInNextStep('community')">
+                Explore Family &amp; Community
+              </button>
+            </article>
+            <article class="arch-card is-sage track-card"><div><span class="badge-sage">Pillar 04</span><h3 class="subhead-title" style="margin-top:var(--space-md);">Career &amp; Development</h3><p class="prose-body">Build skills, find a new direction and strengthen the financial and practical foundation of your household.</p><ul class="track-card-meta"><li><span>•</span><span>Career readiness and transitions</span></li><li><span>•</span><span>Digital skills and lifelong learning</span></li><li><span>•</span><span>Family stability and generational opportunity</span></li></ul></div><button type="button" class="btn btn-sage" onclick="openTrackInNextStep('career')">Explore Career &amp; Development</button></article>
+          </div>
+        </div>
+      </section>
+<section id="family-foundation" class="section-band"><div class="container"><p class="kicker">F is for Foundation</p><h2 class="section-title">Heal. <em>Restructure.</em> Rebuild.</h2><p class="prose-lead">Strong families build strong generations. We support healing and the rebuilding of healthy, safe two-parent households where possible, while welcoming single parents, co-parents, caregivers and families of every structure.</p><div class="card-grid-3"><article class="arch-card is-rose"><h3 class="subhead-title">Heal</h3><p class="prose-body">Recognize patterns you do not want to pass down; seek support and make space for honest, safe conversations.</p></article><article class="arch-card is-sage"><h3 class="subhead-title">Restructure</h3><p class="prose-body">Create reliable routines, shared responsibilities and safe, respectful relationships centered on children’s wellbeing.</p></article><article class="arch-card"><h3 class="subhead-title">Rebuild</h3><p class="prose-body">Show up consistently, strengthen trust and support education, career growth and generational opportunity.</p></article></div><p class="field-helper" style="margin-top:var(--space-lg)">Safety comes first. Rebuilding never requires returning to an unsafe relationship. This is practical education, not therapy or medical advice.</p><div class="btn-row"><a class="btn btn-primary" href="/community">Find family &amp; community resources</a><a class="btn btn-secondary" href="/support/career">Build your career foundation</a></div></div></section><section id="discover" class="section-band-tinted"><div class="container"><p class="kicker kicker-sage">Live better. Grow together.</p><h2 class="section-title">Find something <em>good</em> today.</h2><div class="card-grid-3"><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/personal/rosee-with-mc-lyte.jpg" alt=""><h3 class="subhead-title">Culture Corner</h3><p class="prose-body">Music, memories and a little friendly trivia.</p><a class="btn btn-secondary" href="/play-grow?track=music">Explore</a></article><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/personal/food/rosee-home-meal.webp" alt=""><h3 class="subhead-title">The DoGood Kitchen</h3><p class="prose-body">Affordable recipes and pantry planning.</p><a class="btn btn-secondary" href="/recipes/planner">Explore</a></article><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/personal/rosee-garden-2026.webp" alt=""><h3 class="subhead-title">Outside with DoGood</h3><p class="prose-body">Movement, fresh air and gardening.</p><a class="btn btn-secondary" href="/keep-moving">Explore</a></article><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/personal/a-moment-with-dogood.webp" alt=""><h3 class="subhead-title">Seasons of Growth</h3><p class="prose-body">Reflection, encouragement and peace.</p><a class="btn btn-secondary" href="/pockets-of-peace">Explore</a></article><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/community/st-luke-connections.webp" alt=""><h3 class="subhead-title">Neighborhood Exchange</h3><p class="prose-body">Local resources and community connection.</p><a class="btn btn-secondary" href="/community">Explore</a></article><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/community/family-together.webp" alt=""><h3 class="subhead-title">Daily Play & Grow</h3><p class="prose-body">Quizzes, puzzles and family-friendly activities.</p><a class="btn btn-secondary" href="/play-grow">Explore</a></article></div><div class="btn-row" style="margin-top:var(--space-lg)"><a class="btn btn-primary" href="/explore">Explore all AskDoGood resources</a><a class="btn btn-secondary" href="/shop">Guides, cookbook &amp; shop</a><a class="btn btn-secondary" href="/services#wellness-planner">Free weekly plan</a><a class="btn btn-secondary" href="/my-toolkit">My toolkit</a></div></div></section>
+    </main>
+
+    <!-- =====================================================================
+         PAGE 2: DEDICATED 'FIND YOUR NEXT STEP' PAGE
+         ===================================================================== -->
+    <main id="view-next-step" class="page-view" aria-labelledby="nextstep-title">
+      <section class="nextstep-banner">
+        <div class="container">
+          <div class="nextstep-header-line">
+            AskDoGood · Prince George’s County &amp; Washington, DC... Real life. Real wellness. Real community.
+          </div>
+          <h1 id="nextstep-title" class="display-title">Find Your <em>Next Step</em></h1>
+          <p class="prose-lead" style="margin-bottom: 0;">
+            Answer four short questions to receive a tailored pathway across <strong>Care &amp; Wellness</strong>, <strong>Food &amp; Nutrition</strong>, <strong>Family &amp; Community</strong>, or <strong>Career &amp; Development</strong>—plus a free printable checklist near the bottom of this page.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="container survey-layout">
+          <!-- Interactive Survey Questionnaire -->
+          <form class="survey-question-card" onsubmit="handleSurveySubmit(event)" novalidate>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-lg);">
+              <div>
+                <p class="kicker" style="margin-bottom:var(--space-xs);">Interactive Guided Survey</p>
+                <h2 class="subhead-title" style="margin:0;">Tell us a little about where you’re starting</h2>
+              </div>
+              <span id="survey-progress-badge" class="badge-sage">0 of 4 answered</span>
+            </div>
+
+            <!-- Question 1: Required exact question -->
+            <div class="survey-step-block">
+              <div class="field-group">
+                <label for="survey-referral" class="field-label">1. Where did you find out about us?</label>
+                <p class="field-helper">This helps us understand which local and online spaces are reaching neighbors best.</p>
+                <select id="survey-referral" class="select-control" onchange="updateSurveyField('referral', this.value)">
+                  <option value="">Select how you heard about AskDoGood…</option>
+                  <option value="Word of mouth / friend or family">Word of mouth / friend or family</option>
+                  <option value="Prince George’s County or DC community gathering">Prince George’s County or DC community gathering</option>
+                  <option value="Social media (Instagram, YouTube, or Facebook)">Social media (Instagram, YouTube, or Facebook)</option>
+                  <option value="Local church, clinic, or community partner">Local church, clinic, or community partner</option>
+                  <option value="Web search or online article">Web search or online article</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Question 2: Location -->
+            <div class="survey-step-block">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="survey-location" class="field-label">2. Where are you joining from?</label>
+                <p class="field-helper">We tailor community notes for local DMV neighbors as well as remote readers.</p>
+                <select id="survey-location" class="select-control" onchange="updateSurveyField('location', this.value)">
+                  <option value="">Choose your area…</option>
+                  <option value="Prince George’s County, MD">Prince George’s County, MD</option>
+                  <option value="Washington, DC">Washington, DC</option>
+                  <option value="Greater DMV (Maryland / Northern Virginia)">Greater DMV (Maryland / Northern Virginia)</option>
+                  <option value="Joining online from outside the DMV">Joining online from outside the DMV</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Question 3: Diagnostic priority -->
+            <div class="survey-step-block">
+              <fieldset style="border:0; padding:0; margin:0;">
+                <legend class="field-label" style="margin-bottom: var(--space-xs);">3. What feels most supportive for you right now?</legend>
+                <p class="field-helper">Pick the statement that sounds most like your current week.</p>
+                <div class="radio-stack">
+                  <label class="radio-option" id="opt-priority-care">
+                    <input type="radio" name="survey-priority" value="care" onchange="updateSurveyField('priority', this.value)">
+                    <span>
+                      <strong>Calmer daily energy, rest, and self-care rhythms</strong><br>
+                      <span class="field-helper">I feel stretched thin and want practical routines I can actually keep.</span>
+                    </span>
+                  </label>
+                  <label class="radio-option" id="opt-priority-food">
+                    <input type="radio" name="survey-priority" value="food" onchange="updateSurveyField('priority', this.value)">
+                    <span>
+                      <strong>Nourishing meals, grocery clarity, and joyful nutrition</strong><br>
+                      <span class="field-helper">I want straightforward, flavorful food ideas that support my health.</span>
+                    </span>
+                  </label>
+<label class="radio-option" id="opt-priority-career"><input type="radio" name="survey-priority" value="career" onchange="updateSurveyField('priority', this.value)"><span><strong>Career growth, learning and household stability</strong><br><span class="field-helper">I want to build skills, advance or explore a new direction.</span></span></label>
+                  <label class="radio-option" id="opt-priority-community">
+                    <input type="radio" name="survey-priority" value="community" onchange="updateSurveyField('priority', this.value)">
+                    <span>
+                      <strong>Shared encouragement and local community connection</strong><br>
+                      <span class="field-helper">I want to connect with neighbors, workshops, or accountability circles.</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Question 4: FREDS Focus -->
+            <div class="survey-step-block">
+              <fieldset style="border:0; padding:0; margin:0;">
+                <legend class="field-label" style="margin-bottom: var(--space-xs);">4. Which FREDS pillar would you like to nurture first?</legend>
+                <p class="field-helper">We’ll pair your routed track with a gentle FREDS anchor.</p>
+                <div class="radio-stack">
+<label class="radio-option" id="opt-ders-F"><input type="radio" name="survey-ders" value="F" onchange="updateSurveyField('dersFocus', this.value)"><span><strong>F — Foundation:</strong> Healing, safe relationships and stronger family routines</span></label>
+                  <label class="radio-option" id="opt-ders-D">
+                    <input type="radio" name="survey-ders" value="D" onchange="updateSurveyField('dersFocus', this.value)">
+                    <span><strong>D — Diet:</strong> Whole-food nourishment, water, and realistic meal prep</span>
+                  </label>
+                  <label class="radio-option" id="opt-ders-E">
+                    <input type="radio" name="survey-ders" value="E" onchange="updateSurveyField('dersFocus', this.value)">
+                    <span><strong>E — Exercise:</strong> Joyful movement, walks, and gentle strength</span>
+                  </label>
+                  <label class="radio-option" id="opt-ders-R">
+                    <input type="radio" name="survey-ders" value="R" onchange="updateSurveyField('dersFocus', this.value)">
+                    <span><strong>R — Rest:</strong> Sleep wind-downs and guilt-free recovery</span>
+                  </label>
+                  <label class="radio-option" id="opt-ders-S">
+                    <input type="radio" name="survey-ders" value="S" onchange="updateSurveyField('dersFocus', this.value)">
+                    <span><strong>S — Spiritual Practice:</strong> Prayer, gratitude, reflection, and purpose</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Update My Diagnostic Track</button>
+              <button type="button" class="btn btn-secondary" onclick="resetSurvey(this)">Reset Survey</button>
+            </div>
+
+            <div id="survey-form-feedback" class="status-banner" role="status" hidden></div>
+          </form>
+
+          <!-- Diagnostic Routing Result Card -->
+          <aside id="diagnostic-result-card" class="diagnostic-card track-care" aria-live="polite">
+            <div class="track-switcher" role="group" aria-label="Preview diagnostic tracks">
+              <button type="button" class="track-pill is-active" data-track-pill="care" onclick="previewDiagnosticTrack('care')">Care &amp; Wellness</button>
+              <button type="button" class="track-pill" data-track-pill="food" onclick="previewDiagnosticTrack('food')">Food &amp; Nutrition</button>
+              <button type="button" class="track-pill" data-track-pill="community" onclick="previewDiagnosticTrack('community')">Family &amp; Community</button><button type="button" class="track-pill" data-track-pill="career" onclick="previewDiagnosticTrack('career')">Career &amp; Development</button>
+            </div>
+            <div id="diagnostic-content">
+              <!-- Populated dynamically -->
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Free Next-Step Checklist Band near footer above newsletter signup -->
+      <section class="checklist-cta-band" aria-labelledby="checklist-cta-heading">
+        <div class="container">
+          <div class="checklist-cta-inner">
+            <div style="max-width: 60ch;">
+              <p class="kicker kicker-sage" style="margin-bottom: var(--space-xs);">Free Everyday Resource</p>
+              <h2 id="checklist-cta-heading" class="subhead-title" style="margin-bottom: var(--space-xs);">
+                Ready to put your routed track into gentle motion this week?
+              </h2>
+              <p class="prose-body" style="margin:0;">
+                Use our interactive checklist tailored to Care &amp; Wellness, Food &amp; Nutrition, Community, and the five FREDS pillars—and download a copy anytime.
+              </p>
+            </div>
+            <button type="button" id="toggle-checklist-btn" class="btn btn-primary" aria-expanded="false" aria-controls="next-step-checklist-drawer" onclick="toggleChecklistDrawer()">
+              <i data-lucide="check-square" aria-hidden="true" width="18" height="18"></i>
+              <span>Open the free next-step checklist</span>
+            </button>
+          </div>
+
+          <!-- Expandable Checklist Drawer -->
+          <div id="next-step-checklist-drawer" class="checklist-drawer" hidden>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+              <div>
+                <span id="checklist-track-badge" class="badge-rose">Tailored to: Care &amp; Wellness</span>
+                <h3 class="subhead-title" style="margin-top: var(--space-sm); margin-bottom: var(--space-xs);">Your Free Next-Step Checklist</h3>
+                <p id="checklist-progress-text" class="field-helper" style="margin:0;">0 of 6 steps completed</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sage" onclick="downloadChecklist()">
+                  <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+                  <span>Download Checklist (.txt)</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="toggleChecklistDrawer(false)">Close</button>
+              </div>
+            </div>
+
+            <div class="progress-track" style="margin-top: var(--space-md);" aria-hidden="true">
+              <div id="checklist-progress-bar" class="progress-fill-rose" style="width: 0%;"></div>
+            </div>
+
+            <div id="checklist-items-container" class="checklist-items-grid">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div id="checklist-download-status" class="status-banner status-success" role="status" hidden></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         PAGE 3: SEPARATE 'MISSION & VISION' PAGE
+         ===================================================================== -->
+    <main id="view-mission" class="page-view" aria-labelledby="mission-title">
+      <section class="hero-band">
+        <div class="container" style="max-width: 78ch;">
+          <p class="kicker kicker-sage">AskDoGood Identity &amp; Purpose</p>
+          <h1 id="mission-title" class="display-title">
+            Our <em>Mission</em> &amp; <em class="sage-italic">Vision</em>
+          </h1>
+          <p class="prose-lead" style="margin-bottom: 0;">
+            AskDoGood exists to make whole-person wellness—mind, body, kitchen, and neighborhood—approachable and sustainable for real people across Prince George’s County, Washington, DC, and beyond.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="container">
+          <div class="mission-grid">
+            <article class="arch-card is-rose" style="text-align:left;">
+              <span class="badge-rose">Our Mission</span>
+              <h2 class="section-title" style="margin-top: var(--space-md);">Practical care rooted in everyday life.</h2>
+              <p class="prose-body">
+                To equip individuals and families with plain-language wellness guidance, nourishing food traditions, and the daily FREDS rhythm (Foundation, Rest, Exercise, Diet, Spirituality)—replacing guilt and information overload with doable next steps.
+              </p>
+              <p class="prose-body" style="margin-bottom:0;">
+                Whether someone finds us after a tough week, at a community workshop in Prince George’s County, or through a friend in DC, they should immediately feel welcomed and oriented.
+              </p>
+            </article>
+
+            <article class="arch-card is-sage" style="text-align:left;">
+              <span class="badge-sage">Our Vision</span>
+              <h2 class="section-title" style="margin-top: var(--space-md);">A connected, thriving community.</h2>
+              <p class="prose-body">
+                A healthier, more connected Prince George’s County and Washington, DC region where wellness is never treated as an exclusive luxury—where neighbors share recipes, protect their rest, move with joy, and encourage one another in steady community.
+              </p>
+              <p class="prose-body" style="margin-bottom:0;">
+                We envision a digital home that feels like a warm kitchen table: calm, organized, honest, and ready to meet you right where you are.
+              </p>
+            </article>
+          </div>
+
+          <div class="ornament-rule" aria-hidden="true">◆ Guiding Principles ◆</div>
+
+          <div class="card-grid-3">
+            <div class="panel-card">
+              <span class="icon-badge icon-badge-rose" aria-hidden="true">
+                <i data-lucide="compass" width="20" height="20"></i>
+              </span>
+              <h3 class="subhead-title" style="margin-top: var(--space-md);">No-Jargon Guidance</h3>
+              <p class="prose-body" style="margin-bottom:0;">
+                Clear explanations, warm tone, and actionable checklists instead of overwhelming wellness buzzwords.
+              </p>
+            </div>
+            <div class="panel-card">
+              <span class="icon-badge icon-badge-sage" aria-hidden="true">
+                <i data-lucide="leaf" width="20" height="20"></i>
+              </span>
+              <h3 class="subhead-title" style="margin-top: var(--space-md);">Whole-Person FREDS Balance</h3>
+              <p class="prose-body" style="margin-bottom:0;">
+                What we eat, how we move, how deeply we rest, and what grounds our spirit belong together.
+              </p>
+            </div>
+            <div class="panel-card">
+              <span class="icon-badge icon-badge-brass" aria-hidden="true">
+                <i data-lucide="sparkles" width="20" height="20"></i>
+              </span>
+              <h3 class="subhead-title" style="margin-top: var(--space-md);">Stewardship &amp; Accountability</h3>
+              <p class="prose-body" style="margin-bottom:0;">
+                Doing good begins with honest self-care and extends outward into local families and neighborhoods.
+              </p>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-xl); justify-content: center;">
+            <button type="button" class="btn btn-primary" onclick="navigateTo('next-step')">Find Your Next Step</button>
+            <button type="button" class="btn btn-secondary" onclick="navigateTo('contact')">Let’s Get You Connected</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         PAGE 4: CONTACT PAGE ("Let's get you connected")
+         ===================================================================== -->
+    <main id="view-contact" class="page-view" aria-labelledby="contact-title">
+      <section class="hero-band">
+        <div class="container" style="max-width: 76ch;">
+          <p class="kicker">AskDoGood · Prince George’s County &amp; Washington, DC</p>
+          <h1 id="contact-title" class="display-title">Let’s get you <em>connected</em></h1>
+          <p class="prose-lead" style="margin-bottom: 0;">
+            Have a question about Care &amp; Wellness, Food &amp; Nutrition, or partnering in Prince George’s County and Washington, DC? Send a note below and we’ll point you in the right direction.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-band">
+        <div class="container contact-grid">
+          <form class="panel-card" onsubmit="handleContactSubmit(event)" novalidate>
+            <h2 class="subhead-title" style="margin-bottom: var(--space-md);">Send a message to AskDoGood</h2>
+
+            <div class="field-group">
+              <label for="contact-name" class="field-label">Your name</label>
+              <input type="text" id="contact-name" class="input-control" placeholder="e.g., Denise Jordan" required>
+            </div>
+
+            <div class="field-group">
+              <label for="contact-email" class="field-label">Email address</label>
+              <input type="email" id="contact-email" class="input-control" placeholder="you@example.com" required>
+            </div>
+
+            <div class="field-group">
+              <label for="contact-area" class="field-label">Your community or area</label>
+              <select id="contact-area" class="select-control">
+                <option value="Prince George’s County, MD">Prince George’s County, MD</option>
+                <option value="Washington, DC">Washington, DC</option>
+                <option value="Greater DMV">Greater DMV</option>
+                <option value="Joining from outside the DMV">Joining from outside the DMV</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="contact-topic" class="field-label">What would you like help with?</label>
+              <select id="contact-topic" class="select-control">
+                <option value="Care & Wellness question">Care &amp; Wellness question</option>
+                <option value="Food & Nutrition / recipes">Food &amp; Nutrition / recipes</option>
+                <option value="Community gathering or partnership">Community gathering or partnership</option>
+                <option value="General hello or website feedback">General hello or website feedback</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="contact-message" class="field-label">How can we support or connect you?</label>
+              <textarea id="contact-message" class="textarea-control" placeholder="Share a bit about what you’re looking for…" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div id="contact-status" class="status-banner" role="status" hidden></div>
+          </form>
+
+          <aside class="arch-card is-sage" style="text-align:left;">
+            <span class="badge-sage">Warm Community Support</span>
+            <h2 class="subhead-title" style="margin-top: var(--space-md);">Other ways to reach your next step</h2>
+            <p class="prose-body">
+              Not sure what to write yet? Many visitors start by taking our short diagnostic questionnaire or opening the free checklist to see which pathway resonates most.
+            </p>
+            <ul class="compass-list">
+              <li class="compass-item">
+                <span class="compass-dot dot-rose" aria-hidden="true"></span>
+                <div>
+                  <strong>Regional Focus</strong>
+                  <div class="field-helper" style="margin:0;">Prince George’s County, Maryland &amp; Washington, DC community circles and online notes.</div>
+                </div>
+              </li>
+              <li class="compass-item">
+                <span class="compass-dot dot-sage" aria-hidden="true"></span>
+                <div>
+                  <strong>Typical Response Time</strong>
+                  <div class="field-helper" style="margin:0;">We read every inquiry carefully and reply within 2 business days.</div>
+                </div>
+              </li>
+            </ul>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sage" onclick="navigateTo('next-step')">Take the Next-Step Survey</button>
+              <button type="button" class="btn btn-secondary" onclick="navigateTo('home')">Back to Home</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         SHARED NEWSLETTER SIGNUP & FOOTER
+         ===================================================================== -->
+    <section class="newsletter-band" aria-labelledby="newsletter-heading">
+      <div class="container newsletter-grid">
+        <div>
+          <p class="kicker" style="margin-bottom: var(--space-xs);">AskDoGood Newsletter</p>
+          <h2 id="newsletter-heading" class="section-title" style="margin-bottom: var(--space-sm);">
+            Gentle weekly notes for <em>real life</em>.
+          </h2>
+          <p class="prose-body" style="margin-bottom: 0;">
+            Receive seasonal FREDS reflections, nourishing recipes, and Prince George’s County &amp; Washington, DC community invitations—straight to your inbox.
+          </p>
+        </div>
+
+        <div class="btn-row"><a class="btn btn-primary" href="/explore#stay-connected">Read more &amp; join the free newsletter</a></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>AskDoGood (ADG)</strong> · Prince George’s County &amp; Washington, DC · Real life. Real wellness. Real community.
+        </div>
+        <div class="footer-nav">
+          <button type="button" class="footer-link-btn" onclick="navigateTo('home')">Home</button>
+          <button type="button" class="footer-link-btn" onclick="navigateTo('next-step')">Find Your Next Step</button>
+          <button type="button" class="footer-link-btn" onclick="navigateTo('mission')">Mission &amp; Vision</button>
+          <button type="button" class="footer-link-btn" onclick="navigateTo('contact')">Contact</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const DERS_DATA = {
+      F: {letter:'F',title:'Foundation',tone:'sage',badge:'Healing & Generational Growth',headline:'Build what you want to pass down.',description:'Rest, exercise, diet and spirituality strengthen our foundation. Heal, restructure and rebuild safe, healthy relationships and family routines. Healthy two-parent homes are supported wherever possible; every family is welcome.',whyItMatters:'Children benefit from safe, stable, supportive relationships and dependable routines. Small consistent steps can strengthen generations.',habits:['Name one pattern you want to change and one trusted person you can ask for support','Choose one safe, reliable household routine to share or practice this week','Keep one promise and check in about how it went'],recommendedTrack:'community'},
+      D: {
+        letter: `D`,
+        title: `Diet`,
+        tone: `rose`,
+        badge: `Nourishment & Kitchen Rhythm`,
+        headline: `Feed your body with warmth, color, and ease.`,
+        description: `Diet in AskDoGood isn’t about rigid restriction or counting every bite. It’s about stocking everyday whole foods, staying hydrated, and honoring cultural flavors while supporting steady energy.`,
+        whyItMatters: `When meals are realistic and flavorful, blood sugar stays calmer and afternoon fatigue softens—making every other habit easier to keep.`,
+        habits: [
+          `Drink a full glass of water before your first coffee or tea`,
+          `Add one colorful fruit or leafy green to your next meal`,
+          `Set aside 10 minutes to prep one easy snack for tomorrow`
+        ],
+        recommendedTrack: `food`
+      },
+      E: {
+        letter: `E`,
+        title: `Exercise`,
+        tone: `sage`,
+        badge: `Joyful Everyday Movement`,
+        headline: `Move in ways that wake up your joints and lift your mood.`,
+        description: `Movement does not require an hour-long gym session. A brisk walk around your neighborhood, stretching between calls, or dancing while dinner simmers all count toward living well.`,
+        whyItMatters: `Gentle, consistent motion eases stiffness, clears mental fog, and builds strength for everyday life with family and community.`,
+        habits: [
+          `Take a 10-minute walk outdoors or around your home`,
+          `Roll your shoulders and stretch your spine for 3 minutes`,
+          `Put on one favorite song and move gently to the rhythm`
+        ],
+        recommendedTrack: `care`
+      },
+      R: {
+        letter: `R`,
+        title: `Rest`,
+        tone: `sage`,
+        badge: `Recovery & Nervous-System Calm`,
+        headline: `Treat rest as essential maintenance, not an afterthought.`,
+        description: `Real rest includes overnight sleep as well as small daytime pauses where you step away from screens, unclench your jaw, and let your mind settle.`,
+        whyItMatters: `Without regular recovery, stress compounds quietly. Protecting a simple evening wind-down restores patience, focus, and emotional balance.`,
+        habits: [
+          `Step away from screens 20 minutes before sleep tonight`,
+          `Take five slow breaths—exhaling slightly longer than you inhale`,
+          `Say no to one non-urgent task so you can protect margin`
+        ],
+        recommendedTrack: `care`
+      },
+      S: {
+        letter: `S`,
+        title: `Spiritual Practice`,
+        tone: `rose`,
+        badge: `Grounding, Faith & Purpose`,
+        headline: `Anchor your day in gratitude, prayer, or quiet reflection.`,
+        description: `Spiritual practice connects you to what matters most—whether through prayer, scripture, journaling, stillness, or service alongside neighbors in your community.`,
+        whyItMatters: `Having a steady inner anchor turns daily wellness from a solo chore into purposeful stewardship and genuine peace.`,
+        habits: [
+          `Write down or speak aloud two things you are grateful for today`,
+          `Spend 5 quiet minutes in prayer, meditation, or reflection`,
+          `Send a brief encouraging text to a friend or neighbor`
+        ],
+        recommendedTrack: `community`
+      }
+    };
+
+    const TRACK_DATA = {
+      career: {id:'career',name:'Career & Development',badgeClass:'badge-sage',cardClass:'track-food',tagline:'Skills, opportunity and household stability',summary:'Explore employment, advancement, returning to work, entrepreneurship and learning. Connect career goals with routines that sustain your wellbeing and family.',steps:['Write down one career or learning goal for the next month.','Explore the AskDoGood career resources and The Dope Cloud Teacher.','Choose a realistic learning or networking step for this week.']},
+      care: {
+        id: `care`,
+        name: `Care & Wellness`,
+        badgeClass: `badge-rose`,
+        cardClass: `track-care`,
+        tagline: `Steady energy, gentler routines, and whole-person recovery`,
+        summary: `Your responses point toward restoring daily rhythm first. Start with low-pressure Care & Wellness practices grounded in Rest and gentle Exercise before adding anything extra to your plate.`,
+        steps: [
+          `Choose one 10-minute evening wind-down cue tonight to protect deeper sleep.`,
+          `Pair a short daily walk or stretch with something you already do (like lunch or morning tea).`,
+          `Use the Care & Wellness check-in inside our free next-step checklist below.`
+        ]
+      },
+      food: {
+        id: `food`,
+        name: `Food & Nutrition`,
+        badgeClass: `badge-sage`,
+        cardClass: `track-food`,
+        tagline: `Nourishing everyday plates without kitchen overwhelm`,
+        summary: `Your best doorway right now is Food & Nutrition. Focus on simple, flavorful meals and hydration rituals from the D (Diet) pillar that fit busy weeknights.`,
+        steps: [
+          `Pick two familiar, nourishing meals to repeat this week instead of trying five new recipes.`,
+          `Keep one ready-to-eat produce staple washed and visible at eye level.`,
+          `Track hydration and balanced plate wins in the free next-step checklist below.`
+        ]
+      },
+      community: {
+        id: `community`,
+        name: `Community`,
+        badgeClass: `badge-rose`,
+        cardClass: `track-community`,
+        tagline: `Shared encouragement across Prince George’s County & Washington, DC`,
+        summary: `Wellness sticks best when you are not carrying it alone. Your responses point to our Community track—connecting with local neighbors, shared accountability, and uplifting conversations.`,
+        steps: [
+          `Join the AskDoGood newsletter below for upcoming PG County & DC gathering dates.`,
+          `Reach out to one friend or family member to walk, cook, or check in together this week.`,
+          `Use the Contact page anytime to ask about local partnerships or community circles.`
+        ]
+      }
+    };
+
+    const CHECKLIST_ITEMS_BY_TRACK = {
+      career:[{id:'chk-k1',label:'Write one career or learning goal'},{id:'chk-k2',label:'Update one resume or portfolio item'},{id:'chk-k3',label:'Explore one DCT learning pathway'},{id:'chk-k4',label:'Plan a sustainable work and rest routine'},{id:'chk-k5',label:'Identify one trusted contact or mentor'},{id:'chk-k6',label:'Agree on one household support routine'}],
+      care: [
+        { id: `chk-c1`, label: `Set a 20-minute screen-free wind-down tonight (Rest)` },
+        { id: `chk-c2`, label: `Take one 10-minute walk or stretch break today (Exercise)` },
+        { id: `chk-c3`, label: `Drink one full glass of water first thing tomorrow (Diet)` },
+        { id: `chk-c4`, label: `Write down two gratitudes or intentions for the week (Spiritual practice)` },
+        { id: `chk-c5`, label: `Remove one non-essential obligation from this weekend` },
+        { id: `chk-c6`, label: `Subscribe below for gentle weekly Care & Wellness prompts` }
+      ],
+      food: [
+        { id: `chk-f1`, label: `Choose two simple, nourishing dinner staples for this week (Diet)` },
+        { id: `chk-f2`, label: `Add one leafy green or colorful vegetable to today’s plate (Diet)` },
+        { id: `chk-f3`, label: `Prep a reusable water bottle before starting work` },
+        { id: `chk-f4`, label: `Take a calm 15-minute seated meal without scrolling (Rest)` },
+        { id: `chk-f5`, label: `Share one favorite wholesome recipe with a friend (Community)` },
+        { id: `chk-f6`, label: `Join the newsletter for seasonal kitchen & nutrition notes` }
+      ],
+      community: [
+        { id: `chk-m1`, label: `Send an encouraging check-in text to someone in your circle (Spiritual practice)` },
+        { id: `chk-m2`, label: `Invite a neighbor or coworker for a 15-minute walk (Exercise)` },
+        { id: `chk-m3`, label: `Explore upcoming Prince George’s County & DC updates via newsletter` },
+        { id: `chk-m4`, label: `Cook or share one nourishing dish with family or friends (Diet)` },
+        { id: `chk-m5`, label: `Send us a quick note on the Contact page if you’d like local connection` },
+        { id: `chk-m6`, label: `Schedule 30 minutes of unhurried weekend rest (Rest)` }
+      ]
+    };
+
+    let appState = {
+      activePage: `home`,
+      selectedDers: `F`,
+      dersChecked: {},
+      survey: {
+        referral: ``,
+        location: ``,
+        priority: ``,
+        dersFocus: ``
+      },
+      previewTrack: `care`,
+      checklistOpen: false,
+      checklistDone: {},
+      newsletterSubscribed: false,
+      newsletterEmail: ``,
+      lastContactSent: null
+    };
+
+    async function persistState() { return; /* Prototype persistence disabled on public website. */
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host rejects or is unavailable
+        }
+      }
+    }
+
+    function navigateTo(pageId) {
+      const validPages = [`home`, `next-step`, `mission`, `contact`];
+      if (!validPages.includes(pageId)) return;
+
+      appState.activePage = pageId;
+
+      validPages.forEach(function(id) {
+        const viewEl = document.getElementById(`view-` + id);
+        if (viewEl) {
+          if (id === pageId) {
+            viewEl.classList.add(`is-active`);
+          } else {
+            viewEl.classList.remove(`is-active`);
+          }
+        }
+      });
+
+      const navButtons = document.querySelectorAll(`.nav-btn[data-nav]`);
+      navButtons.forEach(function(btn) {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add(`is-active`);
+          btn.setAttribute(`aria-current`, `page`);
+        } else {
+          btn.classList.remove(`is-active`);
+          btn.removeAttribute(`aria-current`);
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: `smooth` });
+      persistState();
+    }
+
+    function scrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function openTrackInNextStep(trackId) {
+      if (TRACK_DATA[trackId]) {
+        appState.previewTrack = trackId;
+        appState.survey.priority = trackId;
+      }
+      navigateTo(`next-step`);
+      syncSurveyControlsFromState();
+      renderDiagnosticResult();
+      renderChecklistDrawer();
+      persistState();
+    }
+
+    function selectDersPillar(letter) {
+      if (!DERS_DATA[letter]) return;
+      appState.selectedDers = letter;
+
+      const tabs = document.querySelectorAll(`.ders-letter-btn`);
+      tabs.forEach(function(tab) {
+        const isCurrent = tab.dataset.pillar === letter;
+        tab.classList.toggle(`is-selected`, isCurrent);
+        tab.setAttribute(`aria-selected`, isCurrent ? `true` : `false`);
+      });
+
+      renderDersDetail();
+      persistState();
+    }
+
+    function toggleDersHabit(letter, index) {
+      const key = letter + `-` + index;
+      appState.dersChecked[key] = !appState.dersChecked[key];
+      renderDersDetail();
+      updateDersCounts();
+      persistState();
+    }
+
+    function updateDersCounts() {
+      let totalChecked = 0;
+      [`F`, `R`, `E`, `D`, `S`].forEach(function(letter) {
+        let count = 0;
+        for (let i = 0; i < 3; i++) {
+          if (appState.dersChecked[letter + `-` + i]) {
+            count++;
+          }
+        }
+        totalChecked += count;
+        const countEl = document.getElementById(`ders-count-` + letter);
+        if (countEl) {
+          countEl.textContent = count + ` of 3 checked`;
+        }
+      });
+
+      const totalLabel = document.getElementById(`ders-total-label`);
+      const totalBar = document.getElementById(`ders-total-bar`);
+      if (totalLabel) {
+        totalLabel.textContent = totalChecked + ` / 15 everyday habits`;
+      }
+      if (totalBar) {
+        const pct = Math.round((totalChecked / 15) * 100);
+        totalBar.style.width = pct + `%`;
+      }
+    }
+
+    function renderDersDetail() {
+      const panel = document.getElementById(`ders-detail-panel`);
+      if (!panel) return;
+      const item = DERS_DATA[appState.selectedDers] || DERS_DATA.F;
+
+      panel.classList.remove(`tone-rose`, `tone-sage`);
+      panel.classList.add(`tone-` + item.tone);
+      panel.setAttribute(`aria-labelledby`, `tab-` + item.letter);
+
+      const badgeClass = item.tone === `sage` ? `badge-sage` : `badge-rose`;
+      const btnClass = item.tone === `sage` ? `btn-sage` : `btn-primary`;
+
+      let habitsHtml = ``;
+      item.habits.forEach(function(habitText, idx) {
+        const isChecked = !!appState.dersChecked[item.letter + `-` + idx];
+        habitsHtml += `
+          <li>
+            <button type="button" class="ders-habit-btn ${isChecked ? `is-checked` : ``}" onclick="toggleDersHabit('${item.letter}', ${idx})" aria-pressed="${isChecked ? `true` : `false`}">
+              <span class="habit-check-box" aria-hidden="true">${isChecked ? `✓` : ``}</span>
+              <span>${habitText}</span>
+            </button>
+          </li>
+        `;
+      });
+
+      panel.innerHTML = `
+        <div class="ders-detail-header">
+          <span class="${badgeClass}">${item.letter} · ${item.title}</span>
+          <span style="font-size:0.85rem; font-weight:600; color:var(--on-surface-variant);">${item.badge}</span>
+        </div>
+        <h3 class="section-title" style="font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin-bottom: var(--space-sm);">${item.headline}</h3>
+        <p class="prose-body">${item.description}</p>
+        <p class="prose-body" style="padding: var(--space-md); background: var(--surface-container); border-radius: var(--rounded); margin-bottom: var(--space-md);">
+          <strong>Why it matters:</strong> ${item.whyItMatters}
+        </p>
+        <p class="field-label" style="margin-bottom: var(--space-xs);">Try one gentle practice today:</p>
+        <ul class="ders-habits-list">${habitsHtml}</ul>
+        <div class="btn-row">
+          <button type="button" class="btn ${btnClass}" onclick="openTrackInNextStep('${item.recommendedTrack}')">
+            Match This to Your Next Step →
+          </button>
+        </div>
+      `;
+    }
+
+    function computeRoutedTrack() {
+      const s = appState.survey;
+      if (s.priority && TRACK_DATA[s.priority]) {
+        return s.priority;
+      }
+      if (s.dersFocus === `D`) return `food`;
+      if (s.dersFocus === `S` || s.dersFocus === `F`) return `community`;
+      if (s.dersFocus === `E` || s.dersFocus === `R`) return `care`;
+      return appState.previewTrack || `care`;
+    }
+
+    function updateSurveyField(field, value) {
+      appState.survey[field] = value;
+
+      if (field === `priority` && TRACK_DATA[value]) {
+        appState.previewTrack = value;
+      } else if (field === `dersFocus` && !appState.survey.priority) {
+        if (value === `D`) appState.previewTrack = `food`;
+        else if (value === `S` || value === `F`) appState.previewTrack = `community`;
+        else appState.previewTrack = `care`;
+      }
+
+      syncSurveyControlsFromState();
+      renderDiagnosticResult();
+      renderChecklistDrawer();
+      persistState();
+    }
+
+    function syncSurveyControlsFromState() {
+      const s = appState.survey;
+      const refEl = document.getElementById(`survey-referral`);
+      const locEl = document.getElementById(`survey-location`);
+      if (refEl) refEl.value = s.referral || ``;
+      if (locEl) locEl.value = s.location || ``;
+
+      [`care`, `food`, `community`, `career`].forEach(function(val) {
+        const opt = document.getElementById(`opt-priority-` + val);
+        const radio = document.querySelector(`input[name="survey-priority"][value="${val}"]`);
+        if (radio) radio.checked = (s.priority === val);
+        if (opt) opt.classList.toggle(`is-chosen`, s.priority === val);
+      });
+
+      [`F`, `R`, `E`, `D`, `S`].forEach(function(val) {
+        const opt = document.getElementById(`opt-ders-` + val);
+        const radio = document.querySelector(`input[name="survey-ders"][value="${val}"]`);
+        if (radio) radio.checked = (s.dersFocus === val);
+        if (opt) opt.classList.toggle(`is-chosen-sage`, s.dersFocus === val);
+      });
+
+      let answered = 0;
+      if (s.referral) answered++;
+      if (s.location) answered++;
+      if (s.priority) answered++;
+      if (s.dersFocus) answered++;
+
+      const badge = document.getElementById(`survey-progress-badge`);
+      if (badge) {
+        badge.textContent = answered + ` of 4 answered`;
+      }
+    }
+
+    function handleSurveySubmit(event) {
+      event.preventDefault();
+      const s = appState.survey;
+      const feedback = document.getElementById(`survey-form-feedback`);
+
+      if (!s.referral || !s.priority) {
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.className = `status-banner status-error`;
+          feedback.textContent = `Please select where you found out about us (Question 1) and what feels most supportive right now (Question 3) so we can route your track accurately.`;
+        }
+        return;
+      }
+
+      appState.previewTrack = computeRoutedTrack();
+      renderDiagnosticResult();
+      renderChecklistDrawer();
+      persistState();
+
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.className = `status-banner status-success`;
+        feedback.textContent = `Your diagnostic track is updated to ` + TRACK_DATA[appState.previewTrack].name + `. Scroll or open the free next-step checklist below to start.`;
+      }
+    }
+
+    function resetSurvey(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Survey`;
+      }
+      appState.survey = { referral: ``, location: ``, priority: ``, dersFocus: `` };
+      appState.previewTrack = `care`;
+      const feedback = document.getElementById(`survey-form-feedback`);
+      if (feedback) feedback.hidden = true;
+      syncSurveyControlsFromState();
+      renderDiagnosticResult();
+      renderChecklistDrawer();
+      persistState();
+    }
+
+    function previewDiagnosticTrack(trackId) {
+      if (!TRACK_DATA[trackId]) return;
+      appState.previewTrack = trackId;
+      renderDiagnosticResult();
+      renderChecklistDrawer();
+      persistState();
+    }
+
+    function renderDiagnosticResult() {
+      const card = document.getElementById(`diagnostic-result-card`);
+      const content = document.getElementById(`diagnostic-content`);
+      if (!card || !content) return;
+
+      const trackId = appState.previewTrack || computeRoutedTrack();
+      const track = TRACK_DATA[trackId] || TRACK_DATA.care;
+
+      card.classList.remove(`track-care`, `track-food`, `track-community`);
+      card.classList.add(track.cardClass);
+
+      const pills = document.querySelectorAll(`.track-pill[data-track-pill]`);
+      pills.forEach(function(pill) {
+        pill.classList.toggle(`is-active`, pill.dataset.trackPill === trackId);
+      });
+
+      const s = appState.survey;
+      const hasCustomContext = !!(s.referral || s.location || s.dersFocus);
+      const dersLabel = s.dersFocus && DERS_DATA[s.dersFocus] ? (s.dersFocus + ` — ` + DERS_DATA[s.dersFocus].title) : `Balanced FREDS foundation`;
+
+      let contextNote = `Previewing this pathway. Answer the survey on the left to personalize your routing.`;
+      if (hasCustomContext) {
+        const parts = [];
+        if (s.location) parts.push(`Joining from ` + s.location);
+        if (s.referral) parts.push(`Found us via ` + s.referral);
+        if (s.dersFocus) parts.push(`First FREDS focus: ` + dersLabel);
+        contextNote = parts.join(` · `);
+      }
+
+      let stepsHtml = ``;
+      track.steps.forEach(function(step) {
+        stepsHtml += `<li>${step}</li>`;
+      });
+
+      const resources = {care:[["Wellness services","/services"],["Appointment preparation","/doctor-checklist"],["Pockets of Peace","/pockets-of-peace"]],food:[["DoGood Kitchen","/recipes/planner"],["Garden resources","/garden"],["Cookbook","/cookbook"]],community:[["Community resources","/community"],["Family foundation","/#family-foundation"],["Workshops","/work-with-askdogood"]],career:[["Career readiness","/support/career"],["DCT technology learning","https://thedopecloudteacher.org"]]}[trackId] || [];
+      const resourceLinks=resources.map(([label,href])=>`<a class="btn btn-secondary" href="${href}">${label}</a>`).join("");
+      content.innerHTML = `
+        <span class="${track.badgeClass}">Recommended Pathway</span>
+        <h3 class="section-title" style="margin-top: var(--space-md); margin-bottom: var(--space-xs);">${track.name}</h3>
+        <p style="font-weight: 600; color: var(--on-surface); margin: 0 0 var(--space-md);">${track.tagline}</p>
+        <p class="prose-body">${track.summary}</p>
+        <div style="padding: var(--space-md); background: var(--surface-container); border-radius: var(--rounded); margin-bottom: var(--space-md); font-size: 0.9rem; color: var(--on-surface-variant);">
+          <strong>Your context:</strong> ${contextNote}
+        </div>
+        <p class="field-label" style="margin-bottom: var(--space-xs);">Your next 3 gentle moves:</p>
+        <ol class="nextstep-steps-list">${stepsHtml}</ol>
+        <div class="btn-row" style="margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-sage" onclick="openChecklistFromResult()">
+            Open the free next-step checklist
+          </button>
+          ${resourceLinks}
+        </div>
+      `;
+    }
+
+    function openChecklistFromResult() {
+      toggleChecklistDrawer(true);
+      const drawer = document.getElementById(`next-step-checklist-drawer`);
+      if (drawer) {
+        drawer.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function toggleChecklistDrawer(forceState) {
+      const nextState = typeof forceState === `boolean` ? forceState : !appState.checklistOpen;
+      appState.checklistOpen = nextState;
+      const drawer = document.getElementById(`next-step-checklist-drawer`);
+      const btn = document.getElementById(`toggle-checklist-btn`);
+
+      if (drawer) drawer.hidden = !nextState;
+      if (btn) {
+        btn.setAttribute(`aria-expanded`, nextState ? `true` : `false`);
+        const span = btn.querySelector(`span`);
+        if (span) {
+          span.textContent = nextState ? `Hide the free next-step checklist` : `Open the free next-step checklist`;
+        }
+      }
+
+      if (nextState) {
+        renderChecklistDrawer();
+      }
+      persistState();
+    }
+
+    function toggleChecklistItem(itemId) {
+      appState.checklistDone[itemId] = !appState.checklistDone[itemId];
+      renderChecklistDrawer();
+      persistState();
+    }
+
+    function renderChecklistDrawer() {
+      const trackId = appState.previewTrack || computeRoutedTrack();
+      const track = TRACK_DATA[trackId] || TRACK_DATA.care;
+      const items = CHECKLIST_ITEMS_BY_TRACK[trackId] || CHECKLIST_ITEMS_BY_TRACK.care;
+
+      const badge = document.getElementById(`checklist-track-badge`);
+      if (badge) {
+        badge.textContent = `Tailored to: ` + track.name;
+      }
+
+      let doneCount = 0;
+      let html = ``;
+      items.forEach(function(item) {
+        const done = !!appState.checklistDone[item.id];
+        if (done) doneCount++;
+        html += `
+          <button type="button" class="checklist-item-btn ${done ? `is-done` : ``}" onclick="toggleChecklistItem('${item.id}')" aria-pressed="${done ? `true` : `false`}">
+            <span class="habit-check-box" aria-hidden="true">${done ? `✓` : ``}</span>
+            <span>${item.label}</span>
+          </button>
+        `;
+      });
+
+      const container = document.getElementById(`checklist-items-container`);
+      if (container) container.innerHTML = html;
+
+      const progressText = document.getElementById(`checklist-progress-text`);
+      const progressBar = document.getElementById(`checklist-progress-bar`);
+      if (progressText) {
+        progressText.textContent = doneCount + ` of ` + items.length + ` steps completed`;
+      }
+      if (progressBar) {
+        const pct = Math.round((doneCount / items.length) * 100);
+        progressBar.style.width = pct + `%`;
+      }
+    }
+
+    function downloadChecklist() {
+      const trackId = appState.previewTrack || computeRoutedTrack();
+      const track = TRACK_DATA[trackId] || TRACK_DATA.care;
+      const items = CHECKLIST_ITEMS_BY_TRACK[trackId] || CHECKLIST_ITEMS_BY_TRACK.care;
+
+      const lines = [
+        `AskDoGood (ADG) — Free Next-Step Checklist`,
+        `Prince George's County & Washington, DC · Real life. Real wellness. Real community.`,
+        `Track: ` + track.name,
+        ``,
+        `Your Steps:`
+      ];
+      items.forEach(function(item) {
+        const mark = appState.checklistDone[item.id] ? `[x]` : `[ ]`;
+        lines.push(mark + ` ` + item.label);
+      });
+      lines.push(``);
+      lines.push(`FREDS Everyday Foundation: Foundation · Rest · Exercise · Diet · Spirituality`);
+
+      const content = lines.join(`\n`);
+      const status = document.getElementById(`checklist-download-status`);
+
+      {
+        const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'})); const a=document.createElement('a'); a.href=url; a.download='askdogood-next-step-checklist.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }
+
+      if (status) {
+        status.hidden = false;
+        status.textContent = `Checklist prepared for download (` + track.name + `).`;
+      }
+    }
+
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const emailEl = document.getElementById(`newsletter-email`);
+      const regionEl = document.getElementById(`newsletter-region`);
+      const statusEl = document.getElementById(`newsletter-status`);
+
+      if (!emailEl || !statusEl) return;
+      const email = emailEl.value.trim();
+      const region = regionEl ? regionEl.value : `Prince George’s County`;
+
+      if (!email || email.indexOf(`@`) === -1 || email.indexOf(`.`) === -1) {
+        statusEl.hidden = false;
+        statusEl.className = `status-banner status-error`;
+        statusEl.textContent = `Please enter a valid email address (for example, name@example.com) so we can send your weekly notes.`;
+        return;
+      }
+
+      appState.newsletterSubscribed = true;
+      appState.newsletterEmail = email;
+      statusEl.hidden = false;
+      statusEl.className = `status-banner status-success`;
+      statusEl.textContent = `Welcome to AskDoGood! We’ve recorded ` + email + ` (` + region + `) for gentle weekly wellness & community notes.`;
+      persistState();
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById(`contact-name`);
+      const emailEl = document.getElementById(`contact-email`);
+      const areaEl = document.getElementById(`contact-area`);
+      const topicEl = document.getElementById(`contact-topic`);
+      const msgEl = document.getElementById(`contact-message`);
+      const statusEl = document.getElementById(`contact-status`);
+
+      if (!nameEl || !emailEl || !msgEl || !statusEl) return;
+
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const area = areaEl ? areaEl.value : `Prince George’s County, MD`;
+      const topic = topicEl ? topicEl.value : `Care & Wellness question`;
+      const msg = msgEl.value.trim();
+
+      if (!name || !email || email.indexOf(`@`) === -1 || msg.length < 8) {
+        statusEl.hidden = false;
+        statusEl.className = `status-banner status-error`;
+        statusEl.textContent = `Please share your name, a valid email address, and a brief note (at least 8 characters) so we know how to connect you.`;
+        return;
+      }
+
+      window.location.href='mailto:askdogood@gmail.com?subject='+encodeURIComponent('AskDoGood: '+topic)+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nArea: '+area+'\n\n'+msg);
+      statusEl.hidden = false;
+      statusEl.className = `status-banner status-success`;
+      statusEl.textContent = `Your email draft is ready. Review and send it in your email app.`;
+      // Do not clear the visitor’s message or claim it was delivered.
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+            if (saved.survey) {
+              appState.survey = Object.assign({}, appState.survey, saved.survey);
+            }
+          }
+        } catch (err) {
+          // Ignore state restore error
+        }
+      }
+
+      selectDersPillar(appState.selectedDers || `F`);
+      updateDersCounts();
+      syncSurveyControlsFromState();
+      renderDiagnosticResult();
+      renderChecklistDrawer();
+
+      if (appState.checklistOpen) {
+        toggleChecklistDrawer(true);
+      }
+
+      if (appState.newsletterSubscribed && appState.newsletterEmail) {
+        const emailEl = document.getElementById(`newsletter-email`);
+        const statusEl = document.getElementById(`newsletter-status`);
+        if (emailEl) emailEl.value = appState.newsletterEmail;
+        if (statusEl) {
+          statusEl.hidden = false;
+          statusEl.className = `status-banner status-success`;
+          statusEl.textContent = `Subscribed with ` + appState.newsletterEmail + ` for AskDoGood weekly wellness & community notes.`;
+        }
+      }
+
+      if (appState.activePage && appState.activePage !== `home`) {
+        navigateTo(appState.activePage);
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded',async()=>{await initApp(); const reveal=()=>{const hash=location.hash.slice(1); if(hash==='find-your-next-step'||hash==='next-step')navigateTo('next-step');else if(hash==='mission')navigateTo('mission');else if(hash==='contact')navigateTo('contact');else if(hash){navigateTo('home');const aliases={ders:'ders-foundation',pathways:'what-youll-find','welcome-pathways':'what-youll-find','stay-connected':'newsletter-heading'};const el=document.getElementById(aliases[hash]||hash);if(el)el.scrollIntoView();else if(['food-help','featured-experiences','meet-dogood','community-highlights','survivor-day'].includes(hash))location.replace('/explore#'+hash);}};reveal();window.addEventListener('hashchange',reveal);});
+  </script>
+</body>
+</html>
