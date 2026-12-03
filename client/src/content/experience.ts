@@ -77,18 +77,33 @@ export const topics = [
   },
   {
     id: "career",
-    name: "Career & purpose",
-    question: "I’m ready for a different future.",
+    name: "Career progression, success & development",
+    question: "I want to build my next chapter at work and in life.",
     summary:
-      "If you are leaving street life, returning after incarceration, facing job loss, or starting over, explore skills and practical steps toward a future with more choices.",
+      "Whether you are entering the workforce, advancing in your profession, returning after caregiving or incarceration, facing job loss, building a business, or changing careers, explore practical steps toward a future with more choices.",
     image: "/images/personal/professional/jeffery-erhunse-pro.jpg",
     alt: "A woman looking toward the camera outdoors",
     title: "Your past is part of your story. Your next step still belongs to you.",
     intro:
       "Wanting a different life is a meaningful beginning. Building it takes more: skills, reliable routines, access to opportunity, and people who can help you navigate the gaps. This path connects personal rebuilding with practical learning, including cloud and AI education through The Dope Cloud TeacHer.",
     details: ["If you are leaving street life, coming home after incarceration, or tired of living from one crisis to the next, you deserve a plan that respects your starting point. A missing document, unreliable transportation, limited internet access, or a gap in work history can make the next step harder. Naming those barriers helps you decide what needs attention first; it does not make you less capable.","My path has not been a straight line. I have navigated difficult seasons, learned from choices and circumstances, and found new direction through education and technology. That is why I take opportunity seriously. I bring experience in cloud technology, teaching, creativity, and entrepreneurship, but my path is an example—not a promise that everyone will follow the same timeline. AskDoGood helps you organize your next move; DCT is the place to explore the technology training."],
-    steps: ["Choose one goal: prepare for work, learn a skill, or explore a new career direction.","List the biggest barrier and one existing strength you can use.","Explore DCT learning or contact us with your goal and the gap you want help understanding. No job or income is guaranteed."],
+    steps: ["Choose one goal: find work, return to work, advance in your current role, change careers, build a business, or develop a new skill.","List the biggest barrier and one existing strength you can use. Consider a realistic weekly learning schedule, rest, meals, transportation and family responsibilities.","Create a 30-day action plan: choose a skill, update your résumé or portfolio, practice an interview or advancement conversation, and identify one person who can offer feedback. Explore DCT learning or ask about career support. No job or income is guaranteed."],
     resources: [
+      {
+        title: "Build a foundation for career growth",
+        text: "Make a realistic FREDS plan around work, training, rest and home responsibilities.",
+        href: "/services#wellness-planner",
+      },
+      {
+        title: "Prepare meals around your schedule",
+        text: "Use pantry and meal-planning tools to support a demanding workweek or job search.",
+        href: "/recipes/planner",
+      },
+      {
+        title: "Strengthen your family and community support",
+        text: "Find community connections and practical resources while pursuing your goals.",
+        href: "/community",
+      },
       {
         title: "Work with more focus",
         text: "Practical ideas for working from home.",
