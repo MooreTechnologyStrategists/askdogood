@@ -1,12 +1,19 @@
 import { useState } from "react";
 import { Action, Section } from "@/components/Experience";
-import { dersPillars } from "@/content/wellnessFramework";
+import { dersPillars, fredsFoundation } from "@/content/wellnessFramework";
 
+// Preserve the existing component name and #ders anchor for backward-compatible links.
 export function DERSFoundation() {
-  return <Section id="ders" eyebrow="Our everyday foundation" title="DERS: four habits, one real life.">
-    <p className="adg-lead">Diet, Exercise, Rest, and Spiritual practice guide AskDoGood’s everyday wellness education. Start with what fits your life and build from there.</p>
-    <div className="adg-grid adg-grid-four">{dersPillars.map(p => <article className="adg-card" key={p.key}><h3>{p.name}</h3><p>{p.description}</p></article>)}</div>
-    <p className="adg-small">DERS is our practical habit framework, not a medical assessment. Faith, reflection, and purpose are personal; participation in a religious practice is never required.</p>
+  const orderedPillars = ["rest", "exercise", "diet", "spiritual"].map(key => dersPillars.find(p => p.key === key)!);
+  return <Section id="ders" eyebrow="Our shared foundation" title="FREDS: build a stronger foundation.">
+    <p className="adg-lead">Rest, Exercise, Diet and Spirituality fill and strengthen the foundation of our lives. They are interconnected practices, not separate boxes to check.</p>
+    <div style={{background:"#244E3B",color:"#FFF5E6",padding:"clamp(1rem, 4vw, 2rem)",borderRadius:"1.25rem"}}>
+      <h3 style={{color:"#FFF5E6",marginTop:0}}>F — {fredsFoundation.name}</h3>
+      <p>{fredsFoundation.description}</p>
+      <div className="adg-grid adg-grid-two">{orderedPillars.map((p,i) => <article className="adg-card" key={p.key} style={{background:["#E4D5BA","#BCD1B4","#E9B69A","#EBD1CF"][i],color:"#203B2D"}}><h3 style={{color:"#203B2D"}}>{["R","E","D","S"][i]} — {p.key==="spiritual"?"Spirituality":p.name}</h3><p style={{color:"#203B2D"}}>{p.description}</p></article>)}</div>
+      <p style={{marginBottom:0,marginTop:"1rem",fontWeight:600}}>Stronger individuals. Stronger families. Generational growth.</p>
+    </div>
+    <p className="adg-small">FREDS is a practical wellness education framework, not a medical assessment or relationship treatment. Faith, reflection and purpose are personal; participation in religious practice is never required. Safety comes first.</p>
   </Section>;
 }
 
@@ -20,7 +27,7 @@ export function EverydayWellnessOffer() {
       <div className="adg-actions"><Action href="/contact?topic=Everyday%20Wellness%20Plan%20pilot">Ask about the $25 workshop</Action><Action href="/services#wellness-planner" secondary>Try the free plan starter</Action></div>
       <p className="adg-small">Guided workshop support is separate from the self-paced toolkits below. General wellness education; no medical, therapy, or individualized dietary treatment is included.</p>
     </div><article className="adg-card"><h3>Leave with a plan you can use.</h3><ul className="adg-list">
-      <li>A completed seven-day DERS plan shaped around your week.</li><li>A meal outline and grocery list that consider your budget and ingredients.</li><li>A manageable movement step and rest routine.</li><li>A grounding practice of your choice.</li><li>One barrier named, with a fallback step or resource to explore.</li>
+      <li>A completed seven-day FREDS plan shaped around your week.</li><li>A meal outline and grocery list that consider your budget and ingredients.</li><li>A manageable movement step and rest routine.</li><li>A grounding practice of your choice.</li><li>One barrier named, with a fallback step or resource to explore.</li>
     </ul><h3>Practice, feedback, then your next step.</h3><p>Work through an example, draft your own plan, and revise it with facilitator feedback. Finish by adapting it to a different real-life challenge—such as a busier day or a smaller grocery budget.</p></article></div>
   </Section>;
 }
@@ -29,14 +36,15 @@ export function WellnessPlanStarter() {
   const [values, setValues] = useState<Record<string, string>>({});
   const set = (key: string, value: string) => setValues(v => ({ ...v, [key]: value }));
   function save() {
-    const text = ["AskDoGood — My seven-day DERS plan starter", "Free self-directed worksheet; not the guided workshop.", "", ...[["week", "Week beginning"], ["goal", "What I want to make easier"], ["budget", "Weekly grocery budget"], ...dersPillars.map(p => [p.key, p.name]), ["meals", "Meals and grocery list"], ["barrier", "My biggest barrier"], ["fallback", "My fallback step"], ["review", "When I will review my plan"]].map(([key, label]) => label + ": " + (values[key] || "________________")), "", "Choose habits that suit your needs. This worksheet does not provide medical advice.", "askdogood.com"].join("\n");
+    const text = ["AskDoGood — My seven-day FREDS plan starter", "Free self-directed worksheet; not the guided workshop.", "", ...[["week", "Week beginning"], ["goal", "What I want to make easier"], ["budget", "Weekly grocery budget"], ["foundation", "Foundation"], ...dersPillars.map(p => [p.key, p.name]), ["meals", "Meals and grocery list"], ["barrier", "My biggest barrier"], ["fallback", "My fallback step"], ["review", "When I will review my plan"]].map(([key, label]) => label + ": " + (values[key] || "________________")), "", "Choose habits that suit your needs. This worksheet does not provide medical advice.", "askdogood.com"].join("\n");
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
-    const a = document.createElement("a"); a.href = url; a.download = "AskDoGood-Seven-Day-DERS-Plan.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const a = document.createElement("a"); a.href = url; a.download = "AskDoGood-Seven-Day-FREDS-Plan.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   const fields = [
     ["week", "Week beginning", "Example: Monday, November 9"],
     ["goal", "What do I want to make easier this week?", "Choose one achievable goal."],
     ["budget", "My weekly grocery budget", "Optional: use a rough amount, not account details."],
+    ["foundation", fredsFoundation.prompt, fredsFoundation.example],
     ...dersPillars.map(p => [p.key, p.prompt, p.example]),
     ["meals", "My meal outline and grocery list", "Use what you have; list what you need."],
     ["barrier", "What could get in the way?", "Example: working late or missing a grocery trip."],
