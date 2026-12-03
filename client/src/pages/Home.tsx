@@ -1,5 +1,5 @@
 import "./Home.css";
-import { ClipboardList, MoonStar, Sprout, Stethoscope } from "lucide-react";
+import { BriefcaseBusiness, ClipboardList, MoonStar, Sprout, Stethoscope } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Action, PageIntro, Section } from "@/components/Experience";
 import { DERSFoundation } from "@/components/EverydayWellness";
@@ -52,12 +52,44 @@ const pathways = [
     guide: null,
     program: null,
   },
+  {
+    title: "Career Progression, Success & Development",
+    illustration: BriefcaseBusiness,
+    description: "Whether you are seeking your first job, changing careers, returning to work or preparing for advancement, identify the skills and support that will help you move forward.",
+    free: ["Build your career next step", "/support/career"],
+    guide: null,
+    program: null,
+  },
+  {
+    title: "Work, Health & Sustainable Routines",
+    illustration: MoonStar,
+    description: "Make space for rest, movement, appointments and professional development around shifts, caregiving and demanding work schedules.",
+    free: ["Build a work-friendly FREDS routine", "/services#wellness-planner"],
+    guide: null,
+    program: null,
+  },
+  {
+    title: "Food, Work & Household Budgets",
+    illustration: Sprout,
+    description: "Plan affordable meals for busy workdays or job searches. Learn how food preparation and budgeting can support your energy and financial stability.",
+    free: ["Plan meals around your workweek", "/recipes/planner"],
+    guide: null,
+    program: null,
+  },
+  {
+    title: "Family Stability, Skills & Opportunity",
+    illustration: BriefcaseBusiness,
+    description: "Explore career readiness, digital skills, returning to work after caregiving, and family routines that support shared goals and generational growth.",
+    free: ["Explore career and life-transition resources", "/support/career"],
+    guide: null,
+    program: null,
+  },
 ] as const;
 
 type Pathway = (typeof pathways)[number];
 
-function WellnessQuiz() {
-  const [pathway, setPathway] = useState<Pathway | null>(null);
+function WellnessQuiz({ initialPathway }: { initialPathway?: Pathway }) {
+  const [pathway, setPathway] = useState<Pathway | null>(initialPathway ?? null);
   const [format, setFormat] = useState<"free" | "guide" | "program" | null>(
     null
   );
@@ -161,6 +193,7 @@ function WellnessQuiz() {
               {pathway.free[0]}
             </a>
           </div>
+          {["Career Progression, Success & Development", "Work, Health & Sustainable Routines", "Food, Work & Household Budgets", "Family Stability, Skills & Opportunity"].includes(pathway.title) && <div className="adg-actions"><Action href="/support/career" secondary>Career readiness and life transitions</Action><Action href="https://thedopecloudteacher.org" secondary>Explore DCT technology learning</Action><Action href="/contact?topic=Career%20development" secondary>Ask about career support</Action></div>}
           <fieldset key={pathway.title + format} style={{marginTop:"1.25rem",padding:"1rem",border:"1px solid #B2CAB9",borderRadius:"0.75rem"}}>
             <legend style={{fontWeight:600}}>My next-step checklist</legend>
             {["Open the recommended resource.","Choose one small action that fits my real life.","Pick a day to review what worked."].map(item => <label key={item} style={{display:"flex",gap:".65rem",alignItems:"baseline",margin:".5rem 0"}}><input type="checkbox" />{item}</label>)}
@@ -178,14 +211,18 @@ function WellnessQuiz() {
         </button>
       )}
       <p className="adg-small">
-        Your answers stay in this quiz. These recommendations are for wellness
-        education.
+        Your answers stay in this quiz. These recommendations are for wellness and career education, not medical advice or a guarantee of employment.
       </p>
     </div>
   );
 }
 
 export default function Home() {
+  const [entry, setEntry] = useState<{ pathway?: Pathway; version: number }>({ version: 0 });
+  function startPath(title: string) {
+    const pathway = pathways.find(p => p.title === title);
+    setEntry(previous => ({ pathway, version: previous.version + 1 }));
+  }
   return (
     <div className="adg-page">
       <PageIntro
@@ -206,11 +243,17 @@ export default function Home() {
       </PageIntro>
 
       <Section id="welcome-pathways" eyebrow="Clarity over overwhelm" title="Where would you like to begin today?">
-        <p className="adg-lead">Three welcoming doors into AskDoGood. Start wherever you are; there is no single right way to begin.</p>
-        <div className="adg-grid adg-grid-three">
-          <article className="adg-card" style={{background:"#E3EDE6",color:"#244232"}}><h3>Care &amp; Wellness</h3><p>Build realistic routines, prepare for care conversations and make room for rest.</p><Action href="/services" secondary>Explore care and wellness</Action></article>
-          <article className="adg-card" style={{background:"#F4EAD8",color:"#261B15"}}><h3>Food &amp; Nutrition</h3><p>Make the most of your grocery budget, pantry and everyday meals.</p><Action href="/recipes/planner" secondary>Explore the kitchen</Action></article>
-          <article className="adg-card" style={{background:"#F7E4E1",color:"#73271E"}}><h3>Community</h3><p>Connect with neighbors, discover local resources and grow a stronger family foundation.</p><Action href="/community" secondary>Explore community</Action></article>
+        <p className="adg-lead">Four welcoming doors into AskDoGood, connected by FREDS. Health, nourishment, family stability and career growth support one another. Start wherever you are.</p>
+        <div className="adg-grid adg-grid-two">
+          {[
+            { title: "Care & Wellness", background: "#E3EDE6", ink: "#244232", text: "Build sustainable routines that support your health, work, rest and personal development. Prepare for appointments and manage daily demands without putting yourself last.", href: "/services", action: "Explore care and wellness", question: "Work, Health & Sustainable Routines", questionLabel: "Help me balance work and wellness" },
+            { title: "Food & Nutrition", background: "#F4EAD8", ink: "#261B15", text: "Stretch your grocery budget, prepare meals around work or training, and explore food and garden skills that can support household stability and personal growth.", href: "/recipes/planner", action: "Explore the kitchen", question: "Food, Work & Household Budgets", questionLabel: "Plan meals around my schedule" },
+            { title: "Family & Community", background: "#F7E4E1", ink: "#73271E", text: "Strengthen safe, healthy family relationships, support caregivers and young people, connect with local resources, and build routines that make education and career advancement possible.", href: "/community", action: "Explore community", question: "Family Stability, Skills & Opportunity", questionLabel: "Connect family goals and career growth" },
+            { title: "Career Progression, Success & Development", background: "#F3EBE2", ink: "#3B3028", text: "Find a starting point for employment, career changes, returning to work, advancement, entrepreneurship and lifelong learning. Connect practical life habits with career readiness and DCT technology education.", href: "/support/career", action: "Explore career development", question: "Career Progression, Success & Development", questionLabel: "Help me find my career next step" },
+          ].map(door => <article className="adg-card" key={door.title} style={{background:door.background,color:door.ink}}>
+            <h3 style={{color:door.ink}}>{door.title}</h3><p style={{color:door.ink}}>{door.text}</p>
+            <div className="adg-actions"><Action href={door.href} secondary>{door.action}</Action><a className="adg-text-link" href="#find-your-next-step" onClick={() => startPath(door.question)}>{door.questionLabel}</a></div>
+          </article>)}
         </div>
         <div className="adg-actions"><Action href="#find-your-next-step">Help me find my next step</Action></div>
       </Section>
@@ -218,7 +261,7 @@ export default function Home() {
       <DERSFoundation />
 
       <Section id="find-your-next-step" tone title="Find Your Next Step">
-        <WellnessQuiz />
+        <WellnessQuiz key={entry.version} initialPathway={entry.pathway} />
       </Section>
 
       <Section id="discover" eyebrow="Live better. Grow together." title="Find something good today">
