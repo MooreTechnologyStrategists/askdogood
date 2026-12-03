@@ -181,6 +181,7 @@ export default function Home() {
       >
         <div className="adg-actions">
           <Action href="#discover">Discover Something Good</Action>
+          <Action href="/ders-foundation.html" secondary>Explore DERS + Foundation</Action>
           <Action href="#pathways" secondary>
             Explore Free Resources & Guides
           </Action>
@@ -290,8 +291,9 @@ export default function Home() {
           ))}
         </div>
         <p className="adg-lead">
-          Diet, Exercise, Rest, and Spiritual Practice are the four parts of
-          DERS, our framework for building routines you can live with.
+          Diet, Exercise, Rest, and Spiritual Practice are the daily habits behind
+          DERS. Foundation adds the work of healing, building trust, and making
+          home a place where the next generation can grow. <a className="underline" href="/ders-foundation.html">Explore DERS + Foundation</a>.
         </p>
         <div className="adg-actions">
           <Action href="/shop" secondary>
