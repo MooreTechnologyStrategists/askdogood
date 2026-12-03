@@ -1,5 +1,12 @@
 export const wellnessMission = "Empowering everyday people to reclaim their health, self-worth, and vitality through practical wellness education, affordable food habits, and culturally grounded community support.";
 export const wellnessVision = "A future where whole-person health is accessible, affordable, and actionable for every community—starting on your porch, in your kitchen, and in your daily choices.";
+// Foundation encompasses the four everyday practices; it is not a fifth peer habit.
+export const fredsFoundation = {
+  name: "Foundation",
+  description: "Heal, rebuild trust, and strengthen the relationships and routines that support thriving individuals, healthy two-parent households where possible, and families of every structure. Small choices today can shape generational growth.",
+  prompt: "One step I can take to strengthen my foundation",
+  example: "Example: set aside time for a respectful family conversation or ask a trusted person for support.",
+} as const;
 export const dersPillars = [
   { key: "diet", name: "Diet", description: "Food you enjoy, a grocery budget you can work with, and a meal plan that fits your week.", prompt: "One food or shopping step I can repeat", example: "Example: plan two dinners around ingredients I already have." },
   { key: "exercise", name: "Exercise", description: "Everyday movement adapted to your ability, preferences, and available time.", prompt: "One movement step that fits my ability", example: "Example: choose a comfortable movement break during my day." },
