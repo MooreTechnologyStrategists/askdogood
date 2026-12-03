@@ -1310,6 +1310,14 @@
     .site-nav .nav-btn { text-decoration:none; }
     @media(max-width: 1100px) { .adg-four-pathways { grid-template-columns: repeat(2,minmax(0,1fr)); } }
     @media(max-width: 620px) { .adg-four-pathways { grid-template-columns: 1fr; } .brand-trigger .official-logo {width:60px;height:44px;} }
+  /* Foundation surrounds the four original tiles; retain the original 2 × 2 arrangement, colors, type and right-hand detail panel. */
+    .foundation-frame { border: 1.5px solid var(--tertiary); background: var(--surface-container-low); padding: var(--space-md); border-radius: var(--rounded-lg); box-shadow: var(--soft-shadow); }
+    .foundation-tablist { display:flex; flex-direction:column; gap:var(--space-md); }
+    .foundation-inner-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-md); }
+    .foundation-tab.ders-letter-btn { flex-direction:row; align-items:center; justify-content:flex-start; gap:var(--space-md); min-height:0; border-radius:var(--rounded); padding:var(--space-md); width:100%; }
+    .foundation-tab .ders-big-letter { flex-shrink:0; }
+    .foundation-caption { margin:var(--space-md) 0 0; }
+    @media(max-width:620px){ .foundation-inner-grid .ders-letter-btn { min-width:0; padding:var(--space-md); } }
   </style>
 </head>
 <body>
@@ -1464,51 +1472,52 @@
           <div style="max-width: 68ch; margin-bottom: var(--space-xl);">
             <p class="kicker">Our Everyday Foundation</p>
             <h2 id="ders-heading" class="section-title">
-              How <em>FREDS</em> strengthens our <em class="sage-italic">everyday foundation</em>.
+              How <em>FREDS</em> anchors everyday wellbeing and <em class="sage-italic">stronger families</em>.
             </h2>
             <p class="prose-body">
-              <strong>Foundation</strong> is what we build together through healing, restructuring and rebuilding healthy families. <strong>Rest, Exercise, Diet and Spirituality</strong> strengthen it. Select a letter and choose a gentle micro-practice for today.
+              <strong>Foundation</strong> is what we build together through healing, restructuring and rebuilding healthy families. <strong>Rest, Exercise, Diet and Spirituality</strong> strengthen it. Select Foundation or one of the four everyday practices to see gentle steps you can try today.
             </p>
           </div>
 
           <div class="ders-shell">
             <div>
-              <div class="ders-tabs" role="tablist" aria-label="FREDS foundation pillars">
-                <button type="button" role="tab" id="tab-F" class="ders-letter-btn is-selected" data-pillar="F" data-tone="sage" aria-selected="true" aria-controls="ders-detail-panel" onclick="selectDersPillar('F')"><span class="ders-big-letter">F</span><span><span class="ders-word">Foundation</span><br><span class="ders-sub-count" id="ders-count-F">0 of 3 checked</span></span></button>
-
-                <button type="button" role="tab" id="tab-R" class="ders-letter-btn" data-pillar="R" data-tone="sage" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('R')">
-                  <span class="ders-big-letter">R</span>
-                  <span>
-                    <span class="ders-word">Rest</span><br>
-                    <span class="ders-sub-count" id="ders-count-R">0 of 3 checked</span>
-                  </span>
-                </button>
-
-                <button type="button" role="tab" id="tab-E" class="ders-letter-btn" data-pillar="E" data-tone="sage" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('E')">
-                  <span class="ders-big-letter">E</span>
-                  <span>
-                    <span class="ders-word">Exercise</span><br>
-                    <span class="ders-sub-count" id="ders-count-E">0 of 3 checked</span>
-                  </span>
-                </button>
-                <button type="button" role="tab" id="tab-D" class="ders-letter-btn" data-pillar="D" data-tone="rose" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('D')">
+              <div class="foundation-frame">
+              <div class="ders-tabs foundation-tablist" role="tablist" aria-label="FREDS: Foundation encompasses Diet, Exercise, Rest and Spirituality">
+                <button type="button" role="tab" id="tab-F" class="foundation-tab ders-letter-btn" data-pillar="F" data-tone="sage" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('F')"><span class="ders-big-letter">F</span><span><span class="ders-word">Foundation · Heal. Restructure. Rebuild.</span><br><span class="ders-sub-count" id="ders-count-F">0 of 3 checked</span></span></button>
+                <div class="foundation-inner-grid" role="presentation">
+                  <button type="button" role="tab" id="tab-D" class="ders-letter-btn is-selected" data-pillar="D" data-tone="rose" aria-selected="true" aria-controls="ders-detail-panel" onclick="selectDersPillar('D')">
                   <span class="ders-big-letter">D</span>
                   <span>
                     <span class="ders-word">Diet</span><br>
                     <span class="ders-sub-count" id="ders-count-D">0 of 3 checked</span>
                   </span>
                 </button>
-
-                <button type="button" role="tab" id="tab-S" class="ders-letter-btn" data-pillar="S" data-tone="rose" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('S')">
+                  <button type="button" role="tab" id="tab-E" class="ders-letter-btn" data-pillar="E" data-tone="sage" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('E')">
+                  <span class="ders-big-letter">E</span>
+                  <span>
+                    <span class="ders-word">Exercise</span><br>
+                    <span class="ders-sub-count" id="ders-count-E">0 of 3 checked</span>
+                  </span>
+                </button>
+                  <button type="button" role="tab" id="tab-R" class="ders-letter-btn" data-pillar="R" data-tone="sage" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('R')">
+                  <span class="ders-big-letter">R</span>
+                  <span>
+                    <span class="ders-word">Rest</span><br>
+                    <span class="ders-sub-count" id="ders-count-R">0 of 3 checked</span>
+                  </span>
+                </button>
+                  <button type="button" role="tab" id="tab-S" class="ders-letter-btn" data-pillar="S" data-tone="rose" aria-selected="false" aria-controls="ders-detail-panel" onclick="selectDersPillar('S')">
                   <span class="ders-big-letter">S</span>
                   <span>
                     <span class="ders-word">Spiritual Practice</span><br>
                     <span class="ders-sub-count" id="ders-count-S">0 of 3 checked</span>
                   </span>
                 </button>
+                </div>
               </div>
-
-              <div class="ders-balance-bar">
+              <p class="field-helper foundation-caption">Rest, Exercise, Diet and Spirituality strengthen the foundation we build for ourselves, our families and the next generation.</p>
+            </div>
+            <div class="ders-balance-bar">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
                   <span class="field-label" style="font-size:0.85rem;">Your Today FREDS Check-In</span>
                   <span id="ders-total-label" style="font-size:0.85rem; font-weight:700; color:var(--tertiary);">0 / 15 everyday habits</span>
@@ -1520,7 +1529,7 @@
               </div>
             </div>
 
-            <div id="ders-detail-panel" class="ders-detail-panel tone-rose" role="tabpanel" aria-labelledby="tab-F">
+            <div id="ders-detail-panel" class="ders-detail-panel tone-rose" role="tabpanel" aria-labelledby="tab-D">
               <!-- Populated dynamically by selectDersPillar() -->
             </div>
           </div>
@@ -2133,7 +2142,7 @@
 
     let appState = {
       activePage: `home`,
-      selectedDers: `F`,
+      selectedDers: `D`,
       dersChecked: {},
       survey: {
         referral: ``,
@@ -2263,7 +2272,7 @@
     function renderDersDetail() {
       const panel = document.getElementById(`ders-detail-panel`);
       if (!panel) return;
-      const item = DERS_DATA[appState.selectedDers] || DERS_DATA.F;
+      const item = DERS_DATA[appState.selectedDers] || DERS_DATA.D;
 
       panel.classList.remove(`tone-rose`, `tone-sage`);
       panel.classList.add(`tone-` + item.tone);
@@ -2651,7 +2660,7 @@
         }
       }
 
-      selectDersPillar(appState.selectedDers || `F`);
+      selectDersPillar(appState.selectedDers || `D`);
       updateDersCounts();
       syncSurveyControlsFromState();
       renderDiagnosticResult();
