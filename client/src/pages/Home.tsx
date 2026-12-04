@@ -1,4 +1,5 @@
 import "./Home.css";
+import BookTeaser from "@/components/BookTeaser";
 import { BriefcaseBusiness, ClipboardList, MoonStar, Sprout, Stethoscope } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Action, Section } from "@/components/Experience";
@@ -314,6 +315,7 @@ export default function Home() {
         </div>
       </section>
 
+      <BookTeaser />
       <FoundationExperience />
 
       <Section id="welcome-pathways" eyebrow="Clarity over overwhelm" title="Explore AskDoGood">
