@@ -6,20 +6,69 @@ import {
   OfferCards,
   Reassurance,
 } from "@/components/Experience";
-import { flagshipDigitalProducts } from "@/data/catalog";
+import { catalogById, flagshipDigitalProducts } from "@/data/catalog";
+import { trackEvent } from "@/lib/analytics";
+
+const reset = catalogById["7-day-reset"];
+const resetCheckout = reset?.checkoutState === "live" &&
+  reset.platform === "stripe" && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(reset.checkoutUrl || "")
+  ? reset.checkoutUrl
+  : undefined;
 export default function Shop() {
   return (
     <div className="adg-page">
       <PageIntro
         eyebrow="Shop AskDoGood"
         title="Choose your next good step."
-        text="Explore practical wellness guides and tools for everyday life. Personal support and workshops are arranged separately."
+        text="Start with the 7-Day Reset or explore practical wellness guides and tools for everyday life."
       >
-        <div className="adg-actions">
-          <Action href="#offers">Find my support path</Action>
-          <Action href="#good-finds">Explore Good Finds</Action>
+        {reset && (
+          <div className="adg-card mt-6 max-w-3xl p-5 sm:p-7" aria-labelledby="featured-reset">
+            <p className="adg-eyebrow">Featured · Digital guide</p>
+            <h2 id="featured-reset" className="text-2xl font-semibold sm:text-3xl">{reset.name}</h2>
+            <p className="mt-2">{reset.shortSummary}</p>
+            <p className="mt-3"><strong>{reset.priceLabel}</strong> one-time purchase</p>
+            <div className="adg-actions mt-4">
+              {resetCheckout ? (
+                <a className="adg-button" href={resetCheckout}
+                  onClick={() => trackEvent("begin_checkout", {
+                    product_id: reset.id,
+                    product_brand: "askdogood",
+                    currency: "USD",
+                    value: Number(reset.priceLabel.replace(/[^0-9.]/g, "")) || undefined,
+                    item_list_name: "Shop featured reset",
+                    items: [{ item_id: reset.id, item_name: reset.name, item_brand: "AskDoGood", quantity: 1 }],
+                  })}
+                >Buy the 7-Day Reset for {reset.priceLabel}</a>
+              ) : (
+                <Action href="/product/7-day-reset">View the 7-Day Reset</Action>
+              )}
+              <Action href="#reset-sample" secondary>Read the free sample</Action>
+            </div>
+            {resetCheckout && <p className="adg-small mt-3">Secure checkout through Stripe.</p>}
+          </div>
+        )}
+        <div className="adg-actions mt-4">
+          <Action href="#offers" secondary>Find my support path</Action>
+          <Action href="#good-finds" secondary>Explore Good Finds</Action>
         </div>
       </PageIntro>
+      <Section id="reset-sample" eyebrow="Read before you buy" title="A free daily reflection sample">
+        <article className="adg-card max-w-3xl p-5 sm:p-7" aria-labelledby="reset-reflection">
+          <p className="adg-small">Excerpt from AskDoGood’s free 7-Day Health Reset. This sample is separate from the paid guide.</p>
+          <h3 id="reset-reflection" className="mt-3 text-xl font-semibold">Daily Reflection</h3>
+          <ul className="adg-list mt-3">
+            <li>What gave me energy today?</li>
+            <li>What drained me today?</li>
+            <li>What did I eat that helped?</li>
+            <li>What is one thing I can repeat tomorrow?</li>
+          </ul>
+          <p className="adg-small mt-3">For educational use only, not medical advice.</p>
+          <div className="adg-actions mt-4">
+            <Action href="/product/7-day-reset" secondary>See what’s in the paid 7-Day Reset</Action>
+          </div>
+        </article>
+      </Section>
       <Section id="offers" title="Care. Food. Your everyday routine.">
         <WellnessPaths />
         <Reassurance />
