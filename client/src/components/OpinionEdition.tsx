@@ -55,10 +55,10 @@ export function OpinionArticle({post}: {post: Opinion}) {
   return (
     <div className="adg-opinion">
       <SEO title={post.title} description={post.excerpt} image={post.image} imageAlt={post.alt}
-        url={url} type="article" author={post.author} publishedTime={post.date} section="Opinion" tags={post.tags}
+        url={url} type="article" author={post.author} publishedTime={post.date} modifiedTime={post.modifiedDate} section="Opinion" tags={post.tags}
         schema={{"@context":"https://schema.org","@type":"OpinionNewsArticle",headline:post.title,description:post.excerpt,
           image:`https://askdogood.com${post.image}`,author:{"@type":"Person",name:post.author},
-          publisher:{"@type":"Organization",name:"AskDoGood"},datePublished:post.date,mainEntityOfPage:url}}
+          publisher:{"@type":"Organization",name:"AskDoGood"},datePublished:post.date,dateModified:post.modifiedDate ?? post.date,mainEntityOfPage:url}}
       />
       <article className="adg-opinion-article" aria-labelledby="opinion-title">
         <header className="adg-opinion-shell adg-opinion-header">

@@ -10,7 +10,6 @@ import { Action, Section } from "@/components/Experience";
 import { blogImages, articleImageAlt, BLOG_DEFAULT_HERO } from "@/data/blogImages";
 import { Button } from "@/components/ui/button";
 import { Calendar, Clock, Share2, ArrowLeft } from "lucide-react";
-import ProductRecommendations from "@/components/ProductRecommendations";
 import BeehiivSubscribe from "@/components/BeehiivSubscribe";
 import SEO from "@/components/SEO";
 import { SITE_AUTHOR, SITE_NAME, truncateDescription } from "@/lib/seo";
@@ -36,25 +35,6 @@ function normalizeBlogMarkdown(content: string): string {
   return withParagraphBreaks.replace(/\n{3,}/g, "\n\n").trim();
 }
 
-// Map blog post slugs to recommended product IDs
-function getProductRecommendations(slug: string): string[] | null {
-  const recommendations: Record<string, string[]> = {
-    "the-superpower-of-sea-moss-the-ocean-s-secret-weapon-for-everyday-wellness":
-      ["hairGrowth", "skinSnapback", "seaMoss"],
-    "how-collagen-saved-my-skin-my-dad-s-mobility-and-maybe-even-my-life": [
-      "skinSnapback",
-      "hairGrowth",
-      "collagen",
-    ],
-    "superfoods-the-superfood-that-helped-sustain-me-for-7-years": [
-      "weightLoss",
-      "hairGrowth",
-      "superBeets",
-    ],
-  };
-  return recommendations[slug] ?? null;
-}
-
 function safeDateLabel(dateStr: unknown) {
   if (typeof dateStr !== "string" || !dateStr.trim()) return "—";
   const d = new Date(dateStr);
@@ -63,6 +43,7 @@ function safeDateLabel(dateStr: unknown) {
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   });
 }
 
@@ -80,12 +61,6 @@ function StandardBlogPost() {
   // Get post data (can be null/undefined)
   const post = getPostBySlug(slug);
   const storyCover = storyCoverPhotography[slug];
-
-  // Compute recommendations once
-  const recommendedProductIds = useMemo(() => {
-    if (!slug) return null;
-    return getProductRecommendations(slug);
-  }, [slug]);
 
   // ✅ Pick hero image by slug (fallback to post.image, then fallback default)
   const heroSrc =
@@ -152,7 +127,7 @@ function StandardBlogPost() {
       name: SITE_NAME,
     },
     datePublished: post.date || undefined,
-    dateModified: post.date || undefined,
+    dateModified: post.modifiedDate || post.date || undefined,
     mainEntityOfPage: `https://askdogood.com/blog/${slug}`,
     keywords: post.tags,
     articleSection: safeCategory,
@@ -204,7 +179,7 @@ function StandardBlogPost() {
         type="article"
         author={post.author?.trim() || SITE_AUTHOR}
         publishedTime={post.date || undefined}
-        modifiedTime={post.date || undefined}
+        modifiedTime={post.modifiedDate || post.date || undefined}
         section={safeCategory}
         tags={post.tags}
         schema={articleSchema}
@@ -233,6 +208,7 @@ function StandardBlogPost() {
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
                 <span>{safeDateLabel(post.date)}</span>
+                {post.modifiedDate && post.modifiedDate !== post.date && <span className="text-sm">· Updated {safeDateLabel(post.modifiedDate)}</span>}
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4" />
@@ -279,15 +255,6 @@ function StandardBlogPost() {
               dangerouslySetInnerHTML={{ __html: safeHtml }}
             />
 
-            {/* Product Recommendations */}
-            {recommendedProductIds?.length ? (
-              <ProductRecommendations
-                productIds={recommendedProductIds}
-                title="Products I Recommend"
-                variant="card"
-              />
-            ) : null}
-
             {/* Author Section */}
             <div className="mt-16 p-8 bg-secondary/30 rounded-lg">
               <div className="flex items-center gap-4">
@@ -297,8 +264,8 @@ function StandardBlogPost() {
                 <div>
                   <h3 className="font-bold text-xl">RoSeé "DoGood" Murphy</h3>
                   <p className="text-muted-foreground">
-                    Thyroid cancer survivor, wellness advocate, and founder of
-                    Ask DoGood
+                    Founder of AskDoGood. Writes about everyday health,
+                    relationships, faith, and community.
                   </p>
                 </div>
               </div>

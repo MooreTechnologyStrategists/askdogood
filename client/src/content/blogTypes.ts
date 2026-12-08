@@ -4,6 +4,7 @@ export interface BlogPost {
   excerpt: string;
   content: string;
   date: string;
+  modifiedDate?: string;
   readTime: string;
   image: string;
   imageAlt?: string;
