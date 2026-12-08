@@ -1,0 +1,60 @@
+.adg-opinion {
+  --opinion-ink: #202d26;
+  --opinion-muted: #515e53;
+  --opinion-paper: #fcf9f2;
+  --opinion-rule: #cfc6b6;
+  --opinion-accent: #863f29;
+  color: var(--opinion-ink);
+  background: var(--opinion-paper);
+}
+.adg-opinion-shell { width: min(100% - 2.25rem, 68rem); margin-inline: auto; }
+.adg-opinion-kicker {
+  margin: 0 0 .7rem;
+  color: var(--opinion-accent);
+  font-size: .73rem;
+  font-weight: 750;
+  letter-spacing: .13em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+.adg-opinion-edition { padding-block: clamp(2.1rem,5vw,3.75rem); scroll-margin-top: 5rem; border-block: 1px solid var(--opinion-rule); }
+.adg-opinion h2, .adg-opinion h3, .adg-opinion h1, .adg-opinion-related > a {
+  font-family: Georgia,"Times New Roman",serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+  color: var(--opinion-ink);
+}
+.adg-opinion-edition h2 { font-size: clamp(2.35rem,7vw,4.5rem); line-height: 1; margin: 0 0 .7rem; }
+.adg-opinion-intro { max-width: 40rem; color: var(--opinion-muted); margin: 0 0 1.8rem; font-size: 1.03rem; }
+.adg-opinion-grid { display: grid; gap: 1.35rem; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; }
+.adg-opinion-card { border: 1px solid var(--opinion-rule); background: #fffdf8; }
+.adg-opinion-card-link { color: inherit; text-decoration: none; display: block; height: 100%; }
+.adg-opinion-card-link:hover h3 { text-decoration: underline; text-underline-offset:.16em; }
+.adg-opinion-card img { aspect-ratio: 3/2; object-fit: cover; display: block; width: 100%; height: auto; }
+.adg-opinion-card-copy { padding: clamp(1.15rem,3vw,1.65rem); }
+.adg-opinion-card h3 { margin: .2rem 0 .7rem; font-size: clamp(1.6rem,4vw,2.35rem); line-height: 1.08; }
+.adg-opinion-card-copy > p:not(.adg-opinion-kicker) { color: var(--opinion-muted); margin-bottom: .8rem; line-height: 1.5; }
+.adg-opinion-read { display: inline-block; color: var(--opinion-accent); font-size: .9rem; font-weight: 700; }
+.adg-opinion-article { padding-bottom: clamp(3rem,8vw,6rem); }
+.adg-opinion-header { max-width: 47rem; padding: clamp(1.6rem,5vw,3.6rem) 0 1.65rem; }
+.adg-opinion-back { margin-bottom: clamp(1.3rem,3vw,2rem); display: inline-block; color: var(--opinion-muted); text-underline-offset: .23em; }
+.adg-opinion-header h1 { margin: 0; font-size: clamp(2.45rem,7vw,5.1rem); line-height: 1.01; overflow-wrap: break-word; }
+.adg-opinion-deck { color: var(--opinion-muted); font-size: clamp(1.05rem,2.15vw,1.3rem); line-height: 1.6; margin: 1rem 0 1.2rem; }
+.adg-opinion-meta { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-top: 1rem; border-top: 1px solid var(--opinion-rule); font-size: .86rem; line-height: 1.45; }
+.adg-opinion-meta p { margin: 0; }
+.adg-opinion-meta time, .adg-opinion-hero figcaption { color: var(--opinion-muted); }
+.adg-opinion-share { background: transparent; border: 1px solid var(--opinion-muted); color: var(--opinion-ink); padding: .65rem .8rem; min-height: 44px; }
+.adg-opinion-share:hover { background: #f6eee0; }
+.adg-opinion-share-status { overflow-wrap: anywhere; color: var(--opinion-muted); margin: .6rem 0 0; font-size: .8rem; }
+.adg-opinion-hero { max-width: 57rem; }
+.adg-opinion-hero img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; }
+.adg-opinion-hero figcaption { padding-top: .55rem; font-size: .78rem; line-height: 1.4; }
+.adg-opinion-prose, .adg-opinion-related { width: min(100% - 2.25rem, 42rem); margin-inline: auto; }
+.adg-opinion-prose { padding-block: clamp(1.15rem,5vw,2.1rem) 1rem; font: clamp(1.13rem,2.2vw,1.29rem)/1.72 Georgia,"Times New Roman",serif; }
+.adg-opinion-prose p { margin: 0 0 1.2em; }
+.adg-opinion-prose h2 { margin: 1.35em 0 .45em; font-size: 1.43em; line-height: 1.15; }
+.adg-opinion-prose a, .adg-opinion-related a { color: var(--opinion-accent); text-decoration: underline; text-underline-offset: .18em; }
+.adg-opinion-related { border-top: 1px solid var(--opinion-rule); padding-top: 1.2rem; }
+.adg-opinion-related > a { font-size: clamp(1.35rem,3.8vw,1.85rem); line-height: 1.2; }
+.adg-opinion :is(a,button):focus-visible { outline: 2px solid var(--opinion-accent); outline-offset: 4px; }
+@media (max-width: 630px) { .adg-opinion-grid { grid-template-columns: 1fr; } }

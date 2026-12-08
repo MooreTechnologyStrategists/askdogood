@@ -1,3 +1,5 @@
+import { opinions } from "@/content/opinions";
+import { OpinionArticle } from "@/components/OpinionEdition";
 import LifeSticker from "@/components/LifeSticker";
 import { useParams, Link, useLocation } from "wouter";
 import { useMemo } from "react";
@@ -64,6 +66,12 @@ function safeDateLabel(dateStr: unknown) {
 }
 
 export default function BlogPost() {
+  const { slug } = useParams<BlogRouteParams>();
+  const opinion = opinions.find(item => item.id === slug);
+  return opinion ? <OpinionArticle key={opinion.id} post={opinion} /> : <StandardBlogPost />;
+}
+
+function StandardBlogPost() {
   const params = (useParams() as BlogRouteParams) ?? {};
   const slug = (params.slug ?? "").trim();
   const [, setLocation] = useLocation();

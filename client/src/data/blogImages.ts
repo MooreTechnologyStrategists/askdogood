@@ -1,4 +1,5 @@
 import assignedImages from "./blogImageAssets.json";
+import { opinions } from "@/content/opinions";
 import { safeBlogPosts } from "@/content/blogData";
 export const BLOG_DEFAULT_CARD =
   "/images/editorial/when-life-shifts-your-next-step-still-matters.svg";
@@ -47,6 +48,8 @@ const aliases: Record<string, string> = {
 };
 const knownSlugs = new Set(safeBlogPosts.map(post => post.id));
 export function articleImage(slug: string) {
+  const opinion = opinions.find(item => item.id === slug);
+  if (opinion) return opinion.image;
   const match = photoRules.find(([test]) => test.test(slug));
   return (
     match?.[1] || assets[aliases[slug] || slug] ||
@@ -54,6 +57,8 @@ export function articleImage(slug: string) {
   );
 }
 export function articleImageAlt(slug: string) {
+  const opinion = opinions.find(item => item.id === slug);
+  if (opinion) return opinion.alt;
   return (
     photoRules.find(([test]) => test.test(slug))?.[2] ||
     (assets[slug] ? `Editorial illustration: ${safeBlogPosts.find(post => post.id === slug)?.title || "AskDoGood reading room"}` : undefined) ||
