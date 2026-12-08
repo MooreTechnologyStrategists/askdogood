@@ -74,7 +74,10 @@ export function OpinionArticle({post}: {post: Opinion}) {
         </header>
         <figure className="adg-opinion-shell adg-opinion-hero">
           <img src={post.image} alt={post.alt} width="1200" height="800" fetchPriority="high" />
-          <figcaption>{post.caption}</figcaption>
+          <figcaption>
+            {post.caption} Photo: <a href={post.photoSource}>{post.photoCredit}</a>
+            {post.photoLicense && <> · <a href={post.photoLicense.href}>{post.photoLicense.label}</a></>} · Cropped.
+          </figcaption>
         </figure>
         <div className="adg-opinion-prose" dangerouslySetInnerHTML={{__html:html}} />
         {related && <aside className="adg-opinion-related" aria-label="More from Say It Out Loud">

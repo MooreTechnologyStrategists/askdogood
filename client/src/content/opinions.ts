@@ -1,6 +1,6 @@
 import type { BlogPost } from "./blogTypes";
 
-export const opinions: (BlogPost & {alt: string; caption: string})[] = [
+export const opinions: (BlogPost & {alt: string; caption: string; photoCredit: string; photoSource: string; photoLicense?: { label: string; href: string }})[] = [
   {
     "id": "washington-can-call-it-a-delay",
     "title": "Washington Can Call It a Delay. You Still Have to Be at Work at Nine.",
@@ -16,9 +16,12 @@ export const opinions: (BlogPost & {alt: string; caption: string})[] = [
       "Faith",
       "Accountability"
     ],
-    "image": "/images/editorial/head-start-before-work.webp",
-    "alt": "A mother packs a child’s lunch beside a backpack at a kitchen table before sunrise.",
-    "caption": "Editorial illustration, generated for AskDoGood. This is not a photograph of a specific Head Start family."
+    "image": "/images/editorial/child-care-classroom-photo.webp",
+    "alt": "An empty early-childhood classroom with small yellow chairs, low tables, and a rug patterned with colored circles.",
+    "caption": "An early-childhood classroom, shown for context. It is not presented as a site affected by the funding decision.",
+    "photoCredit": "Mariquitas CK, via Wikimedia Commons",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Empty_classroom_at_CommuniKids.jpg",
+    "photoLicense": { "label": "CC BY-SA 4.0", "href": "https://creativecommons.org/licenses/by-sa/4.0/" }
   },
   {
     "id": "when-a-nation-becomes-comfortable-with-a-lie",
@@ -35,8 +38,11 @@ export const opinions: (BlogPost & {alt: string; caption: string})[] = [
       "Faith",
       "Watergate"
     ],
-    "image": "/images/editorial/comfortable-with-a-lie.webp",
-    "alt": "Reading glasses, papers and a coffee mug on a wood table beside a window overlooking brick rowhouses.",
-    "caption": "Editorial illustration, generated for AskDoGood."
+    "image": "/images/editorial/watergate-recorder-photo.webp",
+    "alt": "A tape recorder from President Nixon’s Oval Office, displayed in the Gerald R. Ford Presidential Museum’s Watergate exhibit.",
+    "caption": "A tape recorder from President Nixon’s Oval Office, on display in the Watergate exhibit.",
+    "photoCredit": "Gerald R. Ford Presidential Museum, via Wikimedia Commons",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Tape_recorder_from_President_Nixon%27s_Oval_Office.jpg",
+    "photoLicense": { "label": "Public domain", "href": "https://creativecommons.org/publicdomain/mark/1.0/" }
   }
 ];
