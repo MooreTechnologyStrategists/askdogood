@@ -58,3 +58,5 @@
 .adg-opinion-related > a { font-size: clamp(1.35rem,3.8vw,1.85rem); line-height: 1.2; }
 .adg-opinion :is(a,button):focus-visible { outline: 2px solid var(--opinion-accent); outline-offset: 4px; }
 @media (max-width: 630px) { .adg-opinion-grid { grid-template-columns: 1fr; } }
+
+.adg-opinion-hero figcaption a { text-decoration: underline; text-underline-offset: .15em; }
