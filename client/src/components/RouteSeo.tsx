@@ -47,6 +47,7 @@ export default function RouteSeo({ location }: RouteSeoProps) {
       description:
         "Explore practical wellness guides, personalized plans, membership, and resources for everyday living.",
     },
+    "/one-cart": { title: "One-Cart Dinner Plan | AskDoGood", description: "Plan five dinners, scale your list for two or four, check your pantry, and compare your grocery total with your budget. The first week is free." },
     "/cookbook": {
       title: "Beats, Plants & Plates Cookbook Preview | AskDoGood",
       description:

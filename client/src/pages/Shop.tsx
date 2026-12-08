@@ -19,12 +19,27 @@ export default function Shop() {
     <div className="adg-page">
       <PageIntro
         eyebrow="Shop AskDoGood"
-        title="Choose your next good step."
-        text="Start with the 7-Day Reset or explore practical wellness guides and tools for everyday life."
+        title="Eat better. Spend smarter."
+        text="Try the One-Cart Dinner Plan, then explore practical guides and tools for everyday life."
       >
+        <div className="adg-card mt-6 max-w-3xl p-5 sm:p-7" aria-labelledby="featured-one-cart">
+          <p className="adg-eyebrow">Featured · Free first week</p>
+          <h2 id="featured-one-cart" className="text-2xl font-semibold sm:text-3xl">Eat Better, Still Eat Good: The One-Cart Dinner Plan</h2>
+          <p className="mt-2">Five dinners, one grocery list that scales for two or four, and a plan to turn Sunday’s cooking into Tuesday’s dinner.</p>
+          <div className="adg-actions mt-4">
+            <a className="adg-button" href="/one-cart" onClick={() => trackEvent("one_cart_open", {product_id: "one-cart-dinner-plan", product_brand: "askdogood"})}>Try the free week</a>
+          </div>
+          <p className="adg-small mt-3">No account or payment needed.</p>
+        </div>
+        <div className="adg-actions mt-4">
+          <Action href="#offers" secondary>Browse wellness guides</Action>
+          <Action href="#good-finds" secondary>Explore Good Finds</Action>
+        </div>
+      </PageIntro>
+      <Section eyebrow="Wellness guides" title="The 7-Day Reset">
         {reset && (
           <div className="adg-card mt-6 max-w-3xl p-5 sm:p-7" aria-labelledby="featured-reset">
-            <p className="adg-eyebrow">Featured · Digital guide</p>
+            <p className="adg-eyebrow">Digital guide</p>
             <h2 id="featured-reset" className="text-2xl font-semibold sm:text-3xl">{reset.name}</h2>
             <p className="mt-2">{reset.shortSummary}</p>
             <p className="mt-3"><strong>{reset.priceLabel}</strong> one-time purchase</p>
@@ -48,11 +63,7 @@ export default function Shop() {
             {resetCheckout && <p className="adg-small mt-3">Secure checkout through Stripe.</p>}
           </div>
         )}
-        <div className="adg-actions mt-4">
-          <Action href="#offers" secondary>Find my support path</Action>
-          <Action href="#good-finds" secondary>Explore Good Finds</Action>
-        </div>
-      </PageIntro>
+      </Section>
       <Section id="reset-sample" eyebrow="Read before you buy" title="A free daily reflection sample">
         <article className="adg-card max-w-3xl p-5 sm:p-7" aria-labelledby="reset-reflection">
           <p className="adg-small">Excerpt from AskDoGood’s free 7-Day Health Reset. This sample is separate from the paid guide.</p>
