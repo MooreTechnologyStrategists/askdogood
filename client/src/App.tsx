@@ -82,6 +82,7 @@ import Login from "./pages/Login";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import RouteSeo from "./components/RouteSeo";
 import Chatbot from "./components/Chatbot";
+import { opinions } from "@/content/opinions";
 import { GA_MEASUREMENT_ID } from "./config/analytics";
 import { CLINICAL_RECIPE_APP_URL } from "./config/clinicalRecipes";
 import ShopRedirect from "./pages/ShopRedirect";
@@ -241,6 +242,8 @@ function Router() {
 }
 
 function App() {
+  const [location] = useLocation();
+  const readingOpinion = opinions.some(post => location === `/blog/${post.id}`);
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
@@ -256,7 +259,7 @@ function App() {
               <Router />
             </main>
 
-            <Chatbot />
+            {!readingOpinion && <Chatbot />}
             <Footer />
           </div>
         </TooltipProvider>

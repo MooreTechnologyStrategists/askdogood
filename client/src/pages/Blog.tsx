@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
+import { opinions } from "@/content/opinions";
+import { OpinionEdition } from "@/components/OpinionEdition";
 import { safeBlogPosts } from "@/content/blogData";
 import { articleImage, articleImageAlt, articleTopic, BLOG_DEFAULT_CARD } from "@/data/blogImages";
 import { topics } from "@/content/experience";
@@ -8,18 +10,21 @@ export default function Blog() {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("all");
   const [limit, setLimit] = useState(12);
+  const showEdition = topic === "all" && !query.trim();
   const posts = useMemo(
     () =>
-      safeBlogPosts
+      [...opinions, ...safeBlogPosts]
         .filter(post => {
           const text = `${post.title} ${post.excerpt} ${(post.tags || []).join(" ")}`;
+          const isOpinion = post.category === "Opinion";
           return (
-            (topic === "all" || articleTopic(post.id) === topic) &&
+            (!showEdition || !isOpinion) &&
+            (topic === "all" || (isOpinion ? topic === "opinion" : articleTopic(post.id) === topic)) &&
             text.toLowerCase().includes(query.toLowerCase())
           );
         })
         .sort((a, b) => Date.parse(b.date || "") - Date.parse(a.date || "")),
-    [query, topic]
+    [query, topic, showEdition]
   );
   return (
     <div className="adg-page">
@@ -27,7 +32,10 @@ export default function Blog() {
         eyebrow="Articles & stories"
         title="Real questions. Room to explore."
         text="Looking for a practical idea about meals, relationships, work, or getting through a rough stretch? Search by topic and read at your own pace. Articles may offer checklists, questions to ask, or lived experience—not guaranteed results or individual professional advice."
-      />
+      >
+        {showEdition && <div className="adg-actions mt-4"><Action href="#say-it-out-loud" secondary>Read Say It Out Loud</Action></div>}
+      </PageIntro>
+      {showEdition && <OpinionEdition />}
       <Section>
         <div className="adg-filter">
           <label htmlFor="article-search">Find a topic</label>
@@ -52,7 +60,7 @@ export default function Blog() {
               setLimit(12);
             }}
           >
-            <option value="all">All topics</option><option value="faith">Faith & scripture</option>
+            <option value="all">All topics</option><option value="opinion">Opinion</option><option value="faith">Faith & scripture</option>
             {topics.map(item => (
               <option key={item.id} value={item.id}>
                 {item.name}
@@ -78,7 +86,7 @@ export default function Blog() {
               />
               <div>
                 <p className="adg-eyebrow">
-                  {topics.find(item => item.id === articleTopic(post.id))?.name || (articleTopic(post.id) === "faith" ? "Faith & scripture" : "Everyday life")}
+                  {post.category === "Opinion" ? "Opinion" : topics.find(item => item.id === articleTopic(post.id))?.name || (articleTopic(post.id) === "faith" ? "Faith & scripture" : "Everyday life")}
                 </p>
                 <h2>{post.title}</h2>
                 <p>{post.excerpt}</p>
