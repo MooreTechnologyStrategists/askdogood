@@ -1,3 +1,4 @@
+import { storyCoverPhotography } from "@/data/storyCoverPhotography";
 import { opinions } from "@/content/opinions";
 import { OpinionArticle } from "@/components/OpinionEdition";
 import LifeSticker from "@/components/LifeSticker";
@@ -78,6 +79,7 @@ function StandardBlogPost() {
 
   // Get post data (can be null/undefined)
   const post = getPostBySlug(slug);
+  const storyCover = storyCoverPhotography[slug];
 
   // Compute recommendations once
   const recommendedProductIds = useMemo(() => {
@@ -238,6 +240,7 @@ function StandardBlogPost() {
               </div>
             </div>
           </div>
+          <figure className="min-w-0">
           <img
             src={heroSrc}
             alt={articleImageAlt(slug)}
@@ -246,6 +249,15 @@ function StandardBlogPost() {
               if (event.currentTarget.getAttribute("src") !== BLOG_DEFAULT_HERO) event.currentTarget.src = BLOG_DEFAULT_HERO;
             }}
           />
+          {storyCover && (
+            <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
+              Photo: <a className="underline underline-offset-2" href={storyCover.source}>{storyCover.credit}</a>
+              {" · "}
+              <a className="underline underline-offset-2" href={storyCover.licenseUrl}>{storyCover.licenseLabel}</a>
+              {storyCover.cropNote && ` · ${storyCover.cropNote}`}
+            </figcaption>
+          )}
+          </figure>
         </div>
       </section>
 

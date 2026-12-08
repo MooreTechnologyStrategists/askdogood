@@ -1,3 +1,4 @@
+import { storyCoverPhotography } from "./storyCoverPhotography";
 import assignedImages from "./blogImageAssets.json";
 import { opinions } from "@/content/opinions";
 import { safeBlogPosts } from "@/content/blogData";
@@ -29,7 +30,7 @@ export function articleTopic(text: string) {
 // Explicit editorial choices take priority; archive photos remain on their actual stories.
 const photoRules: [RegExp, string, string][] = [
  [/^graves-and-thyroid-symptoms$/, "/assets/img/blog/assigned/the-thyroid-why-this-small-gland-is-such-a-big-deal.webp", "Editorial illustration about thyroid health"],
- [/from-kingston-courts-to-yonkers-dreams/, "/images/personal/professional/jamaica-youth-team.webp", "Youth basketball team from the AskDoGood archive"],
+ [/from-kingston-courts-to-yonkers-dreams/, "/images/personal/professional/jamaica-youth-team.webp", "Harbour View FC youth soccer players in blue and yellow outside their Yonkers hotel"],
  [/overcoming-fear-and-thriving-my-journey-to-paris/, "/images/personal/travel/rosee-speaking-paris-2023.webp", "RoSeé speaking in Paris in 2023"],
  [/^dmv-meal-prep-/, "/images/personal/food/muhammad-dishes-1.jpg", "A colorful prepared vegetable dish"],
  [/^healthy-date-ideas/, "/images/personal/food/night-umbrella.jpg", "An outdoor evening setting for conversation"],
@@ -50,6 +51,7 @@ const knownSlugs = new Set(safeBlogPosts.map(post => post.id));
 export function articleImage(slug: string) {
   const opinion = opinions.find(item => item.id === slug);
   if (opinion) return opinion.image;
+  if (storyCoverPhotography[slug]) return storyCoverPhotography[slug].image;
   const match = photoRules.find(([test]) => test.test(slug));
   return (
     match?.[1] || assets[aliases[slug] || slug] ||
@@ -59,6 +61,7 @@ export function articleImage(slug: string) {
 export function articleImageAlt(slug: string) {
   const opinion = opinions.find(item => item.id === slug);
   if (opinion) return opinion.alt;
+  if (storyCoverPhotography[slug]) return storyCoverPhotography[slug].alt;
   return (
     photoRules.find(([test]) => test.test(slug))?.[2] ||
     (assets[slug] ? `Editorial illustration: ${safeBlogPosts.find(post => post.id === slug)?.title || "AskDoGood reading room"}` : undefined) ||
