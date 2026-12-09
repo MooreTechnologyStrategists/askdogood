@@ -1527,7 +1527,7 @@
                 <div class="progress-track" aria-hidden="true">
                   <div id="ders-total-bar" class="progress-fill-sage" style="width: 0%;"></div>
                 </div>
-                <span class="field-helper" style="margin:0;">Small, steady choices across all five pillars stay available while you explore this page. They reset when you reload.</span>
+                <span class="field-helper" style="margin:0;">Small, steady choices across all five pillars. Today's checkmarks are saved on this browser when local storage is available and reset on a new day.</span>
               </div>
             </div>
 
@@ -2236,9 +2236,29 @@
       persistState();
     }
 
+    const dailyHabitKey = 'adg-freds-daily-v1';
+    function habitDate() {
+      const d = new Date();
+      return [d.getFullYear(), d.getMonth()+1, d.getDate()].join('-');
+    }
+    function restoreDailyHabits() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(dailyHabitKey) || 'null');
+        appState.dersChecked = {};
+        if (saved && saved.date === habitDate() && saved.checked) {
+          for (const key of Object.keys(saved.checked)) {
+            if (/^[FREDS]-[0-2]$/.test(key) && saved.checked[key] === true) appState.dersChecked[key] = true;
+          }
+        }
+      } catch (_) { /* Storage may be disabled. */ }
+    }
+    function saveDailyHabits() {
+      try { localStorage.setItem(dailyHabitKey, JSON.stringify({date:habitDate(), checked:appState.dersChecked})); } catch (_) {}
+    }
     function toggleDersHabit(letter, index) {
       const key = letter + `-` + index;
       appState.dersChecked[key] = !appState.dersChecked[key];
+      saveDailyHabits();
       renderDersDetail();
       updateDersCounts();
       persistState();
@@ -2662,6 +2682,7 @@
         }
       }
 
+      restoreDailyHabits();
       selectDersPillar(appState.selectedDers || `D`);
       updateDersCounts();
       syncSurveyControlsFromState();
