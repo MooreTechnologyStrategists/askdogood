@@ -10,7 +10,7 @@
     ".json": "application/json",
     ".js": "text/javascript",
     ".css": "text/css",
-    ".xml": "application/rss+xml"
+    ".xml": "application/xml"
   },
   "globalHeaders": {
     "cache-control": "public, max-age=0, must-revalidate",
