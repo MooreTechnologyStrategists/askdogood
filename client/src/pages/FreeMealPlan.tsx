@@ -77,7 +77,7 @@ export default function FreeMealPlan() {
                   }}
                 />
               </div>
-              <div className="absolute -top-4 -right-4 bg-green-400 text-green-900 px-4 py-2 rounded-full font-bold text-sm shadow-lg rotate-12">
+              <div className="absolute -top-4 right-1 bg-green-400 text-green-900 px-4 py-2 rounded-full font-bold text-sm shadow-lg rotate-12">
                 100% FREE
               </div>
             </div>

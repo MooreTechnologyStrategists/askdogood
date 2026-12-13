@@ -27,6 +27,8 @@ const GoogleAnalytics: React.FC<GoogleAnalyticsProps> = ({ measurementId }) => {
   };
 
   useEffect(() => {
+    Reflect.set(window, 'ga-disable-' + measurementId, !enabled);
+    if (!enabled) return;
     if (!measurementId || measurementId === 'G-XXXXXXXXXX') {
       console.warn('Google Analytics: No valid measurement ID provided');
       return;

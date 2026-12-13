@@ -16,7 +16,7 @@ export default function ThyroidMasteryCourse() {
       <section className="py-20 bg-gradient-to-br from-primary/10 via-secondary/10 to-background">
         <div className="container">
           <div className="max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               {/* Left: Image */}
               <div className="relative">
                 <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-primary/20">
@@ -30,7 +30,7 @@ export default function ThyroidMasteryCourse() {
                   />
                 </div>
                 {/* Badge */}
-                <div className="absolute -top-4 -right-4 bg-green-500 text-white px-6 py-3 rounded-full shadow-xl">
+                <div className="absolute -top-4 right-1 bg-green-500 text-white px-6 py-3 rounded-full shadow-xl">
                   <p className="text-sm font-bold">BESTSELLER</p>
                 </div>
               </div>
@@ -68,16 +68,14 @@ export default function ThyroidMasteryCourse() {
 
                 {/* Price & CTA */}
                 <div className="bg-white dark:bg-zinc-900 rounded-2xl p-6 shadow-lg border-2 border-primary/20 mb-6">
-                  <div className="flex items-baseline gap-3 mb-4">
+                  <div className="flex flex-wrap items-baseline gap-3 mb-4">
                     <span className="text-4xl font-bold">$97</span>
                     <span className="text-muted-foreground line-through">$197</span>
                     <Badge variant="secondary">50% OFF</Badge>
                   </div>
-                  <a href={gumroadLink} target="_blank" rel="noopener noreferrer">
-                    <Button size="lg" className="w-full gap-2 rounded-xl text-lg">
-                      Enroll Now - Start Learning Today
-                    </Button>
-                  </a>
+                  <Button asChild size="lg" className="w-full h-auto whitespace-normal text-center rounded-xl text-lg">
+                  <a href={gumroadLink} target="_blank" rel="noopener noreferrer">Enroll Now - Start Learning Today</a>
+                </Button>
                   <p className="text-xs text-center text-muted-foreground mt-3">
                     30-Day Money-Back Guarantee • Instant Access
                   </p>
@@ -255,15 +253,13 @@ export default function ThyroidMasteryCourse() {
               Join 1,500+ students who've transformed their health with this comprehensive course.
             </p>
             <div className="bg-white dark:bg-zinc-900 rounded-2xl p-8 text-foreground mb-6">
-              <div className="flex items-baseline justify-center gap-3 mb-6">
+              <div className="flex flex-wrap items-baseline justify-center gap-3 mb-6">
                 <span className="text-5xl font-bold">$97</span>
                 <span className="text-muted-foreground line-through text-2xl">$197</span>
               </div>
-              <a href={gumroadLink} target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="w-full gap-2 rounded-xl text-lg">
-                  Enroll Now - Get Instant Access
+              <Button asChild size="lg" className="w-full h-auto whitespace-normal text-center rounded-xl text-lg">
+                  <a href={gumroadLink} target="_blank" rel="noopener noreferrer">Enroll Now - Get Instant Access</a>
                 </Button>
-              </a>
               <p className="text-sm text-muted-foreground mt-4">
                 30-Day Money-Back Guarantee • Secure Payment via Gumroad
               </p>

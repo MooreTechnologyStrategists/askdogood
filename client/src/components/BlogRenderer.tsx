@@ -39,7 +39,14 @@ export function BlogRenderer({ post }: { post: StructuredPost }) {
                 <img
                   key={imageIndex}
                   src={img}
-                  alt="AskDoGood kitchen"
+                  loading="lazy"
+                  decoding="async"
+                  alt={({
+                    "rosee-home-meal.webp": "A home-cooked meal with vegetables",
+                    "garden-peppers.jpg": "Vegetables growing in the garden",
+                    "muhammad-dishes-3.jpg": "A tray of purple and green vegetables",
+                    "collards-in-small-raised-bed.jpg": "Collards in a raised garden bed",
+                  } as Record<string, string>)[img.split("/").pop() || ""] || "AskDoGood kitchen"}
                   className="rounded-xl w-full object-cover"
                 />
               ))}
