@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
 
 interface GoogleAnalyticsProps {
@@ -14,6 +14,17 @@ declare global {
 
 const GoogleAnalytics: React.FC<GoogleAnalyticsProps> = ({ measurementId }) => {
   const [location] = useLocation();
+  const [consent, setConsent] = useState(() => {
+    try { return localStorage.getItem('adg-analytics') === 'yes'; }
+    catch { return false; }
+  });
+  const enabled = consent && location !== '/my-toolkit';
+  const changeConsent = (allow: boolean) => {
+    try { localStorage.setItem('adg-analytics', allow ? 'yes' : 'no'); }
+    catch { /* Session-only choice when storage is blocked. */ }
+    setConsent(allow);
+    if (!allow) window.location.reload();
+  };
 
   useEffect(() => {
     if (!measurementId || measurementId === 'G-XXXXXXXXXX') {
@@ -36,25 +47,33 @@ const GoogleAnalytics: React.FC<GoogleAnalyticsProps> = ({ measurementId }) => {
     window.gtag('js', new Date());
     window.gtag('config', measurementId, {
       send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: window.location.origin + window.location.pathname,
     });
-  }, [measurementId]);
+  }, [measurementId, enabled]);
 
   // Track page views on route change
   useEffect(() => {
-    if (window.gtag && measurementId && measurementId !== 'G-XXXXXXXXXX') {
+    if (enabled && window.gtag && measurementId && measurementId !== 'G-XXXXXXXXXX') {
       window.gtag('event', 'page_view', {
         page_path: location,
-        page_location: window.location.href,
+        page_location: window.location.origin + window.location.pathname,
         page_title: document.title,
       });
     }
-  }, [location, measurementId]);
+  }, [location, measurementId, enabled]);
 
   if (!measurementId || measurementId === 'G-XXXXXXXXXX') {
     return null;
   }
 
-  return null;
+  return (
+    <label className="flex items-center justify-center gap-3 p-4 text-sm bg-white text-stone-800">
+      <input type="checkbox" checked={consent} onChange={e => changeConsent(e.target.checked)} />
+      Allow optional Google Analytics cookies to help improve AskDoGood
+    </label>
+  );
 };
 
 export default GoogleAnalytics;

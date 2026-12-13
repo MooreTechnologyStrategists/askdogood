@@ -2,14 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Practical wellness, nourishing food, stronger families and community connection in Prince George’s County and Washington, DC."><link rel="canonical" href="https://askdogood.com/">
   <meta name="design-style" content="terracotta">
   <title>AskDoGood (ADG) — Real Life. Real Wellness. Real Community.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AskDoGood | Real life. Real wellness. Real community.">
+  <meta property="og:description" content="Plan a week of dinners, prepare for a doctor visit and find community in Prince George’s County and DC.">
+  <meta property="og:url" content="https://askdogood.com/">
+  <meta property="og:image" content="https://askdogood.com/images/personal/rosee-on-the-deck.webp">
+  <meta property="og:image:alt" content="AskDoGood founder RoSeé Murphy on the deck">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/images/branding/askdogood-logo.png">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"AskDoGood","url":"https://askdogood.com/","logo":"https://askdogood.com/images/branding/askdogood-logo.png","founder":{"@type":"Person","name":"RoSeé Murphy"}}
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -1318,18 +1329,72 @@
     .foundation-tab .ders-big-letter { flex-shrink:0; }
     .foundation-caption { margin:var(--space-md) 0 0; }
     @media(max-width:620px){ .foundation-inner-grid .ders-letter-btn { min-width:0; padding:var(--space-md); } }
+    :root { --primary:#9b4027; --tertiary:#234e3b; --on-surface-variant:#554b43; }
+    .skip {position:absolute;left:1rem;top:-12rem;z-index:20;background:white;color:#214d3b;padding:1rem}
+    .skip:focus {top:1rem}
+    :focus-visible {outline:3px solid #133e31;outline-offset:3px;box-shadow:0 0 0 3px white}
+    main:focus {outline:none}
+    .site-header {padding-block:.5rem}
+    .brand-trigger .official-logo {width:120px;height:68px}
+    .brand-text-group {display:none}
+    .nav-btn,.survey-link {min-height:44px}
+    .hero-grid {grid-template-columns:1.22fr 1fr;gap:clamp(2rem,5vw,5rem)}
+    #view-home .hero-band {padding-block:clamp(2rem,5vw,4rem)}
+    #home-hero-title {font-size:clamp(2rem,min(9.8vw,5.1rem),4.65rem);text-wrap:balance;color:#214d3b}
+    @media(min-width:951px){#home-hero-title {font-size:min(5.1vw,4.3rem)}}
+    .portrait {margin:0;position:relative}
+    .portrait img {width:100%;height:auto;display:block;border-radius:48% 48% 1rem 1rem}
+    .portrait figcaption {position:absolute;bottom:1rem;left:1rem;background:#faf5eb;color:#214d3b;padding:.55rem 1rem;border-radius:.4rem;font:600 1.3rem var(--font-headline)}
+    .portrait span {display:block;font:500 .82rem var(--font-body)}
+    #what-youll-find {background:#fffaf4;padding-block:3rem}
+    .adg-four-pathways {gap:1rem}
+    .adg-four-pathways .track-card {padding:1.35rem;border-radius:1rem}
+    .path-actions .btn,.survey-link {width:100%;text-align:center}
+    .survey-link {background:none;border:0;color:#203f33;cursor:pointer;font-size:.88rem;text-decoration:underline;text-underline-offset:.25rem}
+    .feature {padding-block:3rem;background:#fffaf4}
+    .feature .container {display:grid;grid-template-columns:1fr 2fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+    .feature img {width:100%;aspect-ratio:1;object-fit:cover;border-radius:1rem}
+    .feature p a,.guide summary {color:#234e3b;font-weight:700}
+    .guide summary {padding-block:1rem;cursor:pointer}
+    .guide aside {border-radius:1rem}
+    .btn,.nav-btn {white-space:normal}
+    .hero-grid>*,.feature .container>*,.ders-layout>*,.btn-row>* {min-width:0}
+    @media(max-width:950px){
+      .header-inner,.site-nav {justify-content:center;gap:.25rem}
+      .site-nav {flex-wrap:wrap}
+      .nav-btn {padding:.5rem .65rem}
+      .hero-grid {grid-template-columns:1fr}
+      .portrait {width:min(100%,26rem);margin:auto}
+      .portrait img {aspect-ratio:1.32;object-fit:cover;object-position:50% 34%;border-radius:8rem 8rem 1rem 1rem}
+    }
+    @media(max-width:650px){
+      .feature .container {grid-template-columns:1fr}
+      .feature img {max-height:18rem;object-position:center 35%}
+      .brand-trigger .official-logo {height:55px;width:108px}
+      .site-nav .nav-btn[data-nav="home"] {display:none}
+      .site-nav {display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+      .site-nav .nav-btn {font-size:.83rem;padding:.35rem;line-height:1.3;text-align:center;display:grid;place-items:center}
+      .ribbon-note {display:none}
+      .foundation-frame {padding:.6rem}
+      .foundation-inner-grid {gap:.5rem}
+      .foundation-inner-grid .ders-letter-btn {padding:.55rem;overflow-wrap:anywhere}
+      .btn-row .btn {width:100%}
+      .container {overflow-wrap:anywhere}
+      .portrait figcaption {font-size:1rem;bottom:.6rem;left:.6rem}
+    }
   </style>
 </head>
 <body>
+  <a class="skip" href="#view-home" onclick="event.preventDefault();document.querySelector('main.is-active').focus()">Skip to content</a>
   <div class="site-shell">
     <!-- Regional orientation strip -->
     <div class="community-ribbon">
       <div class="container community-ribbon-inner">
         <span class="ribbon-location">
-          <i data-lucide="map-pin" aria-hidden="true" width="16" height="16"></i>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
           Prince George’s County &amp; Washington, DC
         </span>
-        <span class="ribbon-note">Warm Everyday Wellness &amp; Community Hub</span>
+        <span class="ribbon-note"><a href="#newsletter-heading" style="color:inherit">AskDoGood Weekly ↗</a></span>
       </div>
     </div>
 
@@ -1350,6 +1415,7 @@
           <button type="button" class="nav-btn" data-nav="mission" onclick="navigateTo('mission')">Mission &amp; Vision</button>
           <button type="button" class="nav-btn" data-nav="contact" onclick="navigateTo('contact')">Contact</button>
           <a class="nav-btn nav-cta" href="/shop">Shop</a>
+          <a class="nav-btn" href="/blog">Stories</a>
           <a class="nav-btn" href="/explore">Resources</a>
         </nav>
       </div>
@@ -1358,30 +1424,136 @@
     <!-- =====================================================================
          PAGE 1: REDESIGNED HOMEPAGE
          ===================================================================== -->
-    <main id="view-home" class="page-view is-active" aria-labelledby="home-hero-title">
-      <section aria-label="AskDoGood shop" style="background:#244b3a;color:#fff;padding:1.2rem 0"><div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem"><div><strong style="font-size:1.35rem">Good resources for real life.</strong><p style="margin:.3rem 0;color:#fff">Explore our wellness guides, cookbook and practical tools.</p></div><a href="/shop" style="display:inline-block;background:#fff;color:#244b3a;padding:.85rem 1.4rem;border-radius:.65rem;font-weight:700;text-decoration:none">Shop AskDoGood →</a></div></section>
-      <section id="memoir-launch" aria-labelledby="memoir-title" style="padding:2rem 0;background:#f5eee4"><div class="container"><p class="kicker">Author spotlight · Scheduled December 15, 2026</p><h2 id="memoir-title" class="section-title">Starting From Scratch in the Basement</h2><p class="prose-body">A memoir by RoSeé Murphy about loss, faith, rebuilding and finding purpose when life asks you to begin again. Amazon purchase details will be shared when confirmed.</p><div class="btn-row"><a class="btn btn-primary" href="https://rosees-newsletter-9d5fac.beehiiv.com/subscribe">Join the newsletter for launch updates</a><a class="btn btn-secondary" href="/contact?topic=Memoir%20interest">Ask about the book</a></div></div></section>
+    <main tabindex="-1" id="view-home" class="page-view is-active" aria-labelledby="home-hero-title">
       <section class="hero-band">
         <div class="container hero-grid">
           <div>
-            <p class="kicker">AskDoGood · Prince George’s County &amp; Washington, DC</p>
+            <p class="kicker">Welcome to AskDoGood</p>
             <h1 id="home-hero-title" class="display-title">
-              Real life. Real <em>wellness</em>. Real <em class="sage-italic">community</em>.
+              Real life.<br>Real <em>wellness</em>.<br>Real <em class="sage-italic">community</em>.
             </h1>
             <p class="prose-lead">
-              A warm, welcoming home for everyday health, nourishing food, stronger families and career growth—designed so you always know where to start and what your next gentle step can be.
+              Stretch your grocery budget, make time for yourself and find your people in Prince George’s County and DC.
             </p>
             <div class="btn-row">
-              <button type="button" class="btn btn-primary" onclick="navigateTo('next-step')">
-                <span>Find Your Next Step</span>
-                <i data-lucide="arrow-right" aria-hidden="true" width="18" height="18"></i>
-              </button>
-              <button type="button" class="btn btn-secondary" onclick="scrollToSection('ders-foundation')">
-                <span>Explore FREDS Foundation</span>
-              </button>
+              <a class="btn btn-primary" href="#what-youll-find">Start with a free resource ↓</a>
+              <button type="button" class="btn btn-secondary" onclick="navigateTo('next-step')">Take the short survey</button>
             </div>
           </div>
 
+          <figure class="portrait">
+            <img src="/images/personal/rosee-on-the-deck.webp" width="1100" height="1100" fetchpriority="high" alt="RoSeé Murphy smiling on the deck at dusk">
+            <figcaption>RoSeé Murphy <span>Founder, AskDoGood</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- What You'll Find Here -->
+      <section id="what-youll-find" class="section-band">
+        <div class="container">
+          <div style="max-width: 64ch; margin-bottom: var(--space-xl);">
+            <p class="kicker kicker-sage">Start here · Free resources</p>
+            <h2 class="section-title">What would help today?</h2>
+            <p class="prose-body">
+              Pick a free tool below. Want a little help choosing? Take the four-question survey.
+            </p>
+          </div>
+
+          <div class="card-grid-3 adg-four-pathways">
+            <article class="arch-card is-rose track-card">
+              <div>
+                <span class="badge-rose">Pillar 01</span>
+                <h3 class="subhead-title" style="margin-top: var(--space-md);">Care &amp; Wellness</h3>
+                <p class="prose-body">
+                  Practical guidance for energy, rest, stress recovery, and daily FREDS rhythm without guilt or perfectionism.
+                </p>
+                <ul class="track-card-meta">
+                  <li><span>•</span><span>Restorative pause &amp; sleep resets</span></li>
+                  <li><span>•</span><span>Gentle movement that fits real schedules</span></li>
+                  <li><span>•</span><span>Mindful spiritual &amp; emotional grounding</span></li>
+                </ul>
+              </div>
+              <div class="path-actions">
+                <a class="btn btn-sage" href="/doctor-checklist">Prep for a doctor visit</a>
+                <button type="button" class="survey-link" onclick="openTrackInNextStep('care')">Personalize my next step →</button>
+              </div>
+            </article>
+
+            <article class="arch-card is-sage track-card">
+              <div>
+                <span class="badge-sage">Pillar 02</span>
+                <h3 class="subhead-title" style="margin-top: var(--space-md);">Food &amp; Nutrition</h3>
+                <p class="prose-body">
+                  Flavorful, nourishing meals and everyday kitchen swaps celebrating culture, comfort, and steady energy.
+                </p>
+                <ul class="track-card-meta">
+                  <li><span>•</span><span>Weeknight-friendly whole-food recipes</span></li>
+                  <li><span>•</span><span>Smart pantry &amp; produce prep guides</span></li>
+                  <li><span>•</span><span>Hydration and balanced plate habits</span></li>
+                </ul>
+              </div>
+              <div class="path-actions">
+                <a class="btn btn-sage" href="/one-cart">Plan a week of dinners</a>
+                <button type="button" class="survey-link" onclick="openTrackInNextStep('food')">Personalize my next step →</button>
+              </div>
+            </article>
+
+            <article class="arch-card track-card">
+              <div>
+                <span class="badge-rose" style="background-color: var(--secondary-container); color: var(--secondary); border-color: var(--outline-variant);">Pillar 03</span>
+                <h3 class="subhead-title" style="margin-top: var(--space-md);">Family &amp; Community</h3>
+                <p class="prose-body">
+                  Heal, rebuild and strengthen safe family relationships and find warm neighborhood connection across Prince George’s County and Washington, DC.
+                </p>
+                <ul class="track-card-meta">
+                  <li><span>•</span><span>Local DMV gatherings &amp; seasonal circles</span></li>
+                  <li><span>•</span><span>Accountability with people who care</span></li>
+                  <li><span>•</span><span>Community partnerships &amp; outreach</span></li>
+                </ul>
+              </div>
+              <div class="path-actions">
+                <a class="btn btn-sage" href="/community">Find local resources</a>
+                <button type="button" class="survey-link" onclick="openTrackInNextStep('community')">Personalize my next step →</button>
+              </div>
+            </article>
+            <article class="arch-card is-sage track-card"><div><span class="badge-sage">Pillar 04</span><h3 class="subhead-title" style="margin-top:var(--space-md);">Career &amp; Development</h3><p class="prose-body">Build skills, find a new direction and strengthen the financial and practical foundation of your household.</p><ul class="track-card-meta"><li><span>•</span><span>Career readiness and transitions</span></li><li><span>•</span><span>Digital skills and lifelong learning</span></li><li><span>•</span><span>Family stability and generational opportunity</span></li></ul></div><div class="path-actions">
+                <a class="btn btn-sage" href="/support/career">Explore career tools</a>
+                <button type="button" class="survey-link" onclick="openTrackInNextStep('career')">Personalize my next step →</button>
+              </div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature" aria-labelledby="week-title">
+        <div class="container">
+          <img loading="lazy" src="/images/personal/food/rosee-home-meal.webp" alt="A home-cooked meal from RoSeé’s kitchen">
+          <div>
+            <p class="kicker">From RoSeé’s kitchen</p>
+            <h2 class="section-title" id="week-title">One grocery cart. A week of dinners.</h2>
+            <p>Start with the free dinner plan. For a little more structure, the 7-Day Reset adds daily prompts for meals, movement and rest.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/one-cart">Try One Cart free</a>
+              <a class="btn btn-secondary" href="/product/7-day-reset">Preview the Reset · $17 once</a>
+            </div>
+            <p><a href="/downloads/Beats-Plants-and-Plates-Preview.pdf">Free cookbook sample (PDF)</a> · <a href="/cookbook">Explore the cookbook</a> · <a href="/shop">Shop all guides</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature" aria-labelledby="neighbors">
+        <div class="container">
+          <img loading="lazy" src="/images/community/ypd-rosee.webp" alt="RoSeé at the YPD Take Over event">
+          <div>
+            <p class="kicker">Around the DMV</p>
+            <h2 class="section-title" id="neighbors">Bring AskDoGood to your community.</h2>
+            <p>Planning a gathering for a school, church or neighborhood group? Let’s talk about food, family routines and practical skills your group can use.</p>
+            <div class="btn-row"><a class="btn btn-sage" href="/work-with-askdogood">Explore workshops</a><a class="btn btn-secondary" href="/blog">Read the latest stories</a></div>
+          </div>
+        </div>
+      </section>
+      <section id="memoir-launch" aria-labelledby="memoir-title" style="padding:2rem 0;background:#f5eee4"><div class="container"><p class="kicker">Author spotlight · Scheduled December 15, 2026</p><h2 id="memoir-title" class="section-title">Starting From Scratch in the Basement</h2><p class="prose-body">A memoir by RoSeé Murphy about loss, faith, rebuilding and finding purpose when life asks you to begin again. Amazon purchase details will be shared when confirmed.</p><div class="btn-row"><a class="btn btn-primary" href="https://rosees-newsletter-9d5fac.beehiiv.com/subscribe">Join the newsletter for launch updates</a><a class="btn btn-secondary" href="/contact?topic=Memoir%20interest">Ask about the book</a></div></div></section>
+
+      <details class="container guide"><summary>How the four paths work</summary>
           <aside class="arch-card is-rose" aria-label="AskDoGood quick orientation">
             <span class="badge-sage">4 Clear Pathways</span>
             <h2 class="subhead-title" style="margin-top: var(--space-md);">Where would you like to begin today?</h2>
@@ -1413,9 +1585,7 @@
               Take the 4-Question Next-Step Survey
             </button>
           </aside>
-        </div>
-      </section>
-
+      </details>
       <!-- About AskDoGood -->
       <section id="about-adg" class="section-band">
         <div class="container">
@@ -1437,7 +1607,7 @@
             <div class="pillar-summary-list">
               <div class="pillar-summary-item">
                 <span class="icon-badge icon-badge-rose" aria-hidden="true">
-                  <i data-lucide="heart-handshake" width="20" height="20"></i>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-handshake" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"></path><path d="m18 15-2-2"></path><path d="m15 18-2-2"></path></svg>
                 </span>
                 <div>
                   <h3 class="subhead-title" style="margin-bottom: var(--space-xs);">Clarity Over Overwhelm</h3>
@@ -1446,7 +1616,7 @@
               </div>
               <div class="pillar-summary-item">
                 <span class="icon-badge icon-badge-sage" aria-hidden="true">
-                  <i data-lucide="sprout" width="20" height="20"></i>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true"><path d="M7 20h10"></path><path d="M10 20c5.5-2.5.8-6.4 3-10"></path><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path></svg>
                 </span>
                 <div>
                   <h3 class="subhead-title" style="margin-bottom: var(--space-xs);">Grounded in Everyday Stewardship</h3>
@@ -1455,7 +1625,7 @@
               </div>
               <div class="pillar-summary-item">
                 <span class="icon-badge icon-badge-brass" aria-hidden="true">
-                  <i data-lucide="users" width="20" height="20"></i>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                 </span>
                 <div>
                   <h3 class="subhead-title" style="margin-bottom: var(--space-xs);">Rooted in PG County &amp; DC</h3>
@@ -1539,86 +1709,18 @@
         </div>
       </section>
 
-      <!-- What You'll Find Here -->
-      <section id="what-youll-find" class="section-band">
-        <div class="container">
-          <div style="max-width: 64ch; margin-bottom: var(--space-xl);">
-            <p class="kicker kicker-sage">What You’ll Find Here</p>
-            <h2 class="section-title">Four welcoming doors into AskDoGood.</h2>
-            <p class="prose-body">
-              Rather than hunting through cluttered menus, choose the door that matches what you need most today—or let our short questionnaire guide you.
-            </p>
-          </div>
-
-          <div class="card-grid-3 adg-four-pathways">
-            <article class="arch-card is-rose track-card">
-              <div>
-                <span class="badge-rose">Pillar 01</span>
-                <h3 class="subhead-title" style="margin-top: var(--space-md);">Care &amp; Wellness</h3>
-                <p class="prose-body">
-                  Practical guidance for energy, rest, stress recovery, and daily FREDS rhythm without guilt or perfectionism.
-                </p>
-                <ul class="track-card-meta">
-                  <li><span>•</span><span>Restorative pause &amp; sleep resets</span></li>
-                  <li><span>•</span><span>Gentle movement that fits real schedules</span></li>
-                  <li><span>•</span><span>Mindful spiritual &amp; emotional grounding</span></li>
-                </ul>
-              </div>
-              <button type="button" class="btn btn-primary" onclick="openTrackInNextStep('care')">
-                Explore Care &amp; Wellness
-              </button>
-            </article>
-
-            <article class="arch-card is-sage track-card">
-              <div>
-                <span class="badge-sage">Pillar 02</span>
-                <h3 class="subhead-title" style="margin-top: var(--space-md);">Food &amp; Nutrition</h3>
-                <p class="prose-body">
-                  Flavorful, nourishing meals and everyday kitchen swaps celebrating culture, comfort, and steady energy.
-                </p>
-                <ul class="track-card-meta">
-                  <li><span>•</span><span>Weeknight-friendly whole-food recipes</span></li>
-                  <li><span>•</span><span>Smart pantry &amp; produce prep guides</span></li>
-                  <li><span>•</span><span>Hydration and balanced plate habits</span></li>
-                </ul>
-              </div>
-              <button type="button" class="btn btn-sage" onclick="openTrackInNextStep('food')">
-                Explore Food &amp; Nutrition
-              </button>
-            </article>
-
-            <article class="arch-card track-card">
-              <div>
-                <span class="badge-rose" style="background-color: var(--secondary-container); color: var(--secondary); border-color: var(--outline-variant);">Pillar 03</span>
-                <h3 class="subhead-title" style="margin-top: var(--space-md);">Family &amp; Community</h3>
-                <p class="prose-body">
-                  Heal, rebuild and strengthen safe family relationships and find warm neighborhood connection across Prince George’s County and Washington, DC.
-                </p>
-                <ul class="track-card-meta">
-                  <li><span>•</span><span>Local DMV gatherings &amp; seasonal circles</span></li>
-                  <li><span>•</span><span>Accountability with people who care</span></li>
-                  <li><span>•</span><span>Community partnerships &amp; outreach</span></li>
-                </ul>
-              </div>
-              <button type="button" class="btn btn-secondary" onclick="openTrackInNextStep('community')">
-                Explore Family &amp; Community
-              </button>
-            </article>
-            <article class="arch-card is-sage track-card"><div><span class="badge-sage">Pillar 04</span><h3 class="subhead-title" style="margin-top:var(--space-md);">Career &amp; Development</h3><p class="prose-body">Build skills, find a new direction and strengthen the financial and practical foundation of your household.</p><ul class="track-card-meta"><li><span>•</span><span>Career readiness and transitions</span></li><li><span>•</span><span>Digital skills and lifelong learning</span></li><li><span>•</span><span>Family stability and generational opportunity</span></li></ul></div><button type="button" class="btn btn-sage" onclick="openTrackInNextStep('career')">Explore Career &amp; Development</button></article>
-          </div>
-        </div>
-      </section>
 <section id="family-foundation" class="section-band"><div class="container"><p class="kicker">F is for Foundation</p><h2 class="section-title">Heal. <em>Restructure.</em> Rebuild.</h2><p class="prose-lead">Strong families build strong generations. We support healing and the rebuilding of healthy, safe two-parent households where possible, while welcoming single parents, co-parents, caregivers and families of every structure.</p><div class="card-grid-3"><article class="arch-card is-rose"><h3 class="subhead-title">Heal</h3><p class="prose-body">Recognize patterns you do not want to pass down; seek support and make space for honest, safe conversations.</p></article><article class="arch-card is-sage"><h3 class="subhead-title">Restructure</h3><p class="prose-body">Create reliable routines, shared responsibilities and safe, respectful relationships centered on children’s wellbeing.</p></article><article class="arch-card"><h3 class="subhead-title">Rebuild</h3><p class="prose-body">Show up consistently, strengthen trust and support education, career growth and generational opportunity.</p></article></div><p class="field-helper" style="margin-top:var(--space-lg)">Safety comes first. Rebuilding never requires returning to an unsafe relationship. This is practical education, not therapy or medical advice.</p><div class="btn-row"><a class="btn btn-primary" href="/community">Find family &amp; community resources</a><a class="btn btn-secondary" href="/support/career">Build your career foundation</a></div></div></section><section id="discover" class="section-band-tinted"><div class="container"><p class="kicker kicker-sage">Live better. Grow together.</p><h2 class="section-title">Find something <em>good</em> today.</h2><div class="card-grid-3"><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/personal/rosee-with-mc-lyte.jpg" alt=""><h3 class="subhead-title">Culture Corner</h3><p class="prose-body">Music, memories and a little friendly trivia.</p><a class="btn btn-secondary" href="/play-grow?track=music">Explore</a></article><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/personal/food/rosee-home-meal.webp" alt=""><h3 class="subhead-title">The DoGood Kitchen</h3><p class="prose-body">Affordable recipes and pantry planning.</p><a class="btn btn-secondary" href="/recipes/planner">Explore</a></article><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/personal/rosee-garden-2026.webp" alt=""><h3 class="subhead-title">Outside with DoGood</h3><p class="prose-body">Movement, fresh air and gardening.</p><a class="btn btn-secondary" href="/keep-moving">Explore</a></article><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/personal/a-moment-with-dogood.webp" alt=""><h3 class="subhead-title">Seasons of Growth</h3><p class="prose-body">Reflection, encouragement and peace.</p><a class="btn btn-secondary" href="/pockets-of-peace">Explore</a></article><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/community/st-luke-connections.webp" alt=""><h3 class="subhead-title">Neighborhood Exchange</h3><p class="prose-body">Local resources and community connection.</p><a class="btn btn-secondary" href="/community">Explore</a></article><article class="arch-card resource-card"><img loading="lazy" decoding="async" src="/images/community/family-together.webp" alt=""><h3 class="subhead-title">Daily Play & Grow</h3><p class="prose-body">Quizzes, puzzles and family-friendly activities.</p><a class="btn btn-secondary" href="/play-grow">Explore</a></article></div><div class="btn-row" style="margin-top:var(--space-lg)"><a class="btn btn-primary" href="/explore">Explore all AskDoGood resources</a><a class="btn btn-secondary" href="/shop">Guides, cookbook &amp; shop</a><a class="btn btn-secondary" href="/services#wellness-planner">Free weekly plan</a><a class="btn btn-secondary" href="/my-toolkit">My toolkit</a></div></div></section>
+      <section aria-label="AskDoGood shop" style="background:#244b3a;color:#fff;padding:1.2rem 0"><div class="container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem"><div><strong style="font-size:1.35rem">Good resources for real life.</strong><p style="margin:.3rem 0;color:#fff">Explore our wellness guides, cookbook and practical tools.</p></div><a href="/shop" style="display:inline-block;background:#fff;color:#244b3a;padding:.85rem 1.4rem;border-radius:.65rem;font-weight:700;text-decoration:none">Shop AskDoGood →</a></div></section>
     </main>
 
     <!-- =====================================================================
          PAGE 2: DEDICATED 'FIND YOUR NEXT STEP' PAGE
          ===================================================================== -->
-    <main id="view-next-step" class="page-view" aria-labelledby="nextstep-title">
+    <main tabindex="-1" id="view-next-step" class="page-view" aria-labelledby="nextstep-title">
       <section class="nextstep-banner">
         <div class="container">
           <div class="nextstep-header-line">
-            AskDoGood · Prince George’s County &amp; Washington, DC... Real life. Real wellness. Real community.
+            Welcome to AskDoGood... Real life. Real wellness. Real community.
           </div>
           <h1 id="nextstep-title" class="display-title">Find Your <em>Next Step</em></h1>
           <p class="prose-lead" style="margin-bottom: 0;">
@@ -1634,7 +1736,7 @@
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-lg);">
               <div>
                 <p class="kicker" style="margin-bottom:var(--space-xs);">Interactive Guided Survey</p>
-                <h2 class="subhead-title" style="margin:0;">Tell us a little about where you’re starting</h2>
+                <h2 class="subhead-title" style="margin:0;">Choose your starting point</h2>
               </div>
               <span id="survey-progress-badge" class="badge-sage">0 of 4 answered</span>
             </div>
@@ -1643,7 +1745,7 @@
             <div class="survey-step-block">
               <div class="field-group">
                 <label for="survey-referral" class="field-label">1. Where did you find out about us?</label>
-                <p class="field-helper">This helps us understand which local and online spaces are reaching neighbors best.</p>
+                <p class="field-helper">Your answers stay on this page and are cleared when you reload.</p>
                 <select id="survey-referral" class="select-control" onchange="updateSurveyField('referral', this.value)">
                   <option value="">Select how you heard about AskDoGood…</option>
                   <option value="Word of mouth / friend or family">Word of mouth / friend or family</option>
@@ -1765,7 +1867,7 @@
               </p>
             </div>
             <button type="button" id="toggle-checklist-btn" class="btn btn-primary" aria-expanded="false" aria-controls="next-step-checklist-drawer" onclick="toggleChecklistDrawer()">
-              <i data-lucide="check-square" aria-hidden="true" width="18" height="18"></i>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-check-big" aria-hidden="true"><path d="M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5"></path><path d="m9 11 3 3L22 4"></path></svg>
               <span>Open the free next-step checklist</span>
             </button>
           </div>
@@ -1780,7 +1882,7 @@
               </div>
               <div class="btn-row">
                 <button type="button" class="btn btn-sage" onclick="downloadChecklist()">
-                  <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
                   <span>Download Checklist (.txt)</span>
                 </button>
                 <button type="button" class="btn btn-secondary" onclick="toggleChecklistDrawer(false)">Close</button>
@@ -1804,7 +1906,7 @@
     <!-- =====================================================================
          PAGE 3: SEPARATE 'MISSION & VISION' PAGE
          ===================================================================== -->
-    <main id="view-mission" class="page-view" aria-labelledby="mission-title">
+    <main tabindex="-1" id="view-mission" class="page-view" aria-labelledby="mission-title">
       <section class="hero-band">
         <div class="container" style="max-width: 78ch;">
           <p class="kicker kicker-sage">AskDoGood Identity &amp; Purpose</p>
@@ -1848,7 +1950,7 @@
           <div class="card-grid-3">
             <div class="panel-card">
               <span class="icon-badge icon-badge-rose" aria-hidden="true">
-                <i data-lucide="compass" width="20" height="20"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path><circle cx="12" cy="12" r="10"></circle></svg>
               </span>
               <h3 class="subhead-title" style="margin-top: var(--space-md);">No-Jargon Guidance</h3>
               <p class="prose-body" style="margin-bottom:0;">
@@ -1857,7 +1959,7 @@
             </div>
             <div class="panel-card">
               <span class="icon-badge icon-badge-sage" aria-hidden="true">
-                <i data-lucide="leaf" width="20" height="20"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
               </span>
               <h3 class="subhead-title" style="margin-top: var(--space-md);">Whole-Person FREDS Balance</h3>
               <p class="prose-body" style="margin-bottom:0;">
@@ -1866,7 +1968,7 @@
             </div>
             <div class="panel-card">
               <span class="icon-badge icon-badge-brass" aria-hidden="true">
-                <i data-lucide="sparkles" width="20" height="20"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
               </span>
               <h3 class="subhead-title" style="margin-top: var(--space-md);">Stewardship &amp; Accountability</h3>
               <p class="prose-body" style="margin-bottom:0;">
@@ -1886,10 +1988,10 @@
     <!-- =====================================================================
          PAGE 4: CONTACT PAGE ("Let's get you connected")
          ===================================================================== -->
-    <main id="view-contact" class="page-view" aria-labelledby="contact-title">
+    <main tabindex="-1" id="view-contact" class="page-view" aria-labelledby="contact-title">
       <section class="hero-band">
         <div class="container" style="max-width: 76ch;">
-          <p class="kicker">AskDoGood · Prince George’s County &amp; Washington, DC</p>
+          <p class="kicker">Welcome to AskDoGood</p>
           <h1 id="contact-title" class="display-title">Let’s get you <em>connected</em></h1>
           <p class="prose-lead" style="margin-bottom: 0;">
             Have a question about Care &amp; Wellness, Food &amp; Nutrition, or partnering in Prince George’s County and Washington, DC? Send a note below and we’ll point you in the right direction.
@@ -1934,7 +2036,8 @@
 
             <div class="field-group">
               <label for="contact-message" class="field-label">How can we support or connect you?</label>
-              <textarea id="contact-message" class="textarea-control" placeholder="Share a bit about what you’re looking for…" required></textarea>
+              <p class="field-helper">Please leave out medical details, passwords and payment information.</p>
+              <textarea maxlength="1200" id="contact-message" class="textarea-control" placeholder="Share a bit about what you’re looking for…" required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary">Open Email Draft</button>
@@ -2006,7 +2109,7 @@
     </footer>
   </div>
 
-  <api-shim></api-shim>
+
   <script>
     const DERS_DATA = {
       F: {letter:'F',title:'Foundation',tone:'sage',badge:'Healing & Generational Growth',headline:'Build what you want to pass down.',description:'Rest, exercise, diet and spirituality strengthen our foundation. Heal, restructure and rebuild safe, healthy relationships and family routines. Healthy two-parent homes are supported wherever possible; every family is welcome.',whyItMatters:'Children benefit from safe, stable, supportive relationships and dependable routines. Small consistent steps can strengthen generations.',habits:['Name one pattern you want to change and one trusted person you can ask for support','Choose one safe, reliable household routine to share or practice this week','Keep one promise and check in about how it went'],recommendedTrack:'community'},
@@ -2161,20 +2264,14 @@
       lastContactSent: null
     };
 
-    async function persistState() { return; /* Prototype persistence disabled on public website. */
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        try {
-          await window.notebookAppApi.setAppState(appState);
-        } catch (err) {
-          // Graceful fallback if host rejects or is unavailable
-        }
-      }
-    }
-
-    function navigateTo(pageId) {
+    function navigateTo(pageId, record = true) {
       const validPages = [`home`, `next-step`, `mission`, `contact`];
       if (!validPages.includes(pageId)) return;
 
+      if (record) {
+        const hash = pageId === 'home' ? '' : '#' + pageId;
+        if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
+      }
       appState.activePage = pageId;
 
       validPages.forEach(function(id) {
@@ -2199,14 +2296,16 @@
         }
       });
 
-      window.scrollTo({ top: 0, behavior: `smooth` });
-      persistState();
+      const main = document.querySelector('main.is-active');
+      main.focus({preventScroll:true});
+      window.scrollTo(0, 0);
+
     }
 
     function scrollToSection(sectionId) {
       const target = document.getElementById(sectionId);
       if (target) {
-        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+        target.scrollIntoView({ behavior: `auto`, block: `start` });
       }
     }
 
@@ -2219,7 +2318,7 @@
       syncSurveyControlsFromState();
       renderDiagnosticResult();
       renderChecklistDrawer();
-      persistState();
+
     }
 
     function selectDersPillar(letter) {
@@ -2229,12 +2328,13 @@
       const tabs = document.querySelectorAll(`.ders-letter-btn`);
       tabs.forEach(function(tab) {
         const isCurrent = tab.dataset.pillar === letter;
+        tab.tabIndex = isCurrent ? 0 : -1;
         tab.classList.toggle(`is-selected`, isCurrent);
         tab.setAttribute(`aria-selected`, isCurrent ? `true` : `false`);
       });
 
       renderDersDetail();
-      persistState();
+
     }
 
     const dailyHabitKey = 'adg-freds-daily-v1';
@@ -2262,7 +2362,7 @@
       saveDailyHabits();
       renderDersDetail();
       updateDersCounts();
-      persistState();
+
     }
 
     function updateDersCounts() {
@@ -2362,7 +2462,7 @@
       syncSurveyControlsFromState();
       renderDiagnosticResult();
       renderChecklistDrawer();
-      persistState();
+
     }
 
     function syncSurveyControlsFromState() {
@@ -2415,12 +2515,12 @@
       appState.previewTrack = computeRoutedTrack();
       renderDiagnosticResult();
       renderChecklistDrawer();
-      persistState();
+
 
       if (feedback) {
         feedback.hidden = false;
         feedback.className = `status-banner status-success`;
-        feedback.textContent = `Your diagnostic track is updated to ` + TRACK_DATA[appState.previewTrack].name + `. Scroll or open the free next-step checklist below to start.`;
+        feedback.textContent = `Your suggested path is ` + TRACK_DATA[appState.previewTrack].name + `. Scroll or open the free next-step checklist below to start.`;
       }
     }
 
@@ -2441,7 +2541,7 @@
       syncSurveyControlsFromState();
       renderDiagnosticResult();
       renderChecklistDrawer();
-      persistState();
+
     }
 
     function previewDiagnosticTrack(trackId) {
@@ -2449,7 +2549,7 @@
       appState.previewTrack = trackId;
       renderDiagnosticResult();
       renderChecklistDrawer();
-      persistState();
+
     }
 
     function renderDiagnosticResult() {
@@ -2512,7 +2612,7 @@
       toggleChecklistDrawer(true);
       const drawer = document.getElementById(`next-step-checklist-drawer`);
       if (drawer) {
-        drawer.scrollIntoView({ behavior: `smooth`, block: `center` });
+        drawer.scrollIntoView({ behavior: `auto`, block: `center` });
       }
     }
 
@@ -2534,13 +2634,13 @@
       if (nextState) {
         renderChecklistDrawer();
       }
-      persistState();
+
     }
 
     function toggleChecklistItem(itemId) {
       appState.checklistDone[itemId] = !appState.checklistDone[itemId];
       renderChecklistDrawer();
-      persistState();
+
     }
 
     function renderChecklistDrawer() {
@@ -2622,7 +2722,7 @@
       const email = emailEl.value.trim();
       const region = regionEl ? regionEl.value : `Prince George’s County`;
 
-      if (!email || email.indexOf(`@`) === -1 || email.indexOf(`.`) === -1) {
+      if (!email || !emailEl.validity.valid || email.indexOf(`.`) === -1) {
         statusEl.hidden = false;
         statusEl.className = `status-banner status-error`;
         statusEl.textContent = `Please enter a valid email address (for example, name@example.com) so we can send your weekly notes.`;
@@ -2634,7 +2734,7 @@
       statusEl.hidden = false;
       statusEl.className = `status-banner status-success`;
       statusEl.textContent = `Welcome to AskDoGood! We’ve recorded ` + email + ` (` + region + `) for gentle weekly wellness & community notes.`;
-      persistState();
+
     }
 
     function handleContactSubmit(event) {
@@ -2654,7 +2754,7 @@
       const topic = topicEl ? topicEl.value : `Care & Wellness question`;
       const msg = msgEl.value.trim();
 
-      if (!name || !email || email.indexOf(`@`) === -1 || msg.length < 8) {
+      if (!name || !email || !emailEl.validity.valid || msg.length < 8) {
         statusEl.hidden = false;
         statusEl.className = `status-banner status-error`;
         statusEl.textContent = `Please share your name, a valid email address, and a brief note (at least 8 characters) so we know how to connect you.`;
@@ -2664,25 +2764,11 @@
       window.location.href='mailto:askdogood@gmail.com?subject='+encodeURIComponent('AskDoGood: '+topic)+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nArea: '+area+'\n\n'+msg);
       statusEl.hidden = false;
       statusEl.className = `status-banner status-success`;
-      statusEl.textContent = `Your email draft is ready. Review and send it in your email app.`;
+      statusEl.textContent = `Review and send in your email app. If it did not open, email askdogood@gmail.com directly.`;
       // Do not clear the visitor’s message or claim it was delivered.
     }
 
     async function initApp() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        try {
-          const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            appState = Object.assign({}, appState, saved);
-            if (saved.survey) {
-              appState.survey = Object.assign({}, appState.survey, saved.survey);
-            }
-          }
-        } catch (err) {
-          // Ignore state restore error
-        }
-      }
-
       restoreDailyHabits();
       selectDersPillar(appState.selectedDers || `D`);
       updateDersCounts();
@@ -2709,16 +2795,34 @@
         navigateTo(appState.activePage);
       }
 
-      if (window.lucide && typeof window.lucide.createIcons === `function`) {
-        window.lucide.createIcons();
-      }
-
-      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-        window.notebookAppApi.notifyAppReady();
-      }
     }
 
-    document.addEventListener('DOMContentLoaded',async()=>{await initApp(); const reveal=()=>{const hash=location.hash.slice(1); if(hash==='find-your-next-step'||hash==='next-step')navigateTo('next-step');else if(hash==='mission')navigateTo('mission');else if(hash==='contact')navigateTo('contact');else if(hash){navigateTo('home');const aliases={ders:'ders-foundation',pathways:'what-youll-find','welcome-pathways':'what-youll-find','stay-connected':'newsletter-heading'};const el=document.getElementById(aliases[hash]||hash);if(el)el.scrollIntoView();else if(['food-help','featured-experiences','meet-dogood','community-highlights','survivor-day'].includes(hash))location.replace('/explore#'+hash);}};reveal();window.addEventListener('hashchange',reveal);});
+    const tabs = [...document.querySelectorAll('.ders-letter-btn')];
+    tabs.forEach((tab, i) => tab.addEventListener('keydown', event => {
+      const next = {ArrowLeft:i-1, ArrowRight:i+1, ArrowUp:i-1, ArrowDown:i+1, Home:0, End:tabs.length-1}[event.key];
+      if (typeof next !== 'number') return;
+      event.preventDefault();
+      const target = tabs[(next + tabs.length) % tabs.length];
+      target.click();
+      target.focus();
+    }));
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await initApp();
+      function reveal() {
+        const hash = location.hash.slice(1);
+        const page = hash === 'find-your-next-step' ? 'next-step' : hash;
+        if (['next-step', 'mission', 'contact'].includes(page)) return navigateTo(page, false);
+        if (appState.activePage !== 'home') navigateTo('home', false);
+        if (!hash) return;
+        const aliases = {ders:'ders-foundation', pathways:'what-youll-find', 'welcome-pathways':'what-youll-find', 'stay-connected':'newsletter-heading'};
+        const el = document.getElementById(aliases[hash] || hash);
+        if (el) el.scrollIntoView();
+        else if (['food-help','featured-experiences','meet-dogood','community-highlights','survivor-day'].includes(hash)) location.replace('/explore#' + hash);
+      }
+      reveal();
+      window.addEventListener('hashchange', reveal);
+    });
   </script>
 </body>
 </html>

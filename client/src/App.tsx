@@ -1,73 +1,17 @@
-import WellnessServices from "@/pages/WellnessServices";
-import MyToolkit from "@/pages/MyToolkit";
-import PlayGrow from "@/pages/PlayGrow";
 import HealthStories, { HealthCategory } from "@/pages/HealthStories";
-import HealthStory from "@/pages/HealthStory";
-import Community from "@/pages/Community";
-import PantryKitchen from "@/pages/PantryKitchen";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
 import { Route, Switch, useLocation } from "wouter";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import BookTeaser from "./components/BookTeaser";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import SupportTopic from "./pages/SupportTopic";
-import Home from "./pages/Home";
-import Dashboard from "./pages/Dashboard";
-import RelationshipKeeper from "./pages/RelationshipKeeper";
-import Rewards from "./pages/Rewards";
-import Challenges from "./pages/Challenges";
-import MealPrep from "./pages/MealPrep";
-import Profile from "./pages/Profile";
-import About from "./pages/About";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import BlogRSS from "./pages/BlogRSS";
-import Journey from "./pages/Journey";
-import Contact from "./pages/Contact";
 import ClinicalRecipesApp from "./components/ClinicalRecipesApp";
-import ClinicalRecipesPageComponent from "./pages/ClinicalRecipesPage";
-import LabelScanner from "./pages/LabelScanner";
-import Shop from "./pages/Shop";
-import OneCart from "./pages/OneCart";
-import InTheWorks from "./pages/InTheWorks";
-import Cookbook from "./pages/Cookbook";
-import Interests from "./pages/Interests";
-import ThyroidCourse from "./pages/ThyroidCourse";
-import ThyroidMasteryCourse from "./pages/products/ThyroidMasteryCourse";
-import NoFluff from "./pages/NoFluff";
-import Resources from "./pages/Resources";
-import ResourcesStart from "./pages/ResourcesStart";
-import ResourcesLibrary from "./pages/ResourcesLibrary";
 import DashboardLayout from "@/components/DashboardLayout";
-import Garden from "@/pages/Garden";
-import PocketsOfPeace from "@/pages/PocketsOfPeace";
-import GardenSeasonPost from "@/pages/GardenSeasonPost";
-import KeepMoving from "@/pages/KeepMoving";
-import RoastedVegetablesTrio from "@/pages/recipes/RoastedVegetablesTrio";
-import QuinoaRiceMedley from "@/pages/recipes/QuinoaRiceMedley";
-import PurpleCabbageBroccoliSlaw from "@/pages/recipes/PurpleCabbageBroccoliSlaw";
-import DoGoodLentilBurgers from "@/pages/recipes/DoGoodLentilBurgers";
-import ChickpeaBurgers from "@/pages/recipes/ChickpeaBurgers";
-import GreenSmoothieBowl from "@/pages/recipes/GreenSmoothieBowl";
-import GrowingFreshMint from "@/pages/recipes/GrowingFreshMint";
-import HomemadePizza from "@/pages/recipes/HomemadePizza";
-import KitchenRecipe from "@/pages/recipes/KitchenRecipe";
-import MasonJarSalad from "@/pages/recipes/MasonJarSalad";
 
 // Lead Magnet Pages
-import FreeThyroidLabGuide from "./pages/FreethyroidLabGuide";
-import FreeMealPlan from "./pages/FreeMealPlan";
-import SymptomTracker from "./pages/SymptomTracker";
-import SupplementGuide from "./pages/SupplementGuide";
-import DoctorChecklist from "./pages/DoctorChecklist";
-import Coaching from "./pages/Coaching";
-import BehindTheScenes from "./pages/BehindTheScenes";
-import InMyKitchen from "./pages/InMyKitchen";
 
 import {
   Card,
@@ -77,22 +21,77 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Signup from "./pages/Signup";
-import Login from "./pages/Login";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import RouteSeo from "./components/RouteSeo";
 import Chatbot from "./components/Chatbot";
 import { opinions } from "@/content/opinions";
 import { GA_MEASUREMENT_ID } from "./config/analytics";
 import { CLINICAL_RECIPE_APP_URL } from "./config/clinicalRecipes";
-import ShopRedirect from "./pages/ShopRedirect";
-import HerbDictionary from "./pages/HerbDictionary";
-import GuestContributors from "./pages/GuestContributors";
-import WorkWithAskDoGood from "./pages/WorkWithAskDoGood";
-import ProductDetail from "./pages/ProductDetail";
-import ImageStudio from "./pages/ImageStudio";
 
-// Clinical Recipe System page - using standalone component from pages folder
+const WellnessServices = lazy(() => import("@/pages/WellnessServices"));
+const MyToolkit = lazy(() => import("@/pages/MyToolkit"));
+const PlayGrow = lazy(() => import("@/pages/PlayGrow"));
+const HealthStory = lazy(() => import("@/pages/HealthStory"));
+const Community = lazy(() => import("@/pages/Community"));
+const PantryKitchen = lazy(() => import("@/pages/PantryKitchen"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
+const SupportTopic = lazy(() => import("./pages/SupportTopic"));
+const Home = lazy(() => import("./pages/Home"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const RelationshipKeeper = lazy(() => import("./pages/RelationshipKeeper"));
+const Rewards = lazy(() => import("./pages/Rewards"));
+const Challenges = lazy(() => import("./pages/Challenges"));
+const MealPrep = lazy(() => import("./pages/MealPrep"));
+const Profile = lazy(() => import("./pages/Profile"));
+const About = lazy(() => import("./pages/About"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const BlogRSS = lazy(() => import("./pages/BlogRSS"));
+const Journey = lazy(() => import("./pages/Journey"));
+const Contact = lazy(() => import("./pages/Contact"));
+const ClinicalRecipesPageComponent = lazy(() => import("./pages/ClinicalRecipesPage"));
+const LabelScanner = lazy(() => import("./pages/LabelScanner"));
+const Shop = lazy(() => import("./pages/Shop"));
+const OneCart = lazy(() => import("./pages/OneCart"));
+const InTheWorks = lazy(() => import("./pages/InTheWorks"));
+const Cookbook = lazy(() => import("./pages/Cookbook"));
+const Interests = lazy(() => import("./pages/Interests"));
+const ThyroidCourse = lazy(() => import("./pages/ThyroidCourse"));
+const ThyroidMasteryCourse = lazy(() => import("./pages/products/ThyroidMasteryCourse"));
+const NoFluff = lazy(() => import("./pages/NoFluff"));
+const Resources = lazy(() => import("./pages/Resources"));
+const ResourcesStart = lazy(() => import("./pages/ResourcesStart"));
+const ResourcesLibrary = lazy(() => import("./pages/ResourcesLibrary"));
+const Garden = lazy(() => import("@/pages/Garden"));
+const PocketsOfPeace = lazy(() => import("@/pages/PocketsOfPeace"));
+const GardenSeasonPost = lazy(() => import("@/pages/GardenSeasonPost"));
+const KeepMoving = lazy(() => import("@/pages/KeepMoving"));
+const RoastedVegetablesTrio = lazy(() => import("@/pages/recipes/RoastedVegetablesTrio"));
+const QuinoaRiceMedley = lazy(() => import("@/pages/recipes/QuinoaRiceMedley"));
+const PurpleCabbageBroccoliSlaw = lazy(() => import("@/pages/recipes/PurpleCabbageBroccoliSlaw"));
+const DoGoodLentilBurgers = lazy(() => import("@/pages/recipes/DoGoodLentilBurgers"));
+const ChickpeaBurgers = lazy(() => import("@/pages/recipes/ChickpeaBurgers"));
+const GreenSmoothieBowl = lazy(() => import("@/pages/recipes/GreenSmoothieBowl"));
+const GrowingFreshMint = lazy(() => import("@/pages/recipes/GrowingFreshMint"));
+const HomemadePizza = lazy(() => import("@/pages/recipes/HomemadePizza"));
+const KitchenRecipe = lazy(() => import("@/pages/recipes/KitchenRecipe"));
+const MasonJarSalad = lazy(() => import("@/pages/recipes/MasonJarSalad"));
+const FreeThyroidLabGuide = lazy(() => import("./pages/FreethyroidLabGuide"));
+const FreeMealPlan = lazy(() => import("./pages/FreeMealPlan"));
+const SymptomTracker = lazy(() => import("./pages/SymptomTracker"));
+const SupplementGuide = lazy(() => import("./pages/SupplementGuide"));
+const DoctorChecklist = lazy(() => import("./pages/DoctorChecklist"));
+const Coaching = lazy(() => import("./pages/Coaching"));
+const BehindTheScenes = lazy(() => import("./pages/BehindTheScenes"));
+const InMyKitchen = lazy(() => import("./pages/InMyKitchen"));
+const Signup = lazy(() => import("./pages/Signup"));
+const Login = lazy(() => import("./pages/Login"));
+const ShopRedirect = lazy(() => import("./pages/ShopRedirect"));
+const HerbDictionary = lazy(() => import("./pages/HerbDictionary"));
+const GuestContributors = lazy(() => import("./pages/GuestContributors"));
+const WorkWithAskDoGood = lazy(() => import("./pages/WorkWithAskDoGood"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const ImageStudio = lazy(() => import("./pages/ImageStudio"));
 
 function LandingRedirect() {
   useEffect(() => {
@@ -101,14 +100,18 @@ function LandingRedirect() {
   return <p><a href="/christopher-landing.html">Open AskDoGood</a></p>;
 }
 
-function Router() {
+function PageScroll() {
   const [location] = useLocation();
 
   // Honor section links after the destination page has rendered.
   useEffect(() => {
     const scroll = () => {
       const id = window.location.hash.slice(1);
-      const target = id ? document.getElementById(decodeURIComponent(id)) : null;
+      let target = document.getElementById(id);
+      if (!target && id) {
+        try { target = document.getElementById(decodeURIComponent(id)); }
+        catch { return; }
+      }
       if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
       else if (!id) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     };
@@ -119,10 +122,17 @@ function Router() {
       window.removeEventListener("hashchange", scroll);
     };
   }, [location]);
+  return null;
+}
+
+function Router() {
+  const [location] = useLocation();
 
   return (
     <>
       <RouteSeo location={location} />
+      <Suspense fallback={<p role="status" className="p-6">Loading AskDoGood…</p>}>
+      <PageScroll />
       <Switch>
         <Route path="/services" component={WellnessServices} />
         <Route path="/my-toolkit" component={MyToolkit} />
@@ -237,6 +247,7 @@ function Router() {
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>
+      </Suspense>
     </>
   );
 }
@@ -248,7 +259,6 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
-          {window.location.pathname !== "/my-toolkit" && <GoogleAnalytics measurementId={GA_MEASUREMENT_ID} />}
           <Toaster />
           <div className="flex flex-col min-h-screen">
             <a className="adg-skip" href="#main-content">
@@ -261,6 +271,7 @@ function App() {
 
             {!readingOpinion && <Chatbot />}
             <Footer />
+            <GoogleAnalytics measurementId={GA_MEASUREMENT_ID} />
           </div>
         </TooltipProvider>
       </ThemeProvider>

@@ -42,12 +42,13 @@ export default function DoctorChecklist() {
               prepare for appointments, ask the right questions, and get the tests and treatment I need.
             </p>
 
+            <a className="adg-button mb-10" href="/downloads/doctor-appointment-checklist.html">Open the free printable checklist</a>
             {/* Preview Image */}
             <div className="mb-12 relative">
               <div className="aspect-video bg-gradient-to-br from-primary/20 to-secondary/20 rounded-2xl flex items-center justify-center border-2 border-primary/20">
                 <Stethoscope className="h-24 w-24 text-primary/40" />
               </div>
-              <div className="absolute -top-4 -right-4 bg-secondary text-primary px-4 py-2 rounded-full font-bold text-sm shadow-lg rotate-12">
+              <div className="absolute -top-4 right-1 bg-secondary text-primary px-4 py-2 rounded-full font-bold text-sm shadow-lg rotate-12">
                 ADVOCATE BETTER
               </div>
             </div>

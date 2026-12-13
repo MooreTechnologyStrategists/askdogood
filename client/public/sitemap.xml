@@ -2,13 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://askdogood.com/</loc>
-    <lastmod>2024-11-28</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://askdogood.com/about</loc>
-    <lastmod>2024-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -20,7 +19,6 @@
   </url>
   <url>
     <loc>https://askdogood.com/journey</loc>
-    <lastmod>2024-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -116,4 +114,6 @@
   <url><loc>https://askdogood.com/supplement-guide</loc></url>
   <url><loc>https://askdogood.com/doctor-checklist</loc></url>
   <url><loc>https://askdogood.com/coaching</loc></url>
+  <url><loc>https://askdogood.com/support/career</loc></url>
+  <url><loc>https://askdogood.com/product/7-day-reset</loc></url>
 </urlset>
