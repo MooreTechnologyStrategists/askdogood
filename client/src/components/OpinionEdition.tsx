@@ -13,7 +13,7 @@ export function OpinionEdition() {
       <div className="adg-opinion-shell">
         <p className="adg-opinion-kicker">AskDoGood Opinion</p>
         <h2 id="opinion-edition-title">Say It Out Loud</h2>
-        <p className="adg-opinion-intro">Faith, public power, and the things we learn to live with. By RoSeé “DoGood” Murphy.</p>
+        <p className="adg-opinion-intro">Faith, public power, and the things we learn to live with. Essays by RoSeé “DoGood” Murphy and AskDoGood Editorial.</p>
         <div className="adg-opinion-grid">
           {opinions.map(post => (
             <article className="adg-opinion-card" key={post.id}>
@@ -75,8 +75,7 @@ export function OpinionArticle({post}: {post: Opinion}) {
         <figure className="adg-opinion-shell adg-opinion-hero">
           <img src={post.image} alt={post.alt} width="1200" height="800" fetchPriority="high" />
           <figcaption>
-            {post.caption} Photo: <a href={post.photoSource}>{post.photoCredit}</a>
-            {post.photoLicense && <> · <a href={post.photoLicense.href}>{post.photoLicense.label}</a></>} · Cropped.
+            {post.caption} {post.illustration ? <>Artwork: {post.photoCredit}.</> : <>Photo: <a href={post.photoSource}>{post.photoCredit}</a>{post.photoLicense && <> · <a href={post.photoLicense.href}>{post.photoLicense.label}</a></>} · Cropped.</>}
           </figcaption>
         </figure>
         <div className="adg-opinion-prose" dangerouslySetInnerHTML={{__html:html}} />
